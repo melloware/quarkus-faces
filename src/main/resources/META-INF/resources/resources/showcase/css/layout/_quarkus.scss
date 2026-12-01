@@ -3,6 +3,13 @@
    Kept in its own partial so the PrimeFaces files can be synced as they are.
    ═══════════════════════════════════════════════════════════════════════════ */
 
+/* ── Default primary color: Quarkus blue ───────────────────────────────
+   The blue of the theme configurator for every preset (Lara is the default preset, web.xml). More specific than
+   the :root of the theme css, while a color picked in the configurator (inline style on <html>) still wins. */
+html:root {
+    --p-primary-base: var(--p-blue-500);
+}
+
 /* ── Topbar: "on Quarkus" mark next to the PrimeFaces logo ─────────────── */
 .layout-topbar .logo {
     display: inline-flex;

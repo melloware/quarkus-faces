@@ -48,7 +48,8 @@
     </context-param>
     <context-param>
         <param-name>primefaces.THEME</param-name>
-        <param-value>glass</param-value>
+        <!-- Lara with a blue primary color (_quarkus.scss) as the Quarkus look -->
+        <param-value>lara</param-value>
     </context-param>
     <context-param>
         <param-name>primefaces.DIR</param-name>
