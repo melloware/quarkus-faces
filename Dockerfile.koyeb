@@ -20,7 +20,7 @@ RUN ./mvnw dependency:resolve -U
 # RUN ./mvnw -B org.apache.maven.plugins:maven-dependency-plugin:3.1.2:go-offline
 
 # Copy the source code (src directory) to the container.
-COPY src /code/src
+COPY --chown=quarkus:quarkus src /code/src
 
 # Build the application with the native profile to create a native executable.
 RUN ./mvnw package -Dnative
