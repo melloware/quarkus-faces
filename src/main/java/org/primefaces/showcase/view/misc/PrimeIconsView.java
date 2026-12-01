@@ -101,7 +101,7 @@ public class PrimeIconsView implements Serializable {
     public List<Icon> getIcons() {
         return icons;
     }
-
+    @RegisterForReflection
     public static class Icon {
 
         private String name;

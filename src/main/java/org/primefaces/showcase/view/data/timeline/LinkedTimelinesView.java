@@ -157,7 +157,7 @@ public class LinkedTimelinesView implements Serializable {
     public void setEnd(LocalDateTime end) {
         this.end = end;
     }
-
+    @RegisterForReflection
     public class Task implements Serializable {
 
         private final String title;

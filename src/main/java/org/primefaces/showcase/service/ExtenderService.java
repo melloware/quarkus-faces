@@ -70,7 +70,7 @@ public class ExtenderService {
 
         return extenderExamples;
     }
-
+    @RegisterForReflection
     public static class ExtenderExample {
         private String details;
         private String html;

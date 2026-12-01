@@ -1,4 +1,5 @@
 <ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:fn="jakarta.tags.functions"
                 xmlns:ui="jakarta.faces.facelets"
                 xmlns:h="jakarta.faces.html"
                 xmlns:f="jakarta.faces.core"
@@ -38,7 +39,7 @@
 
                     <f:facet name="footer">
                         <p:divider styleClass="mt-0" />
-                        <h:outputText value="#{checkboxView.cities.size()} cities"
+                        <h:outputText value="#{fn:length(checkboxView.cities)} cities"
                                       styleClass="py-1 block font-bold"/>
                     </f:facet>
                 </p:selectCheckboxMenu>
@@ -86,7 +87,7 @@
                     </p:column>
 
                     <f:facet name="footer">
-                        <h:outputText value="#{checkboxView.countries2.size()} countries"
+                        <h:outputText value="#{fn:length(checkboxView.countries2)} countries"
                                       styleClass="py-1 block font-bold"/>
                     </f:facet>
                 </p:selectCheckboxMenu>

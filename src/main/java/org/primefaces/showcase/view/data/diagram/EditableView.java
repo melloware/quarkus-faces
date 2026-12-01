@@ -161,7 +161,7 @@ public class EditableView implements Serializable {
 
         return endPoint;
     }
-
+    @RegisterForReflection
     public class NetworkElement implements Serializable {
 
         private String name;

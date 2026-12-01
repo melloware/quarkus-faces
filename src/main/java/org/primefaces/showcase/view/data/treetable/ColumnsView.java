@@ -92,7 +92,7 @@ public class ColumnsView implements Serializable {
     public List<ColumnModel> getColumns() {
         return columns;
     }
-
+    @RegisterForReflection
     public static class ColumnModel implements Serializable {
 
         private String header;

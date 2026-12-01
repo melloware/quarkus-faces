@@ -142,7 +142,7 @@ public class ColumnManagerView implements Serializable {
     public void setService(ProductService service) {
         this.service = service;
     }
-
+    @RegisterForReflection
     public static class ColumnModel implements Serializable {
 
         private String header;

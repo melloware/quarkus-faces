@@ -172,7 +172,7 @@ public class GroupingTimelineView implements Serializable {
     public void setOrdersToMerge(List<TimelineEvent<Order>> ordersToMerge) {
         this.ordersToMerge = ordersToMerge;
     }
-
+    @RegisterForReflection
     public static class Truck implements java.io.Serializable {
         private final String code;
 

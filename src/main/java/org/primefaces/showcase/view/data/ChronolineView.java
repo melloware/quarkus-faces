@@ -69,7 +69,7 @@ public class ChronolineView {
         FacesContext context = FacesContext.getCurrentInstance();
         context.addMessage(null, new FacesMessage(FacesMessage.SEVERITY_INFO, "Click on event ", event.getStatus()));
     }
-
+    @RegisterForReflection
     public static class Event {
         private String status;
         private String date;

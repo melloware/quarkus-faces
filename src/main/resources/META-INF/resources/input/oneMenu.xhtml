@@ -1,4 +1,5 @@
 <ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:fn="jakarta.tags.functions"
                 xmlns:ui="jakarta.faces.facelets"
                 xmlns:h="jakarta.faces.html"
                 xmlns:f="jakarta.faces.core"
@@ -86,7 +87,7 @@
                             </p:column>
 
                             <f:facet name="footer">
-                                <h:outputText value="#{selectOneMenuView.countries.size()} countries"
+                                <h:outputText value="#{fn:length(selectOneMenuView.countries)} countries"
                                             style="font-weight:bold;" styleClass="py-1 block"/>
                             </f:facet>
                         </p:selectOneMenu>
