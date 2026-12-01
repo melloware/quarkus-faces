@@ -88,11 +88,28 @@
             <artifactId>quarkus-omnifaces</artifactId>
             <version>${omnifaces-quarkus.version}</version>
         </dependency>
-        <!-- JS and CSS -->
+        <!-- JS and CSS from mvnpm, served below /_static/ -->
+        <dependency>
+            <groupId>io.quarkus</groupId>
+            <artifactId>quarkus-web-dependency-locator</artifactId>
+        </dependency>
         <dependency>
             <groupId>org.mvnpm</groupId>
             <artifactId>primeflex</artifactId>
             <version>4.0.0</version>
+            <scope>runtime</scope>
+        </dependency>
+        <!-- markdown of the documentation sidebar (template/submenu.xhtml) -->
+        <dependency>
+            <groupId>org.mvnpm</groupId>
+            <artifactId>marked</artifactId>
+            <version>18.4.0</version>
+            <scope>runtime</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.mvnpm</groupId>
+            <artifactId>dompurify</artifactId>
+            <version>3.5.0</version>
             <scope>runtime</scope>
         </dependency>
         <!-- File Upload -->
@@ -268,9 +285,8 @@
                     <useDataUri>false</useDataUri>
                     <languageIn>ECMASCRIPT_2020</languageIn>
                     <languageOut>ECMASCRIPT_2020</languageOut>
-                    <!-- already minified bundles of the PrimeFaces showcase, with syntax Closure Compiler can't parse -->
+                    <!-- the prebuilt Shiki bundle of the PrimeFaces showcase, with syntax Closure Compiler can't parse -->
                     <excludes>
-                        <exclude>**/*.min.js</exclude>
                         <exclude>**/shiki-highlight.js</exclude>
                     </excludes>
                 </configuration>

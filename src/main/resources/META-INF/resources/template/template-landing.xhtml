@@ -62,8 +62,9 @@
 
         <h:outputStylesheet name="css/layout/layout.css" library="showcase"/>
         <h:outputScript name="script/layout.js" library="showcase" />
-        <h:outputScript name="script/marked.min.js" library="showcase" />
-        <h:outputScript name="script/purify.min.js" library="showcase" />
+        <!-- mvnpm (pom.xml), version-less paths by quarkus-web-dependency-locator -->
+        <script src="#{request.contextPath}/_static/marked/lib/marked.umd.js"></script>
+        <script src="#{request.contextPath}/_static/dompurify/dist/purify.min.js"></script>
         <h:outputScript name="script/shiki-highlight.js" library="showcase" />
         </f:view>
     </h:body>
