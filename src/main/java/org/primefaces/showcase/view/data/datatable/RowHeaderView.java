@@ -80,6 +80,7 @@ public class RowHeaderView implements Serializable {
         this.selectedSlot = selectedSlot;
     }
 
+    @RegisterForReflection
     public static class DeliverySlot implements Serializable {
 
         private String time;
@@ -126,6 +127,7 @@ public class RowHeaderView implements Serializable {
         }
     }
 
+    @RegisterForReflection
     public static class HolidayRecord implements Serializable {
 
         private int id;

@@ -49,6 +49,7 @@ public class LandingData implements Serializable {
 
     private String componentChart;
 
+    @RegisterForReflection
     public static class ShowcaseComponent implements Serializable {
         private final String name;
         private final String category;

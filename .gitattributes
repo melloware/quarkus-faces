@@ -29,3 +29,5 @@
 *.ttf binary
 *.woff binary
 *.woff2 binary
+# Shell scripts must keep LF line endings, or bash fails on them (also on Windows Git Bash)
+*.sh text eol=lf
