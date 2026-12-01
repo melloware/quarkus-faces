@@ -23,8 +23,6 @@
  */
 package org.primefaces.showcase.util.taglib;
 
-import org.primefaces.cdk.api.PrimeClientBehaviorEventKeys;
-import org.primefaces.cdk.api.PrimeFacetKeys;
 import org.primefaces.cdk.api.PrimePropertyKeys;
 import org.primefaces.cdk.api.Property;
 import org.primefaces.cdk.api.behavior.PrimeClientBehavior;
@@ -46,19 +44,21 @@ import jakarta.faces.context.FacesContext;
 import jakarta.faces.render.RenderKit;
 import jakarta.faces.render.Renderer;
 
+import io.quarkus.runtime.annotations.RegisterForReflection;
 import lombok.Getter;
 
+@RegisterForReflection
 @Getter
 public class TagInfo {
     private Tag tag;
 
-    private List<PrimePropertyKeys> properties;
+    private List<KeyDocs.PropertyDoc> properties;
 
     private String componentClass;
     private String componentFamily;
     private String rendererClass;
-    private List<PrimeFacetKeys> facets;
-    private List<PrimeClientBehaviorEventKeys> clientBehaviorsEvents;
+    private List<KeyDocs.FacetDoc> facets;
+    private List<KeyDocs.EventDoc> clientBehaviorsEvents;
 
     private String behaviorClass;
 
@@ -76,7 +76,7 @@ public class TagInfo {
 
             if (tag.getType() == TagType.COMPONENT) {
                 PrimeComponent instance = (PrimeComponent) context.getApplication().createComponent(tag.getComponentType());
-                properties = Arrays.asList(instance.getPropertyKeys());
+                properties = Arrays.stream(instance.getPropertyKeys()).map(KeyDocs.PropertyDoc::new).collect(Collectors.toList());
 
                 componentClass = instance.getClass().getName();
                 componentFamily = ((UIComponent) instance).getFamily();
@@ -87,9 +87,10 @@ public class TagInfo {
                     rendererClass = renderer.getClass().getName();
                 }
 
-                facets = Arrays.asList(instance.getFacetKeys());
+                facets = Arrays.stream(instance.getFacetKeys()).map(KeyDocs.FacetDoc::new).collect(Collectors.toList());
                 if (instance instanceof PrimeClientBehaviorHolder) {
-                    clientBehaviorsEvents = Arrays.asList(((PrimeClientBehaviorHolder) instance).getClientBehaviorEventKeys());
+                    clientBehaviorsEvents = Arrays.stream(((PrimeClientBehaviorHolder) instance).getClientBehaviorEventKeys())
+                            .map(KeyDocs.EventDoc::new).collect(Collectors.toList());
                 }
 
                 resourceDependencies = Arrays.stream(
@@ -99,7 +100,7 @@ public class TagInfo {
             }
             else if (tag.getType() == TagType.BEHAVIOR) {
                 PrimeClientBehavior instance = (PrimeClientBehavior) context.getApplication().createBehavior(tag.getBehaviorId());
-                properties = Arrays.asList(instance.getPropertyKeys());
+                properties = Arrays.stream(instance.getPropertyKeys()).map(KeyDocs.PropertyDoc::new).collect(Collectors.toList());
                 behaviorClass = instance.getClass().getName();
 
                 resourceDependencies = Arrays.stream(
@@ -109,12 +110,12 @@ public class TagInfo {
             }
             else if (tag.getType() == TagType.CONVERTER) {
                 PrimeConverter<?> instance = (PrimeConverter<?>) context.getApplication().createConverter(tag.getConverterId());
-                properties = Arrays.asList(instance.getPropertyKeys());
+                properties = Arrays.stream(instance.getPropertyKeys()).map(KeyDocs.PropertyDoc::new).collect(Collectors.toList());
                 converterClass = instance.getClass().getName();
             }
             else if (tag.getType() == TagType.VALIDATOR) {
                 PrimeValidator<?> instance = (PrimeValidator<?>) context.getApplication().createValidator(tag.getValidatorId());
-                properties = Arrays.asList(instance.getPropertyKeys());
+                properties = Arrays.stream(instance.getPropertyKeys()).map(KeyDocs.PropertyDoc::new).collect(Collectors.toList());
                 validatorClass = instance.getClass().getName();
             }
             else if (tag.getType() == TagType.TAG_HANDLER) {
@@ -122,6 +123,7 @@ public class TagInfo {
                 properties = Arrays.stream(tagHandler.getDeclaredFields())
                         .filter(f -> f.isAnnotationPresent(Property.class))
                         .map(f -> PrimePropertyKeys.Literal.of(f.getName(), f.getAnnotation(Property.class)))
+                        .map(KeyDocs.PropertyDoc::new)
                         .collect(Collectors.toList());
             }
         }

@@ -6,6 +6,9 @@ import io.quarkus.runtime.annotations.RegisterForReflection;
 @RegisterForReflection(targets = {
         org.primefaces.util.FacetUtils.class,
         org.primefaces.context.PrimeRequestContext.class,
+        // read by EL on the tag documentation pages
+        org.primefaces.cdk.spi.taglib.Tag.class,
+        org.primefaces.cdk.spi.taglib.Function.class,
         io.quarkus.bootstrap.runner.Timing.class
 })
 public class ReflectionConfig {

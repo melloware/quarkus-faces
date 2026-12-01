@@ -23,7 +23,6 @@
  */
 package org.primefaces.showcase.util.taglib;
 
-import org.primefaces.cdk.api.PrimePropertyKeys;
 import org.primefaces.util.LangUtils;
 
 import java.io.Serializable;
@@ -55,7 +54,7 @@ public class TagLibController implements Serializable {
         return tagName.substring(0, 1).toUpperCase() + tagName.substring(1);
     }
 
-    public String resolveDefaultValue(PrimePropertyKeys property) {
+    public String resolveDefaultValue(KeyDocs.PropertyDoc property) {
         if (LangUtils.isNotBlank(property.getImplicitDefaultValue())) {
             return property.getImplicitDefaultValue();
         }

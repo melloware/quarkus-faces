@@ -23,10 +23,13 @@
  */
 package org.primefaces.showcase.util;
 
+import io.quarkus.runtime.annotations.RegisterForReflection;
+
 import java.io.Serializable;
 import java.util.Objects;
 import java.util.Set;
 
+@RegisterForReflection(serialization = true)
 public class FileContent implements Serializable {
 
     private final String title;

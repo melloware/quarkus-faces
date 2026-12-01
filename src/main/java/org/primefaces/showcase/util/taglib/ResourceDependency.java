@@ -24,8 +24,10 @@
 package org.primefaces.showcase.util.taglib;
 
 import lombok.AllArgsConstructor;
+import io.quarkus.runtime.annotations.RegisterForReflection;
 import lombok.Getter;
 
+@RegisterForReflection
 @Getter
 @AllArgsConstructor
 public class ResourceDependency {

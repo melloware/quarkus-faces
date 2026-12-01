@@ -30,8 +30,10 @@ import java.lang.reflect.Method;
 import java.util.Arrays;
 import java.util.stream.Collectors;
 
+import io.quarkus.runtime.annotations.RegisterForReflection;
 import lombok.Getter;
 
+@RegisterForReflection
 @Getter
 public class FunctionInfo {
 
