@@ -21,6 +21,7 @@ public final class KeyDocs {
     }
 
     @Getter
+    @RegisterForReflection
     public static class TypeDoc implements Serializable {
         private final String name;
         private final String simpleName;
@@ -32,6 +33,7 @@ public final class KeyDocs {
     }
 
     @Getter
+    @RegisterForReflection
     public static class PropertyDoc implements Serializable {
         private final String name;
         private final TypeDoc type;
@@ -53,6 +55,7 @@ public final class KeyDocs {
     }
 
     @Getter
+    @RegisterForReflection
     public static class FacetDoc implements Serializable {
         private final String name;
         private final String description;
@@ -64,6 +67,7 @@ public final class KeyDocs {
     }
 
     @Getter
+    @RegisterForReflection
     public static class EventDoc implements Serializable {
         private final String name;
         private final TypeDoc type;
