@@ -1,32 +1,54 @@
 App = {
-    init: function () {
+    init: function() {
         this.wrapper = $(document.body).children('.layout-wrapper');
         this.topbar = this.wrapper.children('.layout-topbar');
-        this.topbarMenu = this.topbar.find('> form > .topbar-menu');
-        this.sidebar = this.wrapper.children('.layout-sidebar');
+        this.topbarMenu = this.topbar.find('.topbar-menu');
+        this.sidebar = this.wrapper.find('.layout-sidebar').first();
         this.menu = this.sidebar.children('.layout-menu');
         this.menuLinks = this.menu.find('a');
         this.mask = this.wrapper.children('.layout-mask');
-        this.menuButton = this.topbar.children('.menu-button');
+        this.menuButton = this.topbar.find('.menu-button');
         this.configurator = this.wrapper.children('.layout-config');
         this.configuratorButton = $('#layout-config-button');
         this.configuratorCloseButton = $('#layout-config-close-button');
         this.filterPanel = $('.layout-sidebar-filter-panel');
         this.news = this.wrapper.children('.layout-news');
         this.activeSubmenus = [];
-
+        
         this._bindEvents();
         this._bindNews();
-
+        this._bindTopbarScroll();
+        
         this.restoreMenu();
-        AppStorage.restoreSettings();
+        Storage.restoreSettings();
     },
 
-    _bindEvents: function () {
-        let $this = this;
+    _bindTopbarScroll: function() {
+        var $this = this;
+        var rafId = null;
 
-        this.topbarMenu.find('> .topbar-submenu > a').off('click').on('click', function () {
-            let item = $(this).parent();
+        var update = function() {
+            rafId = null;
+            if (window.scrollY > 0) {
+                $this.topbar.addClass('scrolled');
+            } else {
+                $this.topbar.removeClass('scrolled');
+            }
+        };
+
+        $(window).off('scroll.showcaseTopbar').on('scroll.showcaseTopbar', function() {
+            if (rafId) return;
+            rafId = window.requestAnimationFrame(update);
+        });
+
+        update();
+    },
+
+    _bindEvents: function() {
+        var $this = this;
+
+        this.topbarMenu.find('> .topbar-submenu > a').off('click').on('click', function() {
+            var item = $(this).parent();
 
             item.siblings('.topbar-submenu-active').removeClass('topbar-submenu-active');
 
@@ -36,42 +58,28 @@ App = {
                 $this.showTopbarSubmenu(item);
         });
 
-        this.topbarMenu.find('.connected-overlay-in a').off('click').on('click', function () {
+        this.topbarMenu.find('.connected-overlay-in a').off('click').on('click', function() {
             $this.hideTopbarSubmenu($this.topbarMenu.children('.topbar-submenu-active'));
         });
 
-        this.menuLinks.off('click').on('click', function () {
-            let link = $(this);
-
-            if (link.hasClass('submenu-link')) {
-                if (link.hasClass('submenu-link-active')) {
-                    $this.activeSubmenus = $.grep($this.activeSubmenus, function (val) {
-                        return val !== link.attr('id');
-                    });
-                    link.removeClass('submenu-link-active').next('.submenu').slideUp('fast');
-                } else {
-                    $this.activeSubmenus.push(link.attr('id'));
-                    link.addClass('submenu-link-active').next('.submenu').slideDown('fast');
-                }
-
-                sessionStorage.setItem('active_submenus', $this.activeSubmenus.join(','));
-            } else {
-                link.addClass('router-link-active');
-            }
-        });
-
-        this.menu.off('scroll').on('scroll', function () {
+        this.menuLinks.off('click').on('click', function() {
             sessionStorage.setItem('scroll_position', $this.menu.scrollTop());
         });
 
-        $(document).off('click.showcase').on('click.showcase', function (event) {
-            if (!$.contains($this.topbarMenu.get(0), event.target)) {
+        this.menu.off('scroll').on('scroll', function() {
+            sessionStorage.setItem('scroll_position', $this.menu.scrollTop());
+        });
+
+        $(document).off('click.showcase').on('click.showcase', function(event) {
+            var topbarMenuEl = $this.topbarMenu.get(0);
+            if (topbarMenuEl && !$.contains(topbarMenuEl, event.target)) {
                 $this.hideTopbarSubmenu($this.topbarMenu.children('.topbar-submenu-active'));
             }
 
             if ($this.sidebar.hasClass('active') && !$.contains($this.sidebar.get(0), event.target) && !$this.isMenuButton(event.target)) {
                 $this.sidebar.removeClass('active');
                 $this.mask.removeClass('layout-mask-active');
+                $(document.body).removeClass('blocked-scroll');
             }
 
             if ($this.configurator.hasClass('layout-config-active') && !$.contains($this.configurator.get(0), event.target)) {
@@ -79,137 +87,133 @@ App = {
             }
         });
 
-        this.menuButton.off('click').on('click', function () {
+        this.menuButton.off('click').on('click', function() {
             $this.sidebar.addClass('active');
             $this.mask.addClass('layout-mask-active');
+            $(document.body).addClass('blocked-scroll');
         });
 
-        this.configuratorButton.off('click').on('click', function () {
+        this.configuratorButton.off('click').on('click', function() {
             $this.configurator.toggleClass('layout-config-active');
         });
 
-        this.configuratorCloseButton.off('click').on('click', function () {
+        this.configuratorCloseButton.off('click').on('click', function() {
             $this.configurator.removeClass('layout-config-active');
         });
 
-        this.filterPanel.off('click.showcase', '.ui-autocomplete-item')
-            .on('click.showcase', '.ui-autocomplete-item', function (e) {
+        this.filterPanel.off('click.showcase', '.p-autocomplete-item')
+            .on('click.showcase', '.p-autocomplete-item', function(e) {
                 if (!$this.isLinkClicked) {
                     $this.isLinkClicked = true;
 
-                    let link = $(this).find('a:first');
+                    var link = $(this).find('a:first');
                     if (link) {
-                        let url = new URL(link[0].href);
-                        let menuItem = $this.menu.find('a[href*="' + url.pathname + '"]');
-                        if (menuItem.length) {
-                            let scroll_position = '' + (menuItem[0].offsetTop - $this.menu[0].offsetTop);
-
-                            sessionStorage.setItem('scroll_position', scroll_position);
+                        var url = new URL(link[0].href);
+                        var menuItem = $this.menu.find('a[href*="' + url.pathname + '"]');
+                        if(menuItem.length) {
+                           var scroll_position = menuItem[0].offsetTop - $this.menu[0].offsetTop;;
+                           sessionStorage.setItem('scroll_position', scroll_position); 
                         }
 
                         link.trigger('click');
 
-                        let href = link.attr('href');
+                        var href = link.attr('href');
                         if (href && href !== '#') {
                             window.location.href = href;
                         }
                     }
                 }
                 $this.isLinkClicked = false;
-                e.preventDefault();
+                e.preventDefault(); 
             });
     },
 
-    hideTopbarSubmenu: function (item) {
-        let submenu = item.children('ul');
+    hideTopbarSubmenu: function(item) {
+        var submenu = item.children('ul');
         submenu.addClass('connected-overlay-out');
 
         setTimeout(function () {
-            item.removeClass('topbar-submenu-active');
+            item.removeClass('topbar-submenu-active'),
             submenu.removeClass('connected-overlay-out');
         }, 100);
     },
 
-    showTopbarSubmenu: function (item) {
+    showTopbarSubmenu: function(item) {
         item.addClass('topbar-submenu-active');
     },
 
-    changeTheme: function (theme, dark) {
-        PrimeFaces.changeTheme(theme);
-
-        if (dark)
-            $('#homepage-intro').addClass('introduction-dark');
-        else
-            $('#homepage-intro').removeClass('introduction-dark');
-    },
-
-    updateInputStyle: function (value) {
-        if (value === 'filled')
-            this.wrapper.addClass('ui-input-filled');
-        else
-            this.wrapper.removeClass('ui-input-filled');
-    },
-
-    isMenuButton: function (element) {
+    isMenuButton: function(element) {
         return $.contains(this.menuButton.get(0), element) || this.menuButton.is(element);
     },
 
-    restoreMenu: function () {
-        let activeRouteLink = this.menuLinks.filter('[href^="' + window.location.pathname + '"]');
-        if (activeRouteLink.length) {
-            activeRouteLink.addClass('router-link-active');
-        }
+    restoreMenu: function() {
+        var currentPath = window.location.pathname;
 
-        let activeSubmenus = sessionStorage.getItem('active_submenus');
-        if (activeSubmenus) {
-            this.activeSubmenus = activeSubmenus.split(',');
-            this.activeSubmenus.forEach(function (id) {
-                $('#' + id).addClass('submenu-link-active').next().show();
-            });
-        }
+        // Exact match: the link whose href matches the current page
+        this.menuLinks.filter(function() {
+            return this.pathname === currentPath;
+        }).addClass('router-link-active');
 
-        let scrollPosition = sessionStorage.getItem('scroll_position');
+        // Parent match: a submenu-link is active when the current page
+        // lives under the same directory as its first-child URL
+        this.menuLinks.filter('.submenu-link').each(function() {
+            var href = $(this).attr('href');
+            if (href) {
+                var dir = href.substring(0, href.lastIndexOf('/') + 1);
+                if (currentPath.indexOf(dir) === 0) {
+                    $(this).addClass('router-link-active');
+                }
+            }
+        });
+
+        var scrollPosition = sessionStorage.getItem('scroll_position');
         if (scrollPosition) {
             this.menu.scrollTop(parseInt(scrollPosition));
+        } else {
+            // First visit: scroll sidebar so the active link is visible
+            var activeLink = this.menu.find('a.router-link-active:first');
+            if (activeLink.length) {
+                this.menu.scrollTop(activeLink[0].offsetTop - this.menu[0].offsetTop - 100);
+            }
         }
     },
 
-    onSearchClick: function (event, id) {
+    onSearchClick: function(event, id) {
         if (id && this.activeSubmenus.indexOf(id) === -1) {
             this.activeSubmenus.push(id);
             $('#' + id).next().show();
             sessionStorage.setItem('active_submenus', this.activeSubmenus.join(','));
         }
     },
-
-    _bindNews: function () {
+    
+    _bindNews: function() {
         if (this.news && this.news.length > 0) {
-            let $this = this;
-            let closeButton = this.news.find('.layout-news-close');
-            closeButton.off('click.news').on('click.news', function () {
+            var $this = this;
+            var closeButton = this.news.find('.layout-news-close');
+            closeButton.off('click.news').on('click.news', function() {
                 $this.wrapper.removeClass('layout-news-active');
                 $this.news.hide();
-
-                AppStorage.saveSettings(false);
+                
+                Storage.saveSettings(false);
             });
         }
     },
-
-    changeNews: function (active) {
+    
+    changeNews: function(active) {
         if (this.news && this.news.length > 0) {
             if (active)
                 this.wrapper.addClass('layout-news-active');
-            else
+            else 
                 this.wrapper.removeClass('layout-news-active');
         }
     }
 }
 
-let AppStorage = {
+var Storage = {
     storageKey: 'primefaces',
-    saveSettings: function (newsActive) {
-        let now = new Date();
-        let item = {
+    saveSettings: function(newsActive) {
+        var now = new Date();
+        var item = {
             settings: {
                 newsActive: newsActive
             },
@@ -217,23 +221,23 @@ let AppStorage = {
         }
         localStorage.setItem(this.storageKey, JSON.stringify(item));
     },
-    restoreSettings: function () {
-        let itemString = localStorage.getItem(this.storageKey);
+    restoreSettings: function() {
+        var itemString = localStorage.getItem(this.storageKey);
         if (itemString) {
-            let item = JSON.parse(itemString);
+            var item = JSON.parse(itemString);
             if (!this.isStorageExpired()) {
                 // News
                 App.changeNews(item.settings.newsActive);
             }
         }
     },
-    isStorageExpired: function () {
-        let itemString = localStorage.getItem(this.storageKey);
+    isStorageExpired: function() {
+        var itemString = localStorage.getItem(this.storageKey);
         if (!itemString) {
             return true;
         }
-        let item = JSON.parse(itemString);
-        let now = new Date();
+        var item = JSON.parse(itemString);
+        var now = new Date();
 
         if (now.getTime() > item.expiry) {
             localStorage.removeItem(this.storageKey);
@@ -244,4 +248,6 @@ let AppStorage = {
     }
 }
 
-App.init();
+$(function() {
+    App.init();
+});

@@ -1,7 +1,7 @@
 /*
  * The MIT License
  *
- * Copyright (c) 2009-2024 PrimeTek Informatics
+ * Copyright (c) 2009-2026 PrimeFaces
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
@@ -23,56 +23,33 @@
  */
 package org.primefaces.showcase.view.app;
 
-import jakarta.enterprise.context.SessionScoped;
-import jakarta.faces.context.FacesContext;
-import jakarta.inject.Named;
-import java.io.Serial;
-import java.io.Serializable;
-import java.util.Locale;
-
 import io.quarkus.runtime.annotations.RegisterForReflection;
+
 import org.primefaces.context.PrimeApplicationContext;
 import org.primefaces.showcase.domain.Country;
 
+import java.io.Serializable;
+import java.util.Locale;
+
+import jakarta.enterprise.context.SessionScoped;
+import jakarta.faces.context.FacesContext;
+import jakarta.inject.Named;
+
+@RegisterForReflection(serialization = true)
 @Named
 @SessionScoped
-@RegisterForReflection
 public class App implements Serializable {
 
-    @Serial
-    private static final long serialVersionUID = 1L;
-
-    private String theme = "saga-blue";
-    private boolean darkMode = false;
-    private String inputStyle = "outlined";
     private Country locale = new Country(0, Locale.US);
 
-    public String getTheme() {
-        return theme;
-    }
-
-    public void setTheme(String theme) {
-        this.theme = theme;
-    }
-
-    public boolean isDarkMode() {
-        return darkMode;
-    }
-
-    public void setDarkMode(boolean darkMode) {
-        this.darkMode = darkMode;
-    }
-
-    public String getInputStyle() {
-        return inputStyle;
-    }
-
-    public void setInputStyle(String inputStyle) {
-        this.inputStyle = inputStyle;
-    }
-
-    public String getInputStyleClass() {
-        return this.inputStyle.equals("filled") ? "ui-input-filled" : "";
+    /**
+     * The direction of the locale: primefaces.DIR in web.xml, unless the user chose one in the theme configurator
+     * (pc:themeConfigurator, the effective direction is #{p:dir()}).
+     *
+     * @return ltr or rtl
+     */
+    public String getLocaleDir() {
+        return locale.isRtl() ? "rtl" : "ltr";
     }
 
     public Country getLocale() {
@@ -81,42 +58,6 @@ public class App implements Serializable {
 
     public void setLocale(Country locale) {
         this.locale = locale;
-    }
-
-    public void changeTheme(String theme, boolean darkMode) {
-        this.theme = theme;
-        this.darkMode = darkMode;
-    }
-
-    public String getThemeImage() {
-        String result = getTheme();
-        switch (result) {
-            case "nova-light":
-                result = "nova.png";
-                break;
-            case "nova-colored":
-                result = "nova-accent.png";
-                break;
-            case "nova-dark":
-                result = "nova-alt.png";
-                break;
-            case "bootstrap4-blue-light":
-                result = "bootstrap4-light-blue.svg";
-                break;
-            case "bootstrap4-blue-dark":
-                result = "bootstrap4-dark-blue.svg";
-                break;
-            case "bootstrap4-purple-light":
-                result = "bootstrap4-light-purple.svg";
-                break;
-            case "bootstrap4-purple-dark":
-                result = "bootstrap4-dark-purple.svg";
-                break;
-            default:
-                result += ".png";
-                break;
-        }
-        return result;
     }
 
     public String getPrimeFacesVersion() {

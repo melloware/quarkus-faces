@@ -1,7 +1,7 @@
 /*
  * The MIT License
  *
- * Copyright (c) 2009-2024 PrimeTek Informatics
+ * Copyright (c) 2009-2026 PrimeFaces
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
@@ -23,12 +23,11 @@
  */
 package org.primefaces.showcase.domain;
 
-import java.io.Serializable;
-
-
 import io.quarkus.runtime.annotations.RegisterForReflection;
 
-@RegisterForReflection
+import java.io.Serializable;
+
+@RegisterForReflection(serialization = true)
 public class Document implements Serializable, Comparable<Document> {
 
     private String name;
@@ -92,19 +91,27 @@ public class Document implements Serializable, Comparable<Document> {
             if (other.name != null) {
                 return false;
             }
-        } else if (!name.equals(other.name)) {
+        }
+        else if (!name.equals(other.name)) {
             return false;
         }
         if (size == null) {
             if (other.size != null) {
                 return false;
             }
-        } else if (!size.equals(other.size)) {
+        }
+        else if (!size.equals(other.size)) {
             return false;
         }
         if (type == null) {
-            return other.type == null;
-        } else return type.equals(other.type);
+            if (other.type != null) {
+                return false;
+            }
+        }
+        else if (!type.equals(other.type)) {
+            return false;
+        }
+        return true;
     }
 
     @Override

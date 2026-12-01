@@ -1,7 +1,7 @@
 /*
  * The MIT License
  *
- * Copyright (c) 2009-2024 PrimeTek Informatics
+ * Copyright (c) 2009-2026 PrimeFaces
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
@@ -23,26 +23,35 @@
  */
 package org.primefaces.showcase.view.data.datatable;
 
-import jakarta.annotation.PostConstruct;
-import jakarta.faces.view.ViewScoped;
-import jakarta.inject.Named;
+import io.quarkus.runtime.annotations.RegisterForReflection;
+
+import org.primefaces.showcase.domain.Player;
+import org.primefaces.showcase.domain.Sale;
+
 import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.concurrent.ThreadLocalRandom;
 
-import io.quarkus.runtime.annotations.RegisterForReflection;
-import org.primefaces.showcase.domain.Player;
-import org.primefaces.showcase.domain.Sale;
+import jakarta.annotation.PostConstruct;
+import jakarta.faces.view.ViewScoped;
+import jakarta.inject.Named;
 
+@RegisterForReflection(serialization = true)
 @Named("dtGroupView")
 @ViewScoped
-@RegisterForReflection(serialization = true)
 public class GroupView implements Serializable {
 
     private static final String[] MANUFACTORS;
     private static final String[] PLAYER_NAMES;
+
+    private List<Sale> sales;
+    private Integer lastYearTotal;
+    private Integer thisYearTotal;
+    private List<Integer> years;
+    private List<Player> players;
 
     static {
         MANUFACTORS = new String[10];
@@ -70,12 +79,6 @@ public class GroupView implements Serializable {
         PLAYER_NAMES[9] = "Andres Iniesta";
     }
 
-    private List<Sale> sales;
-    private Integer lastYearTotal;
-    private Integer thisYearTotal;
-    private List<Integer> years;
-    private List<Player> players;
-
     @PostConstruct
     public void init() {
         sales = new ArrayList<>();
@@ -101,11 +104,11 @@ public class GroupView implements Serializable {
     }
 
     private int getRandomAmount() {
-        return (int) (Math.random() * 100000);
+        return (int) (ThreadLocalRandom.current().nextDouble() * 100000);
     }
 
     private int getRandomPercentage() {
-        return (int) (Math.random() * 100);
+        return (int) (ThreadLocalRandom.current().nextDouble() * 100);
     }
 
     public Integer getLastYearTotal() {
@@ -144,6 +147,6 @@ public class GroupView implements Serializable {
     }
 
     private int getRandomGoals() {
-        return (int) (Math.random() * 50);
+        return (int) (ThreadLocalRandom.current().nextDouble() * 50);
     }
 }

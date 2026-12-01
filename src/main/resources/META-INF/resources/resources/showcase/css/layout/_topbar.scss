@@ -1,26 +1,55 @@
 @use "core";
 
 .layout-topbar {
-    background-color: var(--surface-a);
+    background-color: transparent;
     padding: 0;
-    height: 70px;
+    height: var(--layout-topbar-height);
     position: fixed;
     top: 0;
     left: 0;
     width: 100%;
     z-index: 997;
-    box-shadow: 0 0 4px rgba(0,0,0,0.25);
-    border-bottom: 1px solid var(--surface-d);
+    border-bottom: 0 none;
     display: flex;
     align-items: center;
-    padding: 0 35px;
+    padding: 0;
+    box-shadow: none;
+    transition: background-color .2s ease, box-shadow .2s ease;
+
+    /* a bar like the toolbar (p-backdrop-navigation): opaque in the opaque presets, translucent and blurred in Glass */
+    &.scrolled {
+        background-color: var(--p-toolbar-background);
+        box-shadow: 0 1px 0 var(--p-content-border-color);
+    }
+
+    /* transparent above the top of the page: nothing to blur */
+    &:not(.scrolled)::before {
+        backdrop-filter: none;
+    }
+
+    .layout-topbar-inner {
+        width: 100%;
+        max-width: var(--layout-shell-max-width);
+        margin: 0 auto;
+        padding: 0 var(--layout-page-padding-x);
+        display: flex;
+        align-items: center;
+        gap: .75rem;
+        min-width: 0;
+    }
+
+    .layout-topbar-inner {
+        > * {
+            min-width: 0;
+        }
+    }
 
     .menu-button {
         display: none;
         color: var(--text-color);
-        width: 70px;
-        height: 70px;
-        line-height: 70px;
+        width: 56px;
+        height: var(--layout-topbar-height);
+        line-height: var(--layout-topbar-height);
         text-align: center;
         transition: background-color .2s;
         overflow: hidden;
@@ -38,7 +67,7 @@
 
     .logo {
         img {
-            width: 180px;
+            width: 148px;
         }
 
         &:focus {
@@ -56,7 +85,7 @@
         box-shadow: 0 2px 4px -1px rgba(0,0,0,.2), 0 4px 5px 0 rgba(0,0,0,.14), 0 1px 10px 0 rgba(0,0,0,.12);
         width: 39px;
         height: 39px;
-        margin-left: 70px;
+        margin-inline-start: .5rem;
     
         img {
             width: 25px;
@@ -64,7 +93,8 @@
     }
 
     .topbar-form {
-        margin-left: auto;
+        margin-inline-start: auto;
+        min-width: 0;
     }
 
     .topbar-menu {
@@ -73,40 +103,50 @@
         padding: 0;
         height: 100%;
         display: flex;
+        gap: .25rem;
 
         > li {
-            height: 70px;
-            line-height: 70px;
+            height: var(--layout-topbar-height);
+            line-height: var(--layout-topbar-height);
 
             > a {
                 text-decoration: none;
                 color: var(--text-color);
-                min-width: 120px;
-                font-size: 16px;
+                min-width: auto;
+                font-size: calc(var(--layout-text-rem) * 0.95);
                 display: block;
                 text-align: center;
                 user-select: none;
-                line-height: 68px;
-                border-bottom: 2px solid transparent;
-                transition: border-bottom-color .2s;
+                line-height: var(--layout-topbar-height);
+                transition: background-color .2s, color .2s;
                 cursor: pointer;
+                border-radius: 8px;
+                padding: 0 .75rem;
 
-                &:hover, &:focus {
-                    border-bottom-color: var(--primary-color);
+                &:hover {
+                    background-color: var(--surface-c);
                 }
 
+                // the focus ring of the theme, inside the bar (only for the keyboard, not after a click)
                 &:focus {
-                    z-index: 1;
                     outline: 0 none;
-                    transition: box-shadow .2s;
-                    box-shadow: inset 0 0 0 0.2em core.$focusBorderColor;
+                }
+
+                &:focus-visible {
+                    z-index: 1;
+                    outline: var(--p-focus-ring-width) var(--p-focus-ring-style) var(--p-focus-ring-color);
+                    outline-offset: calc(-1 * var(--p-focus-ring-width));
+                }
+
+                .pi {
+                  margin-inline-end: 5px;
                 }
             }
 
             &.topbar-submenu {
                 position: relative;
 
-                .ui-overlay-badge {
+                .p-overlay-badge {
                     display: inline;
                 }
 
@@ -120,17 +160,20 @@
                     display: none;
                     position: absolute;
                     transform-origin: top;
-                    top: 70px;
-                    right: 0;
-                    width: 275px;
-                    max-height: 400px;
-                    background-color: var(--surface-f);
-                    box-shadow: 0 2px 4px -1px rgba(0,0,0,.2), 0 4px 5px 0 rgba(0,0,0,.14), 0 1px 10px 0 rgba(0,0,0,.12);
+                    top: var(--layout-topbar-height);
+                    inset-inline-end: 0;
+                    width: 350px;
+                    max-height: 450px;
+                    /* popover like the PrimeFaces overlays (p-backdrop-overlay): translucent and blurred in Glass */
+                    background-color: var(--p-overlay-popover-background);
+                    color: var(--p-overlay-popover-color);
+                    border: 1px solid var(--p-overlay-popover-border-color);
+                    border-radius: var(--p-overlay-popover-border-radius);
+                    box-shadow: var(--p-overlay-popover-shadow);
                     overflow: auto;
                     list-style-type: none;
                     padding: 1rem;
                     margin: 0;
-                    border-radius: 3px;
                     animation-duration: .12s;
 
                     > li {
@@ -141,8 +184,8 @@
                             color: var(--text-color-secondary);
                             font-weight: 600;
                             user-select: none;
-                            padding: 1.5rem 0 1rem 0;
-                            font-size: 0.857rem;
+                            padding: 1rem 0 0.6rem 0;
+                            font-size: calc(var(--layout-text-rem) * 0.857);
                             text-transform: uppercase;
                 
                             &:first-child {
@@ -154,7 +197,7 @@
                     a {
                         text-decoration: none;
                         color: var(--text-color);
-                        padding: .5rem;
+                        padding: .2rem;
                         display: flex;
                         align-items: center;
                         user-select: none;
@@ -166,7 +209,7 @@
                         }
 
                         span {
-                            margin-left: .5rem;
+                            margin-inline-start: .5rem;
                         }
 
                         i {
@@ -176,7 +219,7 @@
 
                         img {
                             width: 32px;
-                            margin-right: .5rem;
+                            margin-inline-end: .5rem;
                         }
                     }
                 }

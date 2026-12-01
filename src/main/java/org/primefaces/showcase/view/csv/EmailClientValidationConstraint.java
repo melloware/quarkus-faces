@@ -1,7 +1,7 @@
 /*
  * The MIT License
  *
- * Copyright (c) 2009-2024 PrimeTek Informatics
+ * Copyright (c) 2009-2026 PrimeFaces
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
@@ -24,12 +24,13 @@
 package org.primefaces.showcase.view.csv;
 
 import io.quarkus.runtime.annotations.RegisterForReflection;
+
 import org.primefaces.validate.bean.AbstractClientValidationConstraint;
 
 /**
  * ClientValidationConstraint for @Email annotation
  */
-@RegisterForReflection
+@RegisterForReflection(serialization = true)
 public class EmailClientValidationConstraint extends AbstractClientValidationConstraint {
 
     public static final String MESSAGE_METADATA = "data-p-email-msg";

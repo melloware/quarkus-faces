@@ -21,6 +21,8 @@
  */
 package org.primefaces.showcase.view.chartjs;
 
+import io.quarkus.runtime.annotations.RegisterForReflection;
+
 import jakarta.annotation.PostConstruct;
 import jakarta.enterprise.context.RequestScoped;
 import jakarta.faces.application.FacesMessage;
@@ -31,6 +33,7 @@ import java.io.Serializable;
 
 import org.primefaces.extensions.event.EChartEvent;
 
+@RegisterForReflection(serialization = true)
 @Named
 @RequestScoped
 public class EChartController implements Serializable {

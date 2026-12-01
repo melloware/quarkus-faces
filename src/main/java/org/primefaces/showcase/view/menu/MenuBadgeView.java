@@ -1,7 +1,7 @@
 /*
  * The MIT License
  *
- * Copyright (c) 2009-2024 PrimeTek Informatics
+ * Copyright (c) 2009-2026 PrimeFaces
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
@@ -23,18 +23,20 @@
  */
 package org.primefaces.showcase.view.menu;
 
+import io.quarkus.runtime.annotations.RegisterForReflection;
+
+
+import org.primefaces.model.badge.BadgeModel;
+import org.primefaces.model.badge.DefaultBadgeModel;
+
 import jakarta.annotation.PostConstruct;
 import jakarta.enterprise.context.RequestScoped;
 import jakarta.inject.Named;
 
-import io.quarkus.runtime.annotations.RegisterForReflection;
-import org.primefaces.model.badge.BadgeModel;
-import org.primefaces.model.badge.DefaultBadgeModel;
 
-
+@RegisterForReflection(serialization = true)
 @Named
 @RequestScoped
-@RegisterForReflection(serialization = true)
 public class MenuBadgeView {
 
     private BadgeModel badgeModel;

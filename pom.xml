@@ -4,7 +4,7 @@
     <modelVersion>4.0.0</modelVersion>
     <groupId>com.melloware</groupId>
     <artifactId>quarkus-faces</artifactId>
-    <version>16.0.3</version>
+    <version>17.0.0-M1</version>
     <packaging>quarkus</packaging>
     <name>quarkus-faces</name>
     <description>Quarkus version of the PrimeFaces Showcase with many optimizations</description>
@@ -13,9 +13,9 @@
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <maven.compiler.release>21</maven.compiler.release>
         <lombok.version>1.18.48</lombok.version>
-        <myfaces.version>4.1.4</myfaces.version>
-        <omnifaces-quarkus.version>5.5.7</omnifaces-quarkus.version>
-        <primefaces-quarkus.version>4.16.3</primefaces-quarkus.version>
+        <myfaces.version>4.1.5-SNAPSHOT</myfaces.version>
+        <omnifaces-quarkus.version>5.5.8</omnifaces-quarkus.version>
+        <primefaces-quarkus.version>4.17.0-M1</primefaces-quarkus.version>
         <quarkus.version>3.40.1.2</quarkus.version>
     </properties>
     <dependencyManagement>
@@ -88,23 +88,24 @@
             <artifactId>quarkus-omnifaces</artifactId>
             <version>${omnifaces-quarkus.version}</version>
         </dependency>
-        <!-- Extra Themes -->
-        <dependency>
-            <groupId>org.primefaces</groupId>
-            <artifactId>primefaces-themes</artifactId>
-            <version>16.0.3</version>
-        </dependency>
-        <!-- JS and CSS -->
+        <!-- JS and CSS from mvnpm, served below /_static/ -->
         <dependency>
             <groupId>org.mvnpm</groupId>
             <artifactId>primeflex</artifactId>
             <version>4.0.0</version>
             <scope>runtime</scope>
         </dependency>
+        <!-- markdown of the documentation sidebar (template/submenu.xhtml) -->
         <dependency>
             <groupId>org.mvnpm</groupId>
-            <artifactId>prismjs</artifactId>
-            <version>1.30.0</version>
+            <artifactId>marked</artifactId>
+            <version>18.4.0</version>
+            <scope>runtime</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.mvnpm</groupId>
+            <artifactId>dompurify</artifactId>
+            <version>3.5.0</version>
             <scope>runtime</scope>
         </dependency>
         <!-- File Upload -->
@@ -280,6 +281,10 @@
                     <useDataUri>false</useDataUri>
                     <languageIn>ECMASCRIPT_2020</languageIn>
                     <languageOut>ECMASCRIPT_2020</languageOut>
+                    <!-- the prebuilt Shiki bundle of the PrimeFaces showcase, with syntax Closure Compiler can't parse -->
+                    <excludes>
+                        <exclude>**/shiki-highlight.js</exclude>
+                    </excludes>
                 </configuration>
                 <executions>
                     <execution>

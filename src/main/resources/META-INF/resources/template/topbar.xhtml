@@ -1,83 +1,87 @@
-<ui:composition xmlns="http://www.w3.org/1999/xhtml" xmlns:h="jakarta.faces.html"
+<ui:composition xmlns="http://www.w3.org/1999/xhtml" xmlns:h="jakarta.faces.html" xmlns:f="jakarta.faces.core"
                 xmlns:ui="jakarta.faces.facelets" xmlns:p="primefaces">
 
-    <div class="layout-topbar">
-        <a class="menu-button" tabindex="0">
-            <i class="pi pi-bars"></i>
-        </a>
-        <h:link styleClass="logo" outcome="/index.xhtml">
-            <p:graphicImage name="images/primefaces-logo.svg" library="showcase" height="33" width="180"
-                            alt="Quarkus Faces"/>
-        </h:link>
-        <p:outputPanel id="app-theme-logo" class="app-theme">
-            <p:graphicImage id="app-theme-image" name="images/themes/#{app.themeImage}" library="showcase"/>
-            <p:tooltip for="app-theme-logo" value="#{app.theme}" position="bottom" showDelay="0"/>
-        </p:outputPanel>
+    <ui:fragment rendered="false">
+        <div class="layout-news">
+            <div class="layout-news-container">
+                <div class="layout-news-content">
+                    <span class="layout-news-text">Summer Sale is here 🏖️ Get 50% off with code PRSM25</span>
+                    <a class="layout-news-link" href="https://www.primefaces.org/blog/summer-sale-2025" target="_blank" rel="noopener noreferrer">Learn More</a>
+                </div>
+                <a class="layout-news-close">
+                    <span class="pi pi-times"></span>
+                </a>
+            </div>
+        </div>
+    </ui:fragment>
 
-        <h:form styleClass="topbar-form">
-            <ul class="topbar-menu">
+    <div class="layout-topbar p-backdrop-navigation">
+        <div class="layout-topbar-inner">
+            <a class="menu-button" tabindex="0">
+                <i class="pi pi-bars"></i>
+            </a>
+            <h:link styleClass="logo" outcome="/index.xhtml" title="QuarkusFaces Home">
+                <ui:include src="/template/quarkus-logo.xhtml"/>
+            </h:link>
+
+            <h:form styleClass="topbar-form">
+                <ul class="topbar-menu">
                 <li class="topbar-submenu">
-                    <a tabindex="0"><i class="pi pi-palette mr-2"></i>Themes</a>
-                    <ul class="connected-overlay-in">
-
-                        <li class="topbar-submenu-header">PRIMEONE</li>
-                        <li><p:commandLink actionListener="#{app.changeTheme('saga-blue', false)}"
-                                           oncomplete="window.location.reload();"
-                                           update=":app-theme-logo"><h:graphicImage
-                                name="showcase/images/themes/saga-blue.png"
-                                alt="Saga"/><span>Saga</span></p:commandLink>
-                        </li>
-                        <li><p:commandLink actionListener="#{app.changeTheme('vela-blue', true)}"
-                                           oncomplete="window.location.reload();"
-                                           update=":app-theme-logo"><h:graphicImage
-                                name="showcase/images/themes/vela-blue.png"
-                                alt="Vela"/><span>Vela</span></p:commandLink>
-                        </li>
-                        <li><p:commandLink actionListener="#{app.changeTheme('arya-blue', true)}"
-                                           oncomplete="window.location.reload();"
-                                           update=":app-theme-logo"><h:graphicImage
-                                name="showcase/images/themes/arya-blue.png"
-                                alt="Arya"/><span>Arya</span></p:commandLink>
-                        </li>
-                        <li class="topbar-submenu-header">LEGACY</li>
-                        <li><p:commandLink actionListener="#{app.changeTheme('nova-light', false)}"
-                                           oncomplete="window.location.reload();"
-                                           update=":app-theme-logo"><h:graphicImage
-                                name="showcase/images/themes/nova.png" alt="Nova"/><span>Nova</span></p:commandLink>
-                        </li>
-                        <li><p:commandLink actionListener="#{app.changeTheme('nova-dark', true)}"
-                                           oncomplete="window.location.reload();"
-                                           update=":app-theme-logo"><h:graphicImage
-                                name="showcase/images/themes/nova-alt.png"
-                                alt="Nova Alt"/><span>Nova Alt</span></p:commandLink></li>
-                        <li><p:commandLink actionListener="#{app.changeTheme('nova-colored', true)}"
-                                           oncomplete="window.location.reload();"
-                                           update=":app-theme-logo"><h:graphicImage
-                                name="showcase/images/themes/nova-accent.png"
-                                alt="Nova Accent"/><span>Nova Accent</span></p:commandLink></li>
-                        <li><p:commandLink actionListener="#{app.changeTheme('luna-amber', true)}"
-                                           oncomplete="window.location.reload();"
-                                           update=":app-theme-logo"><h:graphicImage
-                                name="showcase/images/themes/luna-amber.png"
-                                alt="Luna Amber"/><span>Luna Amber</span></p:commandLink></li>
-                        <li><p:commandLink actionListener="#{app.changeTheme('luna-blue', true)}"
-                                           oncomplete="window.location.reload();"
-                                           update=":app-theme-logo"><h:graphicImage
-                                name="showcase/images/themes/luna-blue.png"
-                                alt="Luna Blue"/><span>Luna Blue</span></p:commandLink></li>
-                        <li><p:commandLink actionListener="#{app.changeTheme('luna-green', true)}"
-                                           oncomplete="window.location.reload();"
-                                           update=":app-theme-logo"><h:graphicImage
-                                name="showcase/images/themes/luna-green.png"
-                                alt="Luna Green"/><span>Luna Green</span></p:commandLink></li>
-                        <li><p:commandLink actionListener="#{app.changeTheme('luna-pink', true)}"
-                                           oncomplete="window.location.reload();"
-                                           update=":app-theme-logo"><h:graphicImage
-                                name="showcase/images/themes/luna-pink.png"
-                                alt="Luna Pink"/><span>Luna Pink</span></p:commandLink></li>
+                        <a tabindex="0">
+                            <i class="pi pi-cog"></i>
+                            Settings
+                        </a>
+                        <ul class="connected-overlay-in p-backdrop-overlay">
+                            <li class="topbar-submenu-header">Locale</li>
+                            <p>Change the locale of the datepicker, schedule and client side validation messages.</p>
+                            <p:selectOneMenu id="locale" value="#{app.locale}" converter="#{localeConverter}"
+                                             style="width:300px" panelStyle="width:300px;height:350px;" height="350px"
+                                             var="l" filter="true" filterMatchMode="startsWith">
+                                <f:selectItems value="#{countryService.locales}" var="locale"
+                                               itemLabel="#{locale.displayLanguage}" itemValue="#{locale}"/>
+                                <p:ajax oncomplete="window.location.reload();"/>
+                                <p:column style="width:10%">
+                                    <span class="flag flag-#{l.code}" style="width: 30px; height: 20px"/>
+                                </p:column>
+                                <p:column>
+                                    <f:facet name="header">
+                                        <h:outputText value="Language"/>
+                                    </f:facet>
+                                    <h:outputText value="#{l.displayLanguage}"/>
+                                </p:column>
+                            </p:selectOneMenu>
+                        </ul>
+                    </li>
+                <li class="topbar-submenu">
+                    <a tabindex="0"><i class="pi pi-bolt"></i>Quarkus</a>
+                    <ul class="connected-overlay-in p-backdrop-overlay">
+                        <li><a href="https://github.com/melloware/quarkus-faces" target="_blank" rel="noopener noreferrer"><i class="pi pi-github"></i><span>QuarkusFaces Source</span></a></li>
+                        <li><a href="https://github.com/quarkiverse/quarkus-primefaces" target="_blank" rel="noopener noreferrer"><i class="pi pi-box"></i><span>Quarkus PrimeFaces</span></a></li>
+                        <li><a href="https://github.com/quarkiverse/quarkus-omnifaces" target="_blank" rel="noopener noreferrer"><i class="pi pi-box"></i><span>Quarkus OmniFaces</span></a></li>
+                        <li><a href="https://github.com/apache/myfaces/tree/main/extensions/quarkus" target="_blank" rel="noopener noreferrer"><i class="pi pi-box"></i><span>MyFaces Quarkus</span></a></li>
+                        <li><a href="https://www.primefaces.org/showcase-ext/" target="_blank" rel="noopener noreferrer"><i class="pi pi-th-large"></i><span>PrimeFaces Extensions</span></a></li>
+                        <li><a href="https://quarkus.io" target="_blank" rel="noopener noreferrer"><i class="pi pi-bolt"></i><span>Quarkus.io</span></a></li>
                     </ul>
                 </li>
-            </ul>
-        </h:form>
+                <li class="topbar-submenu">
+                    <a tabindex="0"><i class="pi pi-graduation-cap"></i>Resources</a>
+                    <ul class="connected-overlay-in p-backdrop-overlay">
+                        <li><h:link outcome="/support"><i class="pi pi-briefcase"></i><span>Support</span></h:link></li>
+                        <li><a href="https://github.com/orgs/primefaces/discussions"><i class="pi pi-comments"></i><span>Forum</span></a></li>
+                        <li><a href="https://discord.gg/gzKFYnpmCY" target="_blank"><i class="pi pi-discord"></i><span>Discord Chat</span></a></li>
+                        <li><a href="https://github.com/primefaces/primefaces" target="_blank"><i class="pi pi-github"></i><span>Source Code</span></a></li>
+                        <li><a href="https://www.primefaces.org/store" target="_blank"><i class="pi pi-shopping-bag"></i><span>PrimeStore</span></a></li>
+                        <li><a href="https://www.primefaces.org/category/primefaces/" target="_blank"><i class="pi pi-pen-to-square"></i><span>Blog</span></a></li>
+                        <li><a href="https://www.youtube.com/channel/UCTgmp69aBOlLnPEqlUyetWw/featured" target="_blank"><i class="pi pi-youtube"></i><span>PrimeTV</span></a></li>
+                        <li><a href="https://twitter.com/primefaces?lang=en" target="_blank"><i class="pi pi-twitter"></i><span>Twitter</span></a></li>
+                        <li><a href="https://www.primefaces.org/whouses" target="_blank"><i class="pi pi-building"></i><span>Who Uses</span></a></li>
+                        <li><a href="https://www.primefaces.org/newsletter" target="_blank"><i class="pi pi-envelope"></i><span>Newsletter</span></a></li>
+                        <li><a href="https://gear.primefaces.org" target="_blank"><i class="pi pi-shopping-bag"></i><span>Gear Store</span></a></li>
+                        <li><a href="https://www.primetek.com.tr" target="_blank"><i class="pi pi-info-circle"></i><span>About PrimeTek</span></a></li>
+                    </ul>
+                </li>
+                </ul>
+            </h:form>
+        </div>
     </div>
 </ui:composition>

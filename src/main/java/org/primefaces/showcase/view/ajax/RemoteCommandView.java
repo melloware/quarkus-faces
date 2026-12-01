@@ -1,7 +1,7 @@
 /*
  * The MIT License
  *
- * Copyright (c) 2009-2024 PrimeTek Informatics
+ * Copyright (c) 2009-2026 PrimeFaces
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
@@ -23,17 +23,18 @@
  */
 package org.primefaces.showcase.view.ajax;
 
+import io.quarkus.runtime.annotations.RegisterForReflection;
+
+import org.primefaces.PrimeFaces;
+
 import jakarta.enterprise.context.RequestScoped;
 import jakarta.faces.application.FacesMessage;
 import jakarta.faces.context.FacesContext;
 import jakarta.inject.Named;
 
-import io.quarkus.runtime.annotations.RegisterForReflection;
-import org.primefaces.PrimeFaces;
-
+@RegisterForReflection(serialization = true)
 @Named
 @RequestScoped
-@RegisterForReflection(serialization = true)
 public class RemoteCommandView {
 
     public void execute() {
@@ -42,7 +43,8 @@ public class RemoteCommandView {
         if (param1 != null || param2 != null) {
             FacesContext.getCurrentInstance().addMessage(null,
                     new FacesMessage(FacesMessage.SEVERITY_INFO, "Executed", "param1: " + param1 + ", param2: " + param2));
-        } else {
+        }
+        else {
             FacesContext.getCurrentInstance().addMessage(null,
                     new FacesMessage(FacesMessage.SEVERITY_INFO, "Executed", "Using RemoteCommand."));
         }

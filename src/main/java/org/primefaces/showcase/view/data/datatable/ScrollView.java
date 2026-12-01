@@ -1,7 +1,7 @@
 /*
  * The MIT License
  *
- * Copyright (c) 2009-2024 PrimeTek Informatics
+ * Copyright (c) 2009-2026 PrimeFaces
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
@@ -23,25 +23,25 @@
  */
 package org.primefaces.showcase.view.data.datatable;
 
-import jakarta.annotation.PostConstruct;
-import jakarta.faces.view.ViewScoped;
-import jakarta.inject.Inject;
-import jakarta.inject.Named;
-import java.io.Serializable;
-import java.util.List;
-
 import io.quarkus.runtime.annotations.RegisterForReflection;
+
 import org.primefaces.model.LazyDataModel;
 import org.primefaces.showcase.domain.Customer;
 import org.primefaces.showcase.service.CustomerService;
 
+import java.io.Serializable;
+import java.util.List;
+
+import jakarta.annotation.PostConstruct;
+import jakarta.faces.view.ViewScoped;
+import jakarta.inject.Inject;
+import jakarta.inject.Named;
+
+@RegisterForReflection(serialization = true)
 @Named("dtScrollView")
 @ViewScoped
-@RegisterForReflection(serialization = true)
 public class ScrollView implements Serializable {
 
-    @Inject
-    CustomerService service;
     private List<Customer> products1;
     private List<Customer> products2;
     private List<Customer> products3;
@@ -49,6 +49,9 @@ public class ScrollView implements Serializable {
     private List<Customer> products5;
     private List<Customer> products6;
     private LazyDataModel<Customer> lazyModel;
+
+    @Inject
+    private CustomerService service;
 
     @PostConstruct
     public void init() {

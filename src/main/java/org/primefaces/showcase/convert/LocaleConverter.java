@@ -1,7 +1,7 @@
 /*
  * The MIT License
  *
- * Copyright (c) 2009-2021 PrimeTek
+ * Copyright (c) 2009-2026 PrimeFaces
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
@@ -23,6 +23,11 @@
  */
 package org.primefaces.showcase.convert;
 
+import io.quarkus.runtime.annotations.RegisterForReflection;
+
+import org.primefaces.showcase.domain.Country;
+import org.primefaces.showcase.service.CountryService;
+
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.faces.application.FacesMessage;
 import jakarta.faces.component.UIComponent;
@@ -33,36 +38,37 @@ import jakarta.faces.convert.FacesConverter;
 import jakarta.inject.Inject;
 import jakarta.inject.Named;
 
-import org.primefaces.showcase.domain.Country;
-import org.primefaces.showcase.service.CountryService;
-
+@RegisterForReflection(serialization = true)
 @Named
 @ApplicationScoped
 @FacesConverter(value = "localeConverter", managed = true)
 public class LocaleConverter implements Converter<Country> {
 
     @Inject
-    CountryService countryService;
+    private CountryService countryService;
 
-	@Override
-	public Country getAsObject(FacesContext context, UIComponent component, String value) {
-		if (value != null && value.trim().length() > 0) {
+    @Override
+    public Country getAsObject(FacesContext context, UIComponent component, String value) {
+        if (value != null && value.trim().length() > 0) {
             try {
                 return countryService.getLocalesAsMap().get(Integer.parseInt(value));
-            } catch (NumberFormatException e) {
+            }
+            catch (NumberFormatException e) {
                 throw new ConverterException(new FacesMessage(FacesMessage.SEVERITY_ERROR, "Conversion Error", "Not a valid locale."));
             }
-        } else {
+        }
+        else {
             return null;
         }
-	}
+    }
 
-	@Override
-	public String getAsString(FacesContext context, UIComponent component, Country value) {
-		if (value != null) {
+    @Override
+    public String getAsString(FacesContext context, UIComponent component, Country value) {
+        if (value != null) {
             return String.valueOf(value.getId());
-        } else {
+        }
+        else {
             return null;
         }
-	}
+    }
 }

@@ -1,7 +1,7 @@
 /*
  * The MIT License
  *
- * Copyright (c) 2009-2024 PrimeTek Informatics
+ * Copyright (c) 2009-2026 PrimeFaces
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
@@ -23,22 +23,24 @@
  */
 package org.primefaces.showcase.view.misc;
 
+import io.quarkus.runtime.annotations.RegisterForReflection;
+
+import org.primefaces.PrimeFaces;
+import org.primefaces.context.PrimeApplicationContext;
+
+import java.io.Serializable;
+
 import jakarta.faces.application.FacesMessage;
 import jakarta.faces.context.FacesContext;
 import jakarta.faces.view.ViewScoped;
 import jakarta.inject.Named;
-import java.io.Serializable;
 
-import io.quarkus.runtime.annotations.RegisterForReflection;
-import org.primefaces.PrimeFaces;
-import org.primefaces.context.PrimeApplicationContext;
-
+@RegisterForReflection(serialization = true)
 @Named
 @ViewScoped
-@RegisterForReflection(serialization = true)
 public class CspView implements Serializable {
 
-    private final boolean cspEnabled;
+    private boolean cspEnabled;
     private String userSuppliedInput;
 
     public CspView() {

@@ -1,7 +1,7 @@
 /*
  * The MIT License
  *
- * Copyright (c) 2009-2024 PrimeTek Informatics
+ * Copyright (c) 2009-2026 PrimeFaces
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
@@ -23,20 +23,22 @@
  */
 package org.primefaces.showcase.view.data.tree;
 
-import jakarta.annotation.PostConstruct;
-import jakarta.faces.view.ViewScoped;
-import jakarta.inject.Named;
-import java.io.Serializable;
-import java.util.Locale;
-
 import io.quarkus.runtime.annotations.RegisterForReflection;
+
 import org.primefaces.model.DefaultTreeNode;
 import org.primefaces.model.TreeNode;
 import org.primefaces.util.LangUtils;
 
+import java.io.Serializable;
+import java.util.Locale;
+
+import jakarta.annotation.PostConstruct;
+import jakarta.faces.view.ViewScoped;
+import jakarta.inject.Named;
+
+@RegisterForReflection(serialization = true)
 @Named("treeBasicView")
 @ViewScoped
-@RegisterForReflection(serialization = true)
 public class BasicView implements Serializable {
 
     private TreeNode root;

@@ -1,7 +1,7 @@
 /*
  * The MIT License
  *
- * Copyright (c) 2009-2024 PrimeTek Informatics
+ * Copyright (c) 2009-2026 PrimeFaces
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
@@ -23,23 +23,26 @@
  */
 package org.primefaces.showcase.view.data.timeline;
 
-import jakarta.annotation.PostConstruct;
-import jakarta.faces.view.ViewScoped;
-import jakarta.inject.Named;
-import java.io.Serializable;
-import java.time.LocalDateTime;
-import java.util.PrimitiveIterator;
-import java.util.Random;
-
 import io.quarkus.runtime.annotations.RegisterForReflection;
+
 import org.primefaces.component.timeline.TimelineUpdater;
 import org.primefaces.event.timeline.TimelineLazyLoadEvent;
 import org.primefaces.model.timeline.TimelineEvent;
 import org.primefaces.model.timeline.TimelineModel;
 
+import java.io.Serializable;
+import java.time.LocalDateTime;
+import java.util.PrimitiveIterator;
+import java.util.Random;
+import java.util.concurrent.ThreadLocalRandom;
+
+import jakarta.annotation.PostConstruct;
+import jakarta.faces.view.ViewScoped;
+import jakarta.inject.Named;
+
+@RegisterForReflection(serialization = true)
 @Named
 @ViewScoped
-@RegisterForReflection(serialization = true)
 public class LazyTimelineView implements Serializable {
 
     private TimelineModel<String, ?> model;
@@ -64,8 +67,9 @@ public class LazyTimelineView implements Serializable {
     public void onLazyLoad(TimelineLazyLoadEvent e) {
         try {
             // simulate time-consuming loading before adding new events
-            Thread.sleep((long) (1000 * Math.random() + 100));
-        } catch (InterruptedException ex) {
+            Thread.sleep((long) (1000 * ThreadLocalRandom.current().nextDouble() + 100));
+        }
+        catch (InterruptedException ex) {
             // ignore
         }
 
@@ -96,13 +100,14 @@ public class LazyTimelineView implements Serializable {
                         .data("Event " + randomInts.nextInt())
                         .startDate(curDate)
                         .build(), timelineUpdater);
-            } else {
+            }
+            else {
                 // event with start and end dates
                 model.add(TimelineEvent.<String>builder()
-                                .data("Event " + randomInts.nextInt())
-                                .startDate(curDate)
-                                .endDate(curDate.plusHours(18))
-                                .build(),
+                        .data("Event " + randomInts.nextInt())
+                        .startDate(curDate)
+                        .endDate(curDate.plusHours(18))
+                        .build(),
                         timelineUpdater);
             }
 
@@ -115,12 +120,12 @@ public class LazyTimelineView implements Serializable {
         model.clear();
     }
 
-    public float getPreloadFactor() {
-        return preloadFactor;
-    }
-
     public void setPreloadFactor(float preloadFactor) {
         this.preloadFactor = preloadFactor;
+    }
+
+    public float getPreloadFactor() {
+        return preloadFactor;
     }
 
     public long getZoomMax() {

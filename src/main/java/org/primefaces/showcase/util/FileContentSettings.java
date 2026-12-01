@@ -1,7 +1,7 @@
 /*
  * The MIT License
  *
- * Copyright (c) 2009-2021 PrimeTek
+ * Copyright (c) 2009-2026 PrimeFaces
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
@@ -23,8 +23,6 @@
  */
 package org.primefaces.showcase.util;
 
-import io.quarkus.runtime.annotations.RegisterForReflection;
-
 /**
  * FileContentSettings
  *
@@ -32,7 +30,6 @@ import io.quarkus.runtime.annotations.RegisterForReflection;
  * @version $Revision$
  * @since 6.3
  */
-@RegisterForReflection
 public class FileContentSettings {
 
     private Marker[] startMarkers = null;

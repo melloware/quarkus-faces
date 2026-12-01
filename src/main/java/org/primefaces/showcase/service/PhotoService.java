@@ -1,7 +1,7 @@
 /*
  * The MIT License
  *
- * Copyright (c) 2009-2023 PrimeTek Informatics
+ * Copyright (c) 2009-2026 PrimeFaces
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
@@ -23,16 +23,18 @@
  */
 package org.primefaces.showcase.service;
 
+import io.quarkus.runtime.annotations.RegisterForReflection;
+
+import org.primefaces.showcase.domain.Photo;
+
 import java.util.ArrayList;
 import java.util.List;
-
 
 import jakarta.annotation.PostConstruct;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Named;
 
-import org.primefaces.showcase.domain.Photo;
-
+@RegisterForReflection(serialization = true)
 @Named
 @ApplicationScoped
 public class PhotoService {

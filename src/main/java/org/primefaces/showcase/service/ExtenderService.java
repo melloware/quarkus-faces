@@ -1,7 +1,7 @@
 /*
  * The MIT License
  *
- * Copyright (c) 2009-2021 PrimeTek
+ * Copyright (c) 2009-2026 PrimeFaces
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
@@ -23,47 +23,46 @@
  */
 package org.primefaces.showcase.service;
 
+import io.quarkus.runtime.annotations.RegisterForReflection;
+
+import org.primefaces.component.schedule.Schedule;
+
 import java.io.IOException;
 import java.io.InputStream;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Properties;
 
-
-import io.quarkus.runtime.annotations.RegisterForReflection;
 import jakarta.enterprise.context.ApplicationScoped;
-import jakarta.faces.context.FacesContext;
 import jakarta.inject.Named;
-
-import org.primefaces.component.schedule.Schedule;
 
 /**
  * Provides the examples for the [@code extender} options of various components,
  * such as the {@link Schedule}.
  */
+@RegisterForReflection(serialization = true)
 @Named
 @ApplicationScoped
 public class ExtenderService {
 
     public Map<String, ExtenderExample> createExtenderExamples() {
-        final Properties properties = new Properties();
+        Properties properties = new Properties();
 
-        try (final InputStream inStream = FacesContext.getCurrentInstance().getExternalContext()
-                    .getResourceAsStream("/schedule-extender-examples.properties")) {
+        try (InputStream inStream = ExtenderService.class.getResourceAsStream("/schedule-extender-examples.properties")) {
             properties.load(inStream);
         }
         catch (IOException e) {
             e.printStackTrace();
         }
 
-        final Map<String, ExtenderExample> extenderExamples = new HashMap<>();
+        Map<String, ExtenderExample> extenderExamples = new HashMap<>();
 
-        for (final String key : properties.stringPropertyNames()) {
+        for (String key : properties.stringPropertyNames()) {
             if (key != null && key.endsWith(".name")) {
-                final String baseKey = key.substring(0, key.length() - 5);
-                final ExtenderExample example = new ExtenderExample(baseKey, properties);
+                String baseKey = key.substring(0, key.length() - 5);
+                ExtenderExample example = new ExtenderExample(baseKey, properties);
                 if (example.getName() != null && example.getValue() != null && !example.getName().trim().isEmpty()
-                            && !example.getValue().trim().isEmpty()) {
+                        && !example.getValue().trim().isEmpty()) {
                     extenderExamples.put(baseKey, example);
                 }
             }
@@ -72,14 +71,13 @@ public class ExtenderService {
         return extenderExamples;
     }
 
-    @RegisterForReflection
     public static class ExtenderExample {
-        private final String details;
-        private final String html;
-        private final String key;
-        private final String link;
-        private final String name;
-        private final String value;
+        private String details;
+        private String html;
+        private String key;
+        private String link;
+        private String name;
+        private String value;
 
         public ExtenderExample(String key, Properties properties) {
             this.key = key;

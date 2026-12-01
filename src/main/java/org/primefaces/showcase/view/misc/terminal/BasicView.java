@@ -1,7 +1,7 @@
 /*
  * The MIT License
  *
- * Copyright (c) 2009-2024 PrimeTek Informatics
+ * Copyright (c) 2009-2026 PrimeFaces
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
@@ -23,27 +23,31 @@
  */
 package org.primefaces.showcase.view.misc.terminal;
 
-import jakarta.faces.view.ViewScoped;
-import jakarta.inject.Named;
-import java.io.Serializable;
-import java.util.Date;
-
 import io.quarkus.runtime.annotations.RegisterForReflection;
 
+import java.io.Serializable;
+import java.time.ZonedDateTime;
+import java.time.format.DateTimeFormatter;
+
+import jakarta.faces.view.ViewScoped;
+import jakarta.inject.Named;
+
+@RegisterForReflection(serialization = true)
 @Named("terminalBasicView")
 @ViewScoped
-@RegisterForReflection(serialization = true)
 public class BasicView implements Serializable {
 
     public String handleCommand(String command, String[] params) {
         if ("greet".equals(command)) {
             if (params.length > 0) {
                 return "Hello " + params[0];
-            } else {
+            }
+            else {
                 return "Hello Stranger";
             }
-        } else if ("date".equals(command)) {
-            return new Date().toString();
+        }
+        else if ("date".equals(command)) {
+            return ZonedDateTime.now().format(DateTimeFormatter.RFC_1123_DATE_TIME);
         }
 
         return command + " not found";

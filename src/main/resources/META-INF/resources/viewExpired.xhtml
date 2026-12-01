@@ -3,10 +3,11 @@
                 xmlns:h="jakarta.faces.html"
                 xmlns:f="jakarta.faces.core"
                 xmlns:p="primefaces"
-                template="template/template.xhtml">
+                template="/template/template.xhtml">
     
     <ui:define name="head">
-        <style type="text/css">
+        <meta http-equiv="refresh" content="0;url=#{request.contextPath}/index.xhtml" />
+        <style>
             .content-source {
                 display: none
             }
@@ -22,6 +23,10 @@
     </ui:define>
 
     <ui:define name="implementation">
+        <h1>Session expired</h1>
+        <h3>You will be redirected to index page</h3>
+        <p><a href="#{request.contextPath}/index.xhtml">Click here if redirect didn't work or when you're impatient</a>.</p>
+
         <h:outputText value="#{pfExceptionHandler.formattedStackTrace}" escape="false" />
     </ui:define>
 

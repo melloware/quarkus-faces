@@ -1,7 +1,7 @@
 /*
  * The MIT License
  *
- * Copyright (c) 2009-2024 PrimeTek Informatics
+ * Copyright (c) 2009-2026 PrimeFaces
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
@@ -23,37 +23,47 @@
  */
 package org.primefaces.showcase.view.multimedia;
 
-import jakarta.enterprise.context.RequestScoped;
-import jakarta.faces.context.FacesContext;
-import jakarta.inject.Inject;
-import jakarta.inject.Named;
-import java.io.Serializable;
-import java.util.List;
-
 import io.quarkus.runtime.annotations.RegisterForReflection;
+
 import org.primefaces.model.DefaultStreamedContent;
 import org.primefaces.model.StreamedContent;
 import org.primefaces.showcase.domain.Photo;
 import org.primefaces.showcase.service.PhotoService;
 
+import java.io.Serializable;
+import java.util.List;
+
+import jakarta.annotation.PostConstruct;
+import jakarta.enterprise.context.RequestScoped;
+import jakarta.faces.context.FacesContext;
+import jakarta.faces.event.PhaseId;
+import jakarta.inject.Inject;
+import jakarta.inject.Named;
+
+@RegisterForReflection(serialization = true)
 @Named
 @RequestScoped
-@RegisterForReflection(serialization = true)
 public class DynamicGalleriaView implements Serializable {
 
-    @Inject
-    PhotoService service;
     private List<Photo> photos;
+
+    @Inject
+    private PhotoService service;
+
+    @PostConstruct
+    public void init() {
+        photos = service.getPhotos();
+    }
 
     public StreamedContent getPhotoAsStreamedContent() {
         FacesContext facesContext = FacesContext.getCurrentInstance();
-        String photoId = facesContext.getExternalContext().getRequestParameterMap().get("photoId");
-        if (photoId == null) {
-            photoId = getPhotos().stream().findFirst().get().getId();
+        if (facesContext.getCurrentPhaseId() == PhaseId.RENDER_RESPONSE) {
+            return DefaultStreamedContent.DUMMY; // might get invoked already during rendering, check the docs
         }
-        String finalPhotoId = photoId;
-        Photo photo = getPhotos().stream()
-                .filter(p -> p.getId().equals(finalPhotoId))
+
+        String photoId = facesContext.getExternalContext().getRequestParameterMap().get("photoId");
+        Photo photo = photos.stream()
+                .filter(p -> p.getId().equals(photoId))
                 .findFirst().get();
 
         return DefaultStreamedContent.builder()
@@ -64,9 +74,6 @@ public class DynamicGalleriaView implements Serializable {
     }
 
     public List<Photo> getPhotos() {
-        if (photos == null) {
-            photos = service.getPhotos();
-        }
         return photos;
     }
 

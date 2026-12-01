@@ -1,7 +1,7 @@
 /*
  * The MIT License
  *
- * Copyright (c) 2009-2024 PrimeTek Informatics
+ * Copyright (c) 2009-2026 PrimeFaces
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
@@ -23,21 +23,23 @@
  */
 package org.primefaces.showcase.view.df;
 
-import jakarta.annotation.PostConstruct;
-import jakarta.enterprise.context.RequestScoped;
-import jakarta.faces.context.FacesContext;
-import jakarta.inject.Named;
+import io.quarkus.runtime.annotations.RegisterForReflection;
+
+import org.primefaces.PrimeFaces;
+import org.primefaces.event.SelectEvent;
+
 import java.time.LocalDateTime;
 import java.util.HashMap;
 import java.util.Map;
 
-import io.quarkus.runtime.annotations.RegisterForReflection;
-import org.primefaces.PrimeFaces;
-import org.primefaces.event.SelectEvent;
+import jakarta.annotation.PostConstruct;
+import jakarta.enterprise.context.RequestScoped;
+import jakarta.faces.context.FacesContext;
+import jakarta.inject.Named;
 
+@RegisterForReflection(serialization = true)
 @Named("dfLevel1View")
 @RequestScoped
-@RegisterForReflection(serialization = true)
 public class DFLevel1View {
 
     private LocalDateTime valueFromFlash;

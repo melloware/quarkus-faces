@@ -1,7 +1,7 @@
 /*
  * The MIT License
  *
- * Copyright (c) 2009-2024 PrimeTek Informatics
+ * Copyright (c) 2009-2026 PrimeFaces
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
@@ -23,31 +23,43 @@
  */
 package org.primefaces.showcase.view.input;
 
-import jakarta.enterprise.context.RequestScoped;
-import jakarta.faces.application.FacesMessage;
-import jakarta.faces.context.FacesContext;
-import jakarta.inject.Named;
+import io.quarkus.runtime.annotations.RegisterForReflection;
+
+import org.primefaces.component.inputtextarea.InputTextarea;
+import org.primefaces.event.SelectEvent;
+import org.primefaces.showcase.util.taglib.TagLibProvider;
+
 import java.util.ArrayList;
 import java.util.List;
 
-import io.quarkus.runtime.annotations.RegisterForReflection;
-import org.primefaces.event.SelectEvent;
+import jakarta.enterprise.context.RequestScoped;
+import jakarta.faces.application.FacesMessage;
+import jakarta.faces.context.FacesContext;
+import jakarta.faces.event.AjaxBehaviorEvent;
+import jakarta.inject.Inject;
+import jakarta.inject.Named;
 
+@RegisterForReflection(serialization = true)
 @Named
 @RequestScoped
-@RegisterForReflection(serialization = true)
 public class InputTextareaView {
+
+    @Inject
+    private TagLibProvider tagLibProvider;
+
+    private String value;
 
     public List<String> completeArea(String query) {
         List<String> results = new ArrayList<>();
 
         if ("PrimeFaces".equals(query)) {
             results.add("PrimeFaces Rocks!!!");
-            results.add("PrimeFaces has 100+ components.");
+            results.add("PrimeFaces has " + tagLibProvider.getComponentCount() + " components.");
             results.add("PrimeFaces is lightweight.");
             results.add("PrimeFaces is easy to use.");
             results.add("PrimeFaces is developed with passion!");
-        } else {
+        }
+        else {
             for (int i = 0; i < 10; i++) {
                 results.add(query + i);
             }
@@ -59,5 +71,20 @@ public class InputTextareaView {
     public void onSelect(SelectEvent<String> event) {
         FacesContext facesContext = FacesContext.getCurrentInstance();
         facesContext.addMessage(null, new FacesMessage(FacesMessage.SEVERITY_INFO, "select", event.getObject()));
+    }
+
+    public void onChange(AjaxBehaviorEvent event) {
+        FacesContext facesContext = FacesContext.getCurrentInstance();
+        InputTextarea inputTextarea = (InputTextarea) event.getComponent();
+        String newValue = (String) inputTextarea.getValue();
+        facesContext.addMessage(null, new FacesMessage(FacesMessage.SEVERITY_INFO, "change", newValue));
+    }
+
+    public String getValue() {
+        return value;
+    }
+
+    public void setValue(String value) {
+        this.value = value;
     }
 }

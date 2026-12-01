@@ -1,7 +1,7 @@
 /*
  * The MIT License
  *
- * Copyright (c) 2009-2024 PrimeTek Informatics
+ * Copyright (c) 2009-2026 PrimeFaces
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
@@ -23,30 +23,30 @@
  */
 package org.primefaces.showcase.view.ajax;
 
+import io.quarkus.runtime.annotations.RegisterForReflection;
+
+import java.io.Serializable;
+import java.util.HashMap;
+import java.util.Map;
+
 import jakarta.annotation.PostConstruct;
 import jakarta.faces.application.FacesMessage;
 import jakarta.faces.context.FacesContext;
 import jakarta.faces.view.ViewScoped;
 import jakarta.inject.Named;
-import java.io.Serializable;
-import java.util.HashMap;
-import java.util.Map;
 
-import io.quarkus.runtime.annotations.RegisterForReflection;
-import org.primefaces.PrimeFaces;
-
+@RegisterForReflection(serialization = true)
 @Named
 @ViewScoped
-@RegisterForReflection(serialization = true)
 public class BasicView implements Serializable {
 
-    private final Map<String, Map<String, String>> data = new HashMap<>();
     private String text1;
     private String text2;
     private String text3;
     private String text4;
     private String text5;
     private int number;
+    private Map<String, Map<String, String>> data = new HashMap<>();
     private String country;
     private String city;
     private Map<String, String> countries;
@@ -80,7 +80,6 @@ public class BasicView implements Serializable {
 
     public void increment() {
         number++;
-        PrimeFaces.current().executeScript("console.log('count" + number + "')");
     }
 
     public void handleKeyEvent() {
@@ -164,7 +163,8 @@ public class BasicView implements Serializable {
     public void onCountryChange() {
         if (country != null && !"".equals(country)) {
             cities = data.get(country);
-        } else {
+        }
+        else {
             cities = new HashMap<>();
         }
     }
@@ -173,7 +173,8 @@ public class BasicView implements Serializable {
         FacesMessage msg;
         if (city != null && country != null) {
             msg = new FacesMessage("Selected", city + " of " + country);
-        } else {
+        }
+        else {
             msg = new FacesMessage(FacesMessage.SEVERITY_ERROR, "Invalid", "City is not selected.");
         }
 

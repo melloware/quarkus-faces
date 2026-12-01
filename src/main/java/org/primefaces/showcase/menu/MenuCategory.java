@@ -1,7 +1,7 @@
 /*
  * The MIT License
  *
- * Copyright (c) 2009-2024 PrimeTek Informatics
+ * Copyright (c) 2009-2026 PrimeFaces
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
@@ -23,14 +23,13 @@
  */
 package org.primefaces.showcase.menu;
 
+import io.quarkus.runtime.annotations.RegisterForReflection;
+
 import java.io.Serializable;
 import java.util.List;
 import java.util.Objects;
 
-
-import io.quarkus.runtime.annotations.RegisterForReflection;
-
-@RegisterForReflection
+@RegisterForReflection(serialization = true)
 public class MenuCategory extends MenuItem implements Serializable {
 
     private final String label;
@@ -69,12 +68,8 @@ public class MenuCategory extends MenuItem implements Serializable {
 
     @Override
     public boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (!(obj instanceof MenuCategory)) {
-            return false;
-        }
+        if (this == obj) return true;
+        if (obj == null || getClass() != obj.getClass()) return false;
         MenuCategory other = (MenuCategory) obj;
         return Objects.equals(label, other.label);
     }

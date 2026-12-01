@@ -1,7 +1,7 @@
 /*
  * The MIT License
  *
- * Copyright (c) 2009-2024 PrimeTek Informatics
+ * Copyright (c) 2009-2026 PrimeFaces
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
@@ -23,31 +23,34 @@
  */
 package org.primefaces.showcase.view.data.tree;
 
+import io.quarkus.runtime.annotations.RegisterForReflection;
+
+import org.primefaces.model.TreeNode;
+import org.primefaces.showcase.service.DocumentService;
+
+import java.io.Serializable;
+
 import jakarta.annotation.PostConstruct;
 import jakarta.faces.application.FacesMessage;
 import jakarta.faces.context.FacesContext;
 import jakarta.faces.view.ViewScoped;
 import jakarta.inject.Inject;
 import jakarta.inject.Named;
-import java.io.Serializable;
 
-import io.quarkus.runtime.annotations.RegisterForReflection;
-import org.primefaces.model.TreeNode;
-import org.primefaces.showcase.service.DocumentService;
-
+@RegisterForReflection(serialization = true)
 @Named("treeSelectionView")
 @ViewScoped
-@RegisterForReflection(serialization = true)
 public class SelectionView implements Serializable {
 
-    @Inject
-    DocumentService service;
     private TreeNode root1;
     private TreeNode root2;
     private TreeNode root3;
     private TreeNode selectedNode;
     private TreeNode[] selectedNodes1;
     private TreeNode[] selectedNodes2;
+
+    @Inject
+    private DocumentService service;
 
     @PostConstruct
     public void init() {

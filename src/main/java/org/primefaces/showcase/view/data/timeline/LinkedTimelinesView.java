@@ -1,7 +1,7 @@
 /*
  * The MIT License
  *
- * Copyright (c) 2009-2024 PrimeTek Informatics
+ * Copyright (c) 2009-2026 PrimeFaces
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
@@ -23,25 +23,27 @@
  */
 package org.primefaces.showcase.view.data.timeline;
 
-import jakarta.annotation.PostConstruct;
-import jakarta.faces.application.FacesMessage;
-import jakarta.faces.context.FacesContext;
-import jakarta.faces.view.ViewScoped;
-import jakarta.inject.Named;
-import java.io.Serializable;
-import java.time.LocalDate;
-import java.time.LocalDateTime;
-import java.util.ArrayList;
-
 import io.quarkus.runtime.annotations.RegisterForReflection;
+
 import org.primefaces.component.timeline.TimelineUpdater;
 import org.primefaces.event.timeline.TimelineSelectEvent;
 import org.primefaces.model.timeline.TimelineEvent;
 import org.primefaces.model.timeline.TimelineModel;
 
+import java.io.Serializable;
+import java.time.LocalDate;
+import java.time.LocalDateTime;
+import java.util.ArrayList;
+
+import jakarta.annotation.PostConstruct;
+import jakarta.faces.application.FacesMessage;
+import jakarta.faces.context.FacesContext;
+import jakarta.faces.view.ViewScoped;
+import jakarta.inject.Named;
+
+@RegisterForReflection(serialization = true)
 @Named("linkedTimelinesView")
 @ViewScoped
-@RegisterForReflection(serialization = true)
 public class LinkedTimelinesView implements Serializable {
 
     private TimelineModel<Task, ?> modelFirst;  // model of the first timeline
@@ -119,7 +121,8 @@ public class LinkedTimelinesView implements Serializable {
         if (aSelected) {
             // select project B visually (index in the event's list is 1)
             timelineUpdater.select("projectB");
-        } else {
+        }
+        else {
             // select project A visually (index in the event's list is 0)
             timelineUpdater.select("projectA");
         }
@@ -155,7 +158,6 @@ public class LinkedTimelinesView implements Serializable {
         this.end = end;
     }
 
-    @RegisterForReflection
     public class Task implements Serializable {
 
         private final String title;

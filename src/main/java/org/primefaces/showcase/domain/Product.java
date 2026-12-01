@@ -1,7 +1,7 @@
 /*
  * The MIT License
  *
- * Copyright (c) 2009-2024 PrimeTek Informatics
+ * Copyright (c) 2009-2026 PrimeFaces
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
@@ -23,13 +23,13 @@
  */
 package org.primefaces.showcase.domain;
 
+import io.quarkus.runtime.annotations.RegisterForReflection;
+
 import java.io.Serializable;
 import java.util.List;
 import java.util.Objects;
 
-import io.quarkus.runtime.annotations.RegisterForReflection;
-
-@RegisterForReflection
+@RegisterForReflection(serialization = true)
 public class Product implements Serializable {
 
     private int id;
@@ -48,7 +48,7 @@ public class Product implements Serializable {
     }
 
     public Product(int id, String code, String name, String description, String image, double price, String category, int quantity,
-                   InventoryStatus inventoryStatus, int rating) {
+            InventoryStatus inventoryStatus, int rating) {
         this.id = id;
         this.code = code;
         this.name = name;

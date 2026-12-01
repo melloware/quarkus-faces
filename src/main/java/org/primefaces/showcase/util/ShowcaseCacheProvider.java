@@ -1,7 +1,7 @@
 /*
  * The MIT License
  *
- * Copyright (c) 2009-2021 PrimeTek
+ * Copyright (c) 2009-2026 PrimeFaces
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
@@ -23,24 +23,25 @@
  */
 package org.primefaces.showcase.util;
 
-import jakarta.annotation.PostConstruct;
-import jakarta.inject.Named;
-import org.omnifaces.cdi.Startup;
-
 import org.primefaces.cache.CacheProvider;
+
+import jakarta.annotation.PostConstruct;
+import jakarta.enterprise.context.ApplicationScoped;
+
+import io.quarkus.arc.Unremovable;
 
 /**
  * Skip the usage via PrimeApplicationContext, it's not available in 6.2.x
  */
-@Startup
-@Named
+// Quarkus: only looked up programmatically (CDI.current()), so ArC must not remove it as unused
+@Unremovable
+@ApplicationScoped
 public class ShowcaseCacheProvider {
     private CacheProvider cacheProvider;
 
     @PostConstruct
     public void init() {
         cacheProvider = new CaffeineCacheProvider();
-        System.out.println("Initialized ShowcaseCacheProvider with Caffeine");
     }
 
     public CacheProvider getCacheProvider() {

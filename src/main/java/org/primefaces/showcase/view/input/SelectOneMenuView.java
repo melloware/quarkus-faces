@@ -1,7 +1,7 @@
 /*
  * The MIT License
  *
- * Copyright (c) 2009-2024 PrimeTek Informatics
+ * Copyright (c) 2009-2026 PrimeFaces
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
@@ -23,42 +23,55 @@
  */
 package org.primefaces.showcase.view.input;
 
+import io.quarkus.runtime.annotations.RegisterForReflection;
+
+import org.primefaces.showcase.domain.Country;
+import org.primefaces.showcase.service.CountryService;
+
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+
 import jakarta.annotation.PostConstruct;
 import jakarta.enterprise.context.RequestScoped;
 import jakarta.faces.model.SelectItem;
 import jakarta.faces.model.SelectItemGroup;
 import jakarta.inject.Inject;
 import jakarta.inject.Named;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
 
-import io.quarkus.runtime.annotations.RegisterForReflection;
-import org.primefaces.showcase.domain.Country;
-import org.primefaces.showcase.service.CountryService;
-
+@RegisterForReflection(serialization = true)
 @Named
 @RequestScoped
-@RegisterForReflection(serialization = true)
 public class SelectOneMenuView {
 
-    @Inject
-    CountryService service;
     private String selectedOption;
-    private String rtl;
     private String hideNoSelectOption;
+
     private String countryGroup;
     private List<SelectItem> countriesGroup;
+
     private String city;
     private Map<String, String> cities = new HashMap<>();
+
     private Country country;
     private List<Country> countries;
+
     private String option;
     private List<String> options;
+
     private String longItemLabel;
     private String labeled;
+
     private String icon = "flag";
+
+    private String emptyItem;
+    private String blankItem;
+    private String emptyItemWithPlaceholder;
+    private String emptyNoSelectionItem;
+
+    @Inject
+    private CountryService service;
 
     @PostConstruct
     public void init() {
@@ -66,17 +79,21 @@ public class SelectOneMenuView {
         countriesGroup = new ArrayList<>();
 
         SelectItemGroup europeCountries = new SelectItemGroup("Europe Countries");
-        europeCountries.setSelectItems(new SelectItem("Germany", "Germany"),
-                new SelectItem("Greece", "Greece"),
-                new SelectItem("Turkey", "Turkey"),
-                new SelectItem("Slovakia", "Slovakia"),
-                new SelectItem("Slovenia", "Slovenia"),
-                new SelectItem("Spain", "Spain"));
+        europeCountries.setSelectItems(new SelectItem[]{
+            new SelectItem("Germany", "Germany"),
+            new SelectItem("Greece", "Greece"),
+            new SelectItem("Turkey", "Turkey"),
+            new SelectItem("Slovakia", "Slovakia"),
+            new SelectItem("Slovenia", "Slovenia"),
+            new SelectItem("Spain", "Spain")
+        });
 
         SelectItemGroup americaCountries = new SelectItemGroup("America Countries");
-        americaCountries.setSelectItems(new SelectItem("United States", "United States"),
-                new SelectItem("Brazil", "Brazil"),
-                new SelectItem("Mexico", "Mexico"));
+        americaCountries.setSelectItems(new SelectItem[]{
+            new SelectItem("United States", "United States"),
+            new SelectItem("Brazil", "Brazil"),
+            new SelectItem("Mexico", "Mexico")
+        });
 
         countriesGroup.add(europeCountries);
         countriesGroup.add(americaCountries);
@@ -106,14 +123,6 @@ public class SelectOneMenuView {
 
     public void setSelectedOption(String selectedOption) {
         this.selectedOption = selectedOption;
-    }
-
-    public String getRtl() {
-        return rtl;
-    }
-
-    public void setRtl(String rtl) {
-        this.rtl = rtl;
     }
 
     public String getHideNoSelectOption() {
@@ -206,6 +215,38 @@ public class SelectOneMenuView {
 
     public void setIcon(String icon) {
         this.icon = icon;
+    }
+
+    public String getEmptyItem() {
+        return emptyItem;
+    }
+
+    public void setEmptyItem(String emptyItem) {
+        this.emptyItem = emptyItem;
+    }
+
+    public String getBlankItem() {
+        return blankItem;
+    }
+
+    public void setBlankItem(String blankItem) {
+        this.blankItem = blankItem;
+    }
+
+    public String getEmptyItemWithPlaceholder() {
+        return emptyItemWithPlaceholder;
+    }
+
+    public void setEmptyItemWithPlaceholder(String emptyItemWithPlaceholder) {
+        this.emptyItemWithPlaceholder = emptyItemWithPlaceholder;
+    }
+
+    public String getEmptyNoSelectionItem() {
+        return emptyNoSelectionItem;
+    }
+
+    public void setEmptyNoSelectionItem(String emptyNoSelectionItem) {
+        this.emptyNoSelectionItem = emptyNoSelectionItem;
     }
 
     public void setService(CountryService service) {

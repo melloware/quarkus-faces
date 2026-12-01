@@ -1,7 +1,7 @@
 /*
  * The MIT License
  *
- * Copyright (c) 2009-2024 PrimeTek Informatics
+ * Copyright (c) 2009-2026 PrimeFaces
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
@@ -23,54 +23,46 @@
  */
 package org.primefaces.showcase.view.misc;
 
-import jakarta.annotation.PostConstruct;
-import jakarta.enterprise.context.ApplicationScoped;
-import jakarta.inject.Named;
+import io.quarkus.runtime.annotations.RegisterForReflection;
+
+import org.primefaces.shaded.json.JSONArray;
+import org.primefaces.shaded.json.JSONException;
+import org.primefaces.shaded.json.JSONObject;
+
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.InputStreamReader;
 import java.io.Reader;
+import java.io.Serial;
 import java.io.Serializable;
 import java.net.URI;
+import java.net.URISyntaxException;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
-import java.util.Collections;
 import java.util.Comparator;
 import java.util.List;
 import java.util.Objects;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
-import io.quarkus.runtime.annotations.RegisterForReflection;
-import org.json.JSONArray;
-import org.json.JSONException;
-import org.json.JSONObject;
+import jakarta.annotation.PostConstruct;
+import jakarta.enterprise.context.ApplicationScoped;
+import jakarta.inject.Named;
 
+@RegisterForReflection(serialization = true)
 @Named
 @ApplicationScoped
-@RegisterForReflection(serialization = true)
 public class PrimeIconsView implements Serializable {
 
-    private static final long serialVersionUID = 1L;
+    @Serial private static final long serialVersionUID = 1L;
 
-    private List<Icon> iconsPrevious;
     private List<Icon> icons;
-
-    private static String readAll(Reader rd) throws IOException {
-        StringBuilder sb = new StringBuilder();
-        int cp;
-        while ((cp = rd.read()) != -1) {
-            sb.append((char) cp);
-        }
-        return sb.toString();
-    }
 
     @PostConstruct
     public void init() {
-        iconsPrevious = getIcons("https://raw.githubusercontent.com/primefaces/primeicons/6.0.1/selection.json");
         icons = getIcons("https://raw.githubusercontent.com/primefaces/primeicons/7.0.0/selection.json");
-        Collections.sort(icons, Comparator.comparing(Icon::getName));
+        icons.sort(Comparator.comparing(Icon::getName));
     }
 
     private List<Icon> getIcons(String url) {
@@ -82,14 +74,24 @@ public class PrimeIconsView implements Serializable {
                 JSONObject properties = iconsArray.optJSONObject(i).getJSONObject("properties");
                 result.add(new Icon(properties.getString("name"), properties.getInt("code")));
             }
-        } catch (IOException | JSONException ex) {
+        }
+        catch (IOException | JSONException | URISyntaxException ex) {
             Logger.getLogger(PrimeIconsView.class.getName()).log(Level.SEVERE, null, ex);
         }
         return result;
     }
 
-    public JSONObject readJsonFromUrl(String url) throws IOException, JSONException {
-        try (InputStream is = URI.create(url).toURL().openStream()) {
+    private static String readAll(Reader rd) throws IOException {
+        StringBuilder sb = new StringBuilder();
+        int cp;
+        while ((cp = rd.read()) != -1) {
+            sb.append((char) cp);
+        }
+        return sb.toString();
+    }
+
+    public JSONObject readJsonFromUrl(String url) throws IOException, JSONException, URISyntaxException {
+        try (InputStream is = new URI(url).toURL().openStream()) {
             BufferedReader rd = new BufferedReader(new InputStreamReader(is, StandardCharsets.UTF_8));
             String jsonText = readAll(rd);
             return new JSONObject(jsonText);
@@ -100,12 +102,7 @@ public class PrimeIconsView implements Serializable {
         return icons;
     }
 
-    public boolean isNew(Icon icon) {
-        return !iconsPrevious.contains(icon);
-    }
-
-    @RegisterForReflection
-    public class Icon {
+    public static class Icon {
 
         private String name;
         private int key;

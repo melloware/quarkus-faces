@@ -1,7 +1,7 @@
 /*
  * The MIT License
  *
- * Copyright (c) 2009-2024 PrimeTek Informatics
+ * Copyright (c) 2009-2026 PrimeFaces
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
@@ -23,23 +23,29 @@
  */
 package org.primefaces.showcase.view.data.dataexporter;
 
+import io.quarkus.runtime.annotations.RegisterForReflection;
+
+import org.primefaces.component.export.ExcelOptions;
+import org.primefaces.component.export.PDFOptions;
+import org.primefaces.component.export.PDFOrientationType;
+import org.primefaces.showcase.domain.Product;
+import org.primefaces.showcase.service.ProductService;
+
+import java.io.IOException;
+import java.io.Serial;
+import java.io.Serializable;
+import java.util.List;
+
 import jakarta.annotation.PostConstruct;
 import jakarta.enterprise.context.RequestScoped;
 import jakarta.inject.Inject;
 import jakarta.inject.Named;
-import java.io.IOException;
-import java.io.Serial;
-import java.io.Serializable;
-import java.net.URI;
-import java.net.URL;
-import java.util.List;
-import java.util.Objects;
 
+import com.lowagie.text.BadElementException;
 import com.lowagie.text.Document;
 import com.lowagie.text.DocumentException;
 import com.lowagie.text.Image;
 import com.lowagie.text.PageSize;
-import io.quarkus.runtime.annotations.RegisterForReflection;
 import org.apache.poi.hssf.util.HSSFColor;
 import org.apache.poi.ss.usermodel.CellStyle;
 import org.apache.poi.ss.usermodel.FillPatternType;
@@ -47,25 +53,24 @@ import org.apache.poi.xssf.streaming.SXSSFCell;
 import org.apache.poi.xssf.streaming.SXSSFRow;
 import org.apache.poi.xssf.streaming.SXSSFSheet;
 import org.apache.poi.xssf.streaming.SXSSFWorkbook;
-import org.primefaces.component.export.ExcelOptions;
-import org.primefaces.component.export.PDFOptions;
-import org.primefaces.component.export.PDFOrientationType;
-import org.primefaces.showcase.domain.Product;
-import org.primefaces.showcase.service.ProductService;
 
+@RegisterForReflection(serialization = true)
 @Named
 @RequestScoped
-@RegisterForReflection(serialization = true)
 public class CustomizedDocumentsView implements Serializable {
 
-    @Serial
-    private static final long serialVersionUID = 1L;
-    @Inject
-    ProductService service;
+    @Serial private static final long serialVersionUID = 1L;
+
     private List<Product> products;
+
     private List<Product> products2;
+
     private ExcelOptions excelOpt;
+
     private PDFOptions pdfOpt;
+
+    @Inject
+    private ProductService service;
 
     @PostConstruct
     public void init() {
@@ -141,11 +146,16 @@ public class CustomizedDocumentsView implements Serializable {
         }
     }
 
-    public void preProcessPDF(Object document) throws IOException, DocumentException {
+    public void preProcessPDF(Object document) throws IOException, BadElementException, DocumentException {
         Document pdf = (Document) document;
         pdf.open();
         pdf.setPageSize(PageSize.A4);
-        URL url = URI.create("https://www.primefaces.org/wp-content/uploads/2016/10/prime_logo_new.png").toURL();
-        pdf.add(Image.getInstance(Objects.requireNonNull(url)));
+
+        // Quarkus: the web resources live inside the application jar (or native image), there is no real path on disk
+        java.net.URL logo = Thread.currentThread().getContextClassLoader()
+                .getResource("META-INF/resources/resources/showcase/images/primefaces-logo.png");
+        if (logo != null) {
+            pdf.add(Image.getInstance(logo));
+        }
     }
 }

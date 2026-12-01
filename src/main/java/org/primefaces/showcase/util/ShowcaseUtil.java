@@ -50,11 +50,10 @@ public class ShowcaseUtil {
             FacesContext facesContext = FacesContext.getCurrentInstance();
             FileContent srcContent = getFileContent(fullPath, readBeans);
             UIComponent tabs = UIComponent.getCurrentComponent(facesContext).getFacet("static-tabs");
-            if (tabs != null) {
+            if (tabs != null && srcContent != null) {
                 attach(tabs, srcContent);
             }
             files = new ArrayList<>();
-            assert srcContent != null;
             flatFileContent(srcContent, files);
 
             if (facesContext.isProjectStage(ProjectStage.Production)) {
@@ -72,6 +71,16 @@ public class ShowcaseUtil {
     // EXCLUDE-SOURCE-START
     private static FileContent getFileContent(String fullPath, Boolean readBeans) {
         try {
+            // in case we get a request with .jsf, we should remap it to .xhtml
+            if (fullPath.endsWith(".jsf")) {
+                fullPath = fullPath.substring(0, fullPath.length() - ".jsf".length()) + ".xhtml";
+            }
+
+            // only add .xhtml if the file has no extension (extensionless mapping)
+            if (!fullPath.contains(".")) {
+                fullPath = fullPath + ".xhtml";
+            }
+
             // Finding in WEB ...
             FacesContext fc = FacesContext.getCurrentInstance();
             InputStream is = fc.getExternalContext().getResourceAsStream(fullPath);

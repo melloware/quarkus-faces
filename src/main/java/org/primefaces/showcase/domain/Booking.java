@@ -1,7 +1,7 @@
 /*
  * The MIT License
  *
- * Copyright (c) 2009-2024 PrimeTek Informatics
+ * Copyright (c) 2009-2026 PrimeFaces
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
@@ -23,13 +23,11 @@
  */
 package org.primefaces.showcase.domain;
 
-import java.io.Serializable;
-import java.util.Objects;
-
-
 import io.quarkus.runtime.annotations.RegisterForReflection;
 
-@RegisterForReflection
+import java.io.Serializable;
+
+@RegisterForReflection(serialization = true)
 public class Booking implements Serializable {
 
     private Integer roomNumber;
@@ -91,7 +89,11 @@ public class Booking implements Serializable {
 
         Booking booking = (Booking) o;
 
-        return Objects.equals(roomNumber, booking.roomNumber);
+        if (roomNumber != null ? !roomNumber.equals(booking.roomNumber) : booking.roomNumber != null) {
+            return false;
+        }
+
+        return true;
     }
 
     @Override

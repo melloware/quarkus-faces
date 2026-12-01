@@ -1,7 +1,7 @@
 /*
  * The MIT License
  *
- * Copyright (c) 2009-2024 PrimeTek Informatics
+ * Copyright (c) 2009-2026 PrimeFaces
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
@@ -23,18 +23,33 @@
  */
 package org.primefaces.showcase.view.input;
 
-import jakarta.enterprise.context.RequestScoped;
-import jakarta.inject.Named;
-import java.util.List;
-
 import io.quarkus.runtime.annotations.RegisterForReflection;
 
+import org.primefaces.component.selectmanybutton.SelectManyButton;
+
+import java.util.List;
+
+import jakarta.enterprise.context.RequestScoped;
+import jakarta.faces.application.FacesMessage;
+import jakarta.faces.context.FacesContext;
+import jakarta.faces.event.AjaxBehaviorEvent;
+import jakarta.inject.Named;
+
+@RegisterForReflection(serialization = true)
 @Named
 @RequestScoped
-@RegisterForReflection(serialization = true)
 public class SelectManyButtonView {
 
     private List<String> selectedOptions;
+    private List<String> selectedColors;
+    private List<String> selectedDevices;
+
+    public void onChange(AjaxBehaviorEvent event) {
+        Object value = ((SelectManyButton) event.getSource()).getValue();
+        FacesMessage message = new FacesMessage(FacesMessage.SEVERITY_INFO, "Selected Devices",
+                value != null ? value.toString() : "None selected.");
+        FacesContext.getCurrentInstance().addMessage(null, message);
+    }
 
     public List<String> getSelectedOptions() {
         return selectedOptions;
@@ -42,5 +57,21 @@ public class SelectManyButtonView {
 
     public void setSelectedOptions(List<String> selectedOptions) {
         this.selectedOptions = selectedOptions;
+    }
+
+    public List<String> getSelectedColors() {
+        return selectedColors;
+    }
+
+    public void setSelectedColors(List<String> selectedColors) {
+        this.selectedColors = selectedColors;
+    }
+
+    public List<String> getSelectedDevices() {
+        return selectedDevices;
+    }
+
+    public void setSelectedDevices(List<String> selectedDevices) {
+        this.selectedDevices = selectedDevices;
     }
 }

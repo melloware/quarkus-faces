@@ -1,7 +1,7 @@
 /*
  * The MIT License
  *
- * Copyright (c) 2009-2024 PrimeTek Informatics
+ * Copyright (c) 2009-2026 PrimeFaces
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
@@ -23,20 +23,8 @@
  */
 package org.primefaces.showcase.view.data.timeline;
 
-import jakarta.annotation.PostConstruct;
-import jakarta.faces.application.FacesMessage;
-import jakarta.faces.context.FacesContext;
-import jakarta.faces.view.ViewScoped;
-import jakarta.inject.Named;
-import java.io.Serializable;
-import java.time.LocalDateTime;
-import java.time.Month;
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.List;
-import java.util.Set;
-
 import io.quarkus.runtime.annotations.RegisterForReflection;
+
 import org.primefaces.PrimeFaces;
 import org.primefaces.component.timeline.TimelineUpdater;
 import org.primefaces.event.timeline.TimelineModificationEvent;
@@ -45,9 +33,24 @@ import org.primefaces.model.timeline.TimelineGroup;
 import org.primefaces.model.timeline.TimelineModel;
 import org.primefaces.showcase.domain.Order;
 
+import java.io.Serializable;
+import java.time.LocalDateTime;
+import java.time.Month;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
+import java.util.Set;
+import java.util.concurrent.ThreadLocalRandom;
+
+import jakarta.annotation.PostConstruct;
+import jakarta.faces.application.FacesMessage;
+import jakarta.faces.context.FacesContext;
+import jakarta.faces.view.ViewScoped;
+import jakarta.inject.Named;
+
+@RegisterForReflection(serialization = true)
 @Named("nestedGroupingTimelineView")
 @ViewScoped
-@RegisterForReflection(serialization = true)
 public class NestedGroupingTimelineView implements Serializable {
 
     private TimelineModel<Order, String> model;
@@ -98,12 +101,12 @@ public class NestedGroupingTimelineView implements Serializable {
             LocalDateTime referenceDate = LocalDateTime.of(2015, Month.DECEMBER, 14, 8, 0);
             // iterate over events in the same group
             for (int i = 0; i < 6; i++) {
-                LocalDateTime startDate = referenceDate.plusHours(3 * (Math.random() < 0.2 ? 1 : 0));
+                LocalDateTime startDate = referenceDate.plusHours(3 * (ThreadLocalRandom.current().nextDouble() < 0.2 ? 1 : 0));
 
-                LocalDateTime endDate = startDate.plusHours(2 + (int) Math.floor(Math.random() * 3));
+                LocalDateTime endDate = startDate.plusHours(2 + (int) Math.floor(ThreadLocalRandom.current().nextDouble() * 3));
 
                 String imagePath = null;
-                if (Math.random() < 0.25) {
+                if (ThreadLocalRandom.current().nextDouble() < 0.25) {
                     imagePath = "images/timeline/box.png";
                 }
 
@@ -148,7 +151,7 @@ public class NestedGroupingTimelineView implements Serializable {
         // update the dialog's content and show the dialog
         PrimeFaces primefaces = PrimeFaces.current();
         primefaces.ajax().update("form:overlappedOrdersInner");
-        primefaces.executeScript("PF('overlapEventsWdgt').show()");
+        primefaces.executeScript("PF('overlapEvents').show()");
     }
 
     public void onDelete(TimelineModificationEvent<Order> e) {
@@ -160,7 +163,8 @@ public class NestedGroupingTimelineView implements Serializable {
         // merge orders and update UI if the user selected some orders to be merged
         if (ordersToMerge != null && !ordersToMerge.isEmpty()) {
             model.merge(event, ordersToMerge, TimelineUpdater.getCurrentInstance(":form:timeline"));
-        } else {
+        }
+        else {
             FacesMessage msg
                     = new FacesMessage(FacesMessage.SEVERITY_INFO, "Nothing to merge, please choose orders to be merged", null);
             FacesContext.getCurrentInstance().addMessage(null, msg);

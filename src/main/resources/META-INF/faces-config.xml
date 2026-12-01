@@ -19,12 +19,6 @@
         <navigation-handler>org.primefaces.application.DialogNavigationHandler</navigation-handler>
         <view-handler>org.primefaces.application.DialogViewHandler</view-handler>
         <system-event-listener>
-            <system-event-listener-class>org.primefaces.extensions.application.PrimeFacesScriptProcessor
-            </system-event-listener-class>
-            <system-event-class>jakarta.faces.event.PostAddToViewEvent</system-event-class>
-            <source-class>jakarta.faces.component.UIViewRoot</source-class>
-        </system-event-listener>
-        <system-event-listener>
             <system-event-listener-class>org.primefaces.showcase.util.ShowcaseSystemEventListener
             </system-event-listener-class>
             <system-event-class>jakarta.faces.event.PostConstructApplicationEvent</system-event-class>
@@ -44,7 +38,6 @@
 
     <lifecycle>
         <phase-listener>org.primefaces.component.lifecycle.LifecyclePhaseListener</phase-listener>
-        <phase-listener>org.primefaces.extensions.application.PrimeFacesResourceProcessor</phase-listener>
         <phase-listener>org.primefaces.showcase.util.MultiPageMessagesSupport</phase-listener>
     </lifecycle>
 
@@ -53,13 +46,5 @@
         </exception-handler-factory>
         <client-window-factory>org.primefaces.clientwindow.PrimeClientWindowFactory</client-window-factory>
     </factory>
-
-    <render-kit>
-        <renderer>
-            <component-family>jakarta.faces.Output</component-family>
-            <renderer-type>jakarta.faces.Head</renderer-type>
-            <renderer-class>org.apache.myfaces.renderkit.html.HtmlHeadRenderer</renderer-class>
-        </renderer>
-    </render-kit>
 
 </faces-config>

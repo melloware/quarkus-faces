@@ -1,7 +1,7 @@
 /*
  * The MIT License
  *
- * Copyright (c) 2009-2024 PrimeTek Informatics
+ * Copyright (c) 2009-2026 PrimeFaces
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
@@ -23,29 +23,31 @@
  */
 package org.primefaces.showcase.view.data.treetable;
 
-import jakarta.annotation.PostConstruct;
-import jakarta.faces.view.ViewScoped;
-import jakarta.inject.Inject;
-import jakarta.inject.Named;
+import io.quarkus.runtime.annotations.RegisterForReflection;
+
+import org.primefaces.model.TreeNode;
+import org.primefaces.showcase.domain.Document;
+import org.primefaces.showcase.service.DocumentService;
+
 import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 
-import io.quarkus.runtime.annotations.RegisterForReflection;
-import org.primefaces.model.TreeNode;
-import org.primefaces.showcase.domain.Document;
-import org.primefaces.showcase.service.DocumentService;
+import jakarta.annotation.PostConstruct;
+import jakarta.faces.view.ViewScoped;
+import jakarta.inject.Inject;
+import jakarta.inject.Named;
 
+@RegisterForReflection(serialization = true)
 @Named("ttColumnsView")
 @ViewScoped
-@RegisterForReflection(serialization = true)
 public class ColumnsView implements Serializable {
 
     private static final List<String> VALID_COLUMN_KEYS = Arrays.asList("name", "size", "type");
 
     @Inject
-    DocumentService service;
+    private DocumentService service;
 
     private String columnTemplate = "name size type";
     private List<ColumnModel> columns;
@@ -91,11 +93,10 @@ public class ColumnsView implements Serializable {
         return columns;
     }
 
-    @RegisterForReflection
     public static class ColumnModel implements Serializable {
 
-        private final String header;
-        private final String property;
+        private String header;
+        private String property;
 
         public ColumnModel(String header, String property) {
             this.header = header;

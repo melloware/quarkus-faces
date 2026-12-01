@@ -1,7 +1,7 @@
 /*
  * The MIT License
  *
- * Copyright (c) 2009-2024 PrimeTek Informatics
+ * Copyright (c) 2009-2026 PrimeFaces
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
@@ -23,34 +23,36 @@
  */
 package org.primefaces.showcase.view.input;
 
-import jakarta.faces.application.FacesMessage;
-import jakarta.faces.context.FacesContext;
-import jakarta.faces.view.ViewScoped;
-import jakarta.inject.Named;
-import java.io.Serializable;
-import java.time.LocalDate;
-
 import io.quarkus.runtime.annotations.RegisterForReflection;
+
 import org.primefaces.event.DateViewChangeEvent;
 import org.primefaces.model.datepicker.DateMetadataModel;
 import org.primefaces.model.datepicker.DefaultDateMetadata;
 import org.primefaces.model.datepicker.DefaultDateMetadataModel;
 import org.primefaces.model.datepicker.LazyDateMetadataModel;
 
+import java.io.Serializable;
+import java.time.LocalDate;
+
+import jakarta.faces.application.FacesMessage;
+import jakarta.faces.context.FacesContext;
+import jakarta.faces.view.ViewScoped;
+import jakarta.inject.Named;
+
+@RegisterForReflection(serialization = true)
 @Named
 @ViewScoped
-@RegisterForReflection(serialization = true)
 public class DatePickerMetadataView implements Serializable {
 
-    private final DateMetadataModel model;
-    private final DateMetadataModel modelLazy;
-    private final DateMetadataModel modelEnabledDaysLazy;
     private LocalDate date1;
     private LocalDate date2;
     private LocalDate date3;
     private LocalDate date4;
     private LocalDate date5;
     private LocalDate date6;
+    private final DateMetadataModel model;
+    private final DateMetadataModel modelLazy;
+    private final DateMetadataModel modelEnabledDaysLazy;
 
     public DatePickerMetadataView() {
         LocalDate start = LocalDate.now().withDayOfMonth(1);

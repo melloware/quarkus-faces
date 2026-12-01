@@ -1,7 +1,7 @@
 /*
  * The MIT License
  *
- * Copyright (c) 2009-2024 PrimeTek Informatics
+ * Copyright (c) 2009-2026 PrimeFaces
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
@@ -23,29 +23,33 @@
  */
 package org.primefaces.showcase.view.data.datatable;
 
+import io.quarkus.runtime.annotations.RegisterForReflection;
+
+import org.primefaces.event.RowEditEvent;
+import org.primefaces.showcase.domain.InventoryStatus;
+import org.primefaces.showcase.domain.Product;
+import org.primefaces.showcase.service.ProductService;
+
+import java.io.Serializable;
+import java.util.List;
+import java.util.concurrent.ThreadLocalRandom;
+
 import jakarta.annotation.PostConstruct;
 import jakarta.faces.application.FacesMessage;
 import jakarta.faces.context.FacesContext;
 import jakarta.faces.view.ViewScoped;
 import jakarta.inject.Inject;
 import jakarta.inject.Named;
-import java.io.Serializable;
-import java.util.List;
 
-import io.quarkus.runtime.annotations.RegisterForReflection;
-import org.primefaces.event.RowEditEvent;
-import org.primefaces.showcase.domain.InventoryStatus;
-import org.primefaces.showcase.domain.Product;
-import org.primefaces.showcase.service.ProductService;
-
+@RegisterForReflection(serialization = true)
 @Named("dtAddRowView")
 @ViewScoped
-@RegisterForReflection(serialization = true)
 public class AddRowView implements Serializable {
 
-    @Inject
-    ProductService service;
     private List<Product> products1;
+
+    @Inject
+    private ProductService service;
 
     @PostConstruct
     public void init() {
@@ -72,7 +76,7 @@ public class AddRowView implements Serializable {
 
     public void onAddNew() {
         // Add one new product to the table:
-        Product newProduct = new Product((int) (Math.random() * 10000), "f230fh0g3", "New Bamboo Watch",
+        Product newProduct = new Product((int) (ThreadLocalRandom.current().nextDouble() * 10000), "f230fh0g3", "New Bamboo Watch",
                 "Product Description", "bamboo-watch.jpg", 100, "Accessories", 24, InventoryStatus.INSTOCK, 5);
         products1.add(newProduct);
 

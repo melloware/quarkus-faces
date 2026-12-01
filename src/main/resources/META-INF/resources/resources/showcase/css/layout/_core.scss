@@ -2,15 +2,44 @@ $linkColor: #2196f3;
 $focusBorderColor:#BBDEFB;
 $actionColor: #FEAB4D;
 
+:root {
+    --layout-topbar-height: 56px;
+    --layout-sidebar-width: 260px;
+    --layout-right-rail-width: 240px;
+    --layout-content-max-width: 1100px;
+    --layout-page-padding-x: 2rem;
+    --layout-shell-gap: 2.5rem;
+    --layout-shell-max-width: calc(
+        var(--layout-sidebar-width) +
+        var(--layout-shell-gap) +
+        var(--layout-content-max-width) +
+        var(--layout-shell-gap) +
+        var(--layout-right-rail-width)
+    );
+    --layout-shell-left: clamp(0px, calc((100% - var(--layout-shell-max-width)) / 2), 9999px);
+    // 1rem at the default font size of the theme: the font sizes of the layout are multiples of it, so the text of the
+    // showcase follows the font size of the theme (theme configurator)
+    --layout-text-rem: calc(var(--p-typography-font-size) * 8 / 7);
+}
 
 html {
     font-size: 14px;
 }
 
+// the page text follows the font size of the theme, so it is as large as the text of the components and scales with
+// it (theme configurator)
 body {
+    font-size: var(--p-typography-font-size);
     margin: 0px;
     height: 100%;
-    background-color: var(--surface-a);
+    overflow-x: hidden;
+    overflow-y: auto;
+    background-color: var(--ground-background);
+    background-image: url("\#{resource['showcase:images/layout/pattern.png']}"), radial-gradient(720px circle at 50% -10%, rgba(33, 150, 243, 0.07), transparent 62%);
+    background-repeat: no-repeat, no-repeat;
+    background-position: top center, top center;
+    background-size: min(1900px, 135%) auto, cover;
+    background-attachment: scroll, fixed;
     font-family: var(--font-family);
     font-weight: normal;
     color: var(--text-color);
@@ -18,44 +47,63 @@ body {
     -moz-osx-font-smoothing: grayscale;
 }
 
+@supports (color: color-mix(in srgb, white, black)) {
+    body {
+        background-image: url("\#{resource['showcase:images/layout/pattern.png']}"), radial-gradient(
+            720px circle at 50% -10%,
+            color-mix(in srgb, var(--primary-color) 11%, transparent),
+            transparent 62%
+        );
+    }
+}
+
+.layout-wrapper {
+    position: relative;
+}
+
 a {
     text-decoration: none;
 }
 
+// :where(:not(...)): not the component headers that are headings (p:panelMenu: h3.p-panelmenu-header) and not the headings
+// in component headers (p:menu: li.p-component-header > h3), the theme styles them; the specificity stays the one of the
+// type selector
 h1, h2, h3, h4, h5, h6 {
-    margin: 1.5rem 0 1rem 0;
-    font-family: inherit;
-    font-weight: 600;
-    line-height: 1.2;
-    color: inherit;
+    &:where(:not(.p-component, .p-component-header *)) {
+        margin: 1.5rem 0 1rem 0;
+        font-family: inherit;
+        font-weight: 600;
+        line-height: 1.2;
+        color: inherit;
 
-    &:first-child {
-        margin-top: 0;
+        &:first-child {
+            margin-top: 0;
+        }
     }
 }
 
-h1 {
-    font-size: 2.5rem;
+h1:where(:not(.p-component, .p-component-header *)) {
+    font-size: calc(var(--layout-text-rem) * 2.5);
 }
 
-h2 {
-    font-size: 2rem;
+h2:where(:not(.p-component, .p-component-header *)) {
+    font-size: calc(var(--layout-text-rem) * 2);
 }
 
-h3 {
-    font-size: 1.75rem;
+h3:where(:not(.p-component, .p-component-header *)) {
+    font-size: calc(var(--layout-text-rem) * 1.75);
 }
 
-h4 {
-    font-size: 1.5rem;
+h4:where(:not(.p-component, .p-component-header *)) {
+    font-size: calc(var(--layout-text-rem) * 1.5);
 }
 
-h5 {
-    font-size: 1.25rem;
+h5:where(:not(.p-component, .p-component-header *)) {
+    font-size: calc(var(--layout-text-rem) * 1.25);
 }
 
-h6 {
-    font-size: 1rem;
+h6:where(:not(.p-component, .p-component-header *)) {
+    font-size: var(--layout-text-rem);
 }
 
 p {
@@ -74,11 +122,6 @@ p {
     100% {
         background-color: rgba(165, 165, 165, 0.1)
     }
-}
-
-.p-toast.p-toast-topright,
-.p-toast.p-toast-topleft {
-    top: 100px;
 }
 
 .action-button {

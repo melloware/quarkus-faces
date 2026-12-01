@@ -1,7 +1,7 @@
 /*
  * The MIT License
  *
- * Copyright (c) 2009-2024 PrimeTek Informatics
+ * Copyright (c) 2009-2026 PrimeFaces
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
@@ -23,20 +23,24 @@
  */
 package org.primefaces.showcase.view.multimedia;
 
+import io.quarkus.runtime.annotations.RegisterForReflection;
+
+import org.primefaces.model.CroppedImage;
+
+import java.io.File;
+import java.util.concurrent.ThreadLocalRandom;
+
+import javax.imageio.stream.FileImageOutputStream;
+
 import jakarta.enterprise.context.RequestScoped;
 import jakarta.faces.application.FacesMessage;
 import jakarta.faces.context.ExternalContext;
 import jakarta.faces.context.FacesContext;
 import jakarta.inject.Named;
-import javax.imageio.stream.FileImageOutputStream;
-import java.io.File;
 
-import io.quarkus.runtime.annotations.RegisterForReflection;
-import org.primefaces.model.CroppedImage;
-
+@RegisterForReflection(serialization = true)
 @Named
 @RequestScoped
-@RegisterForReflection(serialization = true)
 public class CropperView {
 
     private CroppedImage croppedImage;
@@ -66,7 +70,8 @@ public class CropperView {
             imageOutput = new FileImageOutputStream(new File(newFileName));
             imageOutput.write(croppedImage.getBytes(), 0, croppedImage.getBytes().length);
             imageOutput.close();
-        } catch (Exception e) {
+        }
+        catch (Exception e) {
             FacesContext.getCurrentInstance().addMessage(null, new FacesMessage(FacesMessage.SEVERITY_ERROR, "Error", "Cropping failed."));
             return;
         }
@@ -75,7 +80,7 @@ public class CropperView {
     }
 
     private String getRandomImageName() {
-        int i = (int) (Math.random() * 100000);
+        int i = (int) (ThreadLocalRandom.current().nextDouble() * 100000);
 
         return String.valueOf(i);
     }
