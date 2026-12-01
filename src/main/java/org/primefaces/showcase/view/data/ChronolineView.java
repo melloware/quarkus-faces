@@ -1,7 +1,7 @@
 /*
  * The MIT License
  *
- * Copyright (c) 2009-2024 PrimeTek Informatics
+ * Copyright (c) 2009-2026 PrimeFaces
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
@@ -23,17 +23,20 @@
  */
 package org.primefaces.showcase.view.data;
 
-import jakarta.annotation.PostConstruct;
-import jakarta.enterprise.context.RequestScoped;
-import jakarta.inject.Named;
+import io.quarkus.runtime.annotations.RegisterForReflection;
+
 import java.util.ArrayList;
 import java.util.List;
 
-import io.quarkus.runtime.annotations.RegisterForReflection;
+import jakarta.annotation.PostConstruct;
+import jakarta.enterprise.context.RequestScoped;
+import jakarta.faces.application.FacesMessage;
+import jakarta.faces.context.FacesContext;
+import jakarta.inject.Named;
 
+@RegisterForReflection(serialization = true)
 @Named
 @RequestScoped
-@RegisterForReflection(serialization = true)
 public class ChronolineView {
 
     private List<Event> events;
@@ -62,13 +65,17 @@ public class ChronolineView {
         return events2;
     }
 
-    @RegisterForReflection
+    public void clickOnEvent(Event event) {
+        FacesContext context = FacesContext.getCurrentInstance();
+        context.addMessage(null, new FacesMessage(FacesMessage.SEVERITY_INFO, "Click on event ", event.getStatus()));
+    }
+
     public static class Event {
-        String status;
-        String date;
-        String icon;
-        String color;
-        String image;
+        private String status;
+        private String date;
+        private String icon;
+        private String color;
+        private String image;
 
         public Event() {
         }

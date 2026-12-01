@@ -1,7 +1,7 @@
 /*
  * The MIT License
  *
- * Copyright (c) 2009-2024 PrimeTek Informatics
+ * Copyright (c) 2009-2026 PrimeFaces
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
@@ -23,17 +23,15 @@
  */
 package org.primefaces.showcase.domain;
 
-import java.util.Locale;
-
 import io.quarkus.runtime.annotations.RegisterForReflection;
 
-@RegisterForReflection
+@RegisterForReflection(serialization = true)
 public enum InventoryStatus {
     INSTOCK("In Stock"),
     OUTOFSTOCK("Out of Stock"),
     LOWSTOCK("Low Stock");
 
-    private final String text;
+    private String text;
 
     InventoryStatus(String text) {
         this.text = text;
@@ -41,9 +39,5 @@ public enum InventoryStatus {
 
     public String getText() {
         return text;
-    }
-
-    public String getStatusName() {
-        return name().toLowerCase(Locale.ROOT);
     }
 }

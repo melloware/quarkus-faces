@@ -1,7 +1,7 @@
 /*
  * The MIT License
  *
- * Copyright (c) 2009-2024 PrimeTek Informatics
+ * Copyright (c) 2009-2026 PrimeFaces
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
@@ -23,35 +23,23 @@
  */
 package org.primefaces.showcase.view.misc;
 
+import io.quarkus.runtime.annotations.RegisterForReflection;
+
+import java.io.Serializable;
+import java.util.concurrent.ThreadLocalRandom;
+
 import jakarta.faces.application.FacesMessage;
 import jakarta.faces.context.FacesContext;
 import jakarta.faces.view.ViewScoped;
 import jakarta.inject.Named;
-import java.io.Serializable;
 
-import io.quarkus.runtime.annotations.RegisterForReflection;
-
+@RegisterForReflection(serialization = true)
 @Named
 @ViewScoped
-@RegisterForReflection(serialization = true)
 public class ProgressBarView implements Serializable {
 
     private Integer progress1;
     private Integer progress2;
-
-    private static Integer updateProgress(Integer progress) {
-        if (progress == null) {
-            progress = 0;
-        } else {
-            progress = progress + (int) (Math.random() * 35);
-
-            if (progress > 100) {
-                progress = 100;
-            }
-        }
-
-        return progress;
-    }
 
     public void longRunning() throws InterruptedException {
         setProgress2(0);
@@ -63,8 +51,31 @@ public class ProgressBarView implements Serializable {
         }
     }
 
+    private static Integer updateProgress(Integer progress) {
+        if (progress == null) {
+            progress = 0;
+        }
+        else {
+            progress = progress + (int) (ThreadLocalRandom.current().nextDouble() * 35);
+
+            if (progress > 100) {
+                progress = 100;
+            }
+        }
+
+        return progress;
+    }
+
     public void onComplete() {
         FacesContext.getCurrentInstance().addMessage(null, new FacesMessage("Progress Completed"));
+    }
+
+    public void onStart() {
+        FacesContext.getCurrentInstance().addMessage(null, new FacesMessage("Progress Started"));
+    }
+
+    public void onProgress() {
+        FacesContext.getCurrentInstance().addMessage(null, new FacesMessage("Progress Updated " + progress1));
     }
 
     public void cancel() {
@@ -77,12 +88,12 @@ public class ProgressBarView implements Serializable {
         return progress1;
     }
 
-    public void setProgress1(Integer progress1) {
-        this.progress1 = progress1;
-    }
-
     public Integer getProgress2() {
         return progress2;
+    }
+
+    public void setProgress1(Integer progress1) {
+        this.progress1 = progress1;
     }
 
     public void setProgress2(Integer progress2) {

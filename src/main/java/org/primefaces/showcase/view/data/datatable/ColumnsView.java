@@ -1,7 +1,7 @@
 /*
  * The MIT License
  *
- * Copyright (c) 2009-2024 PrimeTek Informatics
+ * Copyright (c) 2009-2026 PrimeFaces
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
@@ -23,11 +23,12 @@
  */
 package org.primefaces.showcase.view.data.datatable;
 
-import jakarta.annotation.PostConstruct;
-import jakarta.faces.context.FacesContext;
-import jakarta.faces.view.ViewScoped;
-import jakarta.inject.Inject;
-import jakarta.inject.Named;
+import io.quarkus.runtime.annotations.RegisterForReflection;
+
+import org.primefaces.component.datatable.DataTable;
+import org.primefaces.showcase.domain.Customer;
+import org.primefaces.showcase.service.CustomerService;
+
 import java.io.Serializable;
 import java.lang.reflect.Field;
 import java.time.temporal.Temporal;
@@ -37,23 +38,25 @@ import java.util.Map;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
-import io.quarkus.runtime.annotations.RegisterForReflection;
-import org.primefaces.component.datatable.DataTable;
-import org.primefaces.showcase.domain.Customer;
-import org.primefaces.showcase.service.CustomerService;
+import jakarta.annotation.PostConstruct;
+import jakarta.faces.context.FacesContext;
+import jakarta.faces.view.ViewScoped;
+import jakarta.inject.Inject;
+import jakarta.inject.Named;
 
+@RegisterForReflection(serialization = true)
 @Named("dtColumnsView")
 @ViewScoped
-@RegisterForReflection(serialization = true)
 public class ColumnsView implements Serializable {
 
-    @Inject
-    CustomerService service;
     private String columnTemplate = "name country date status activity";
     private List<ColumnModel> columns;
     private List<Customer> customers;
     private List<Customer> filteredCustomers;
     private Map<String, Class> validColumns;
+
+    @Inject
+    private CustomerService service;
 
     @PostConstruct
     public void init() {
@@ -61,6 +64,10 @@ public class ColumnsView implements Serializable {
 
         validColumns = Stream.of(Customer.class.getDeclaredFields()).collect(Collectors.toMap(Field::getName, Field::getType));
         createDynamicColumns();
+    }
+
+    public void setColumns(List<ColumnModel> columns) {
+        this.columns = columns;
     }
 
     public List<Customer> getCustomers() {
@@ -99,10 +106,6 @@ public class ColumnsView implements Serializable {
         return columns;
     }
 
-    public void setColumns(List<ColumnModel> columns) {
-        this.columns = columns;
-    }
-
     private void createDynamicColumns() {
         String[] columnKeys = columnTemplate.split(" ");
         columns = new ArrayList<>();
@@ -125,13 +128,12 @@ public class ColumnsView implements Serializable {
         createDynamicColumns();
     }
 
-    @RegisterForReflection(serialization = true)
     public static class ColumnModel implements Serializable {
 
-        private final String header;
-        private final String property;
-        private final Class<?> klazz;
+        private String header;
+        private String property;
         private String type;
+        private Class<?> klazz;
 
         public ColumnModel(String header, String property, Class klazz) {
             this.header = header;
@@ -159,7 +161,8 @@ public class ColumnsView implements Serializable {
         private void initType() {
             if (Temporal.class.isAssignableFrom(klazz)) {
                 type = "date";
-            } else if (klazz.isEnum()) {
+            }
+            else if (klazz.isEnum()) {
                 type = "enum";
             }
         }

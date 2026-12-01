@@ -1,7 +1,7 @@
 /*
  * The MIT License
  *
- * Copyright (c) 2009-2024 PrimeTek Informatics
+ * Copyright (c) 2009-2026 PrimeFaces
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
@@ -23,45 +23,17 @@
  */
 package org.primefaces.showcase.view.misc;
 
-import jakarta.enterprise.context.RequestScoped;
-import jakarta.faces.application.FacesMessage;
-import jakarta.faces.context.FacesContext;
-import jakarta.inject.Named;
-
 import io.quarkus.runtime.annotations.RegisterForReflection;
 
+import jakarta.enterprise.context.RequestScoped;
+import jakarta.inject.Named;
+
+@RegisterForReflection(serialization = true)
 @Named
 @RequestScoped
-@RegisterForReflection(serialization = true)
 public class AccessiblityView {
 
     private boolean binary;
-
-    public void someAction() {
-        FacesContext.getCurrentInstance().addMessage(null, new FacesMessage("some action was executed"));
-    }
-
-    public void someOtherAction() {
-        FacesContext.getCurrentInstance().addMessage(null, new FacesMessage("some other action was executed"));
-    }
-
-    public String getHtmlFragmentButton() {
-        return "<h:commandButton value=\"Click\" action=\"#{accessiblityView.someAction()}\">";
-    }
-
-    public String getHtmlFragmentDivAsButton() {
-        return """
-                <p:remoteCommand name="rc" update="@form" action="#{accessiblityView.someOtherAction()}"/>
-                <div class="fancy-button" onclick="rc()">Click</div>\
-                """;
-    }
-
-    public String getHtmlFragmentDivAsButtonImproved() {
-        return """
-                <p:remoteCommand name="rc" update="@form" action="#{accessiblityView.someOtherAction()}"/>
-                <div class="fancy-button" onclick="rc()" onkeydown="rc()" tabindex="0">Click</div>\
-                """;
-    }
 
     public boolean isBinary() {
         return binary;

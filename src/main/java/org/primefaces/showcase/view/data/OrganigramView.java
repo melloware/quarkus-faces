@@ -1,7 +1,7 @@
 /*
  * The MIT License
  *
- * Copyright (c) 2009-2024 PrimeTek Informatics
+ * Copyright (c) 2009-2026 PrimeFaces
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
@@ -23,14 +23,8 @@
  */
 package org.primefaces.showcase.view.data;
 
-import jakarta.annotation.PostConstruct;
-import jakarta.faces.application.FacesMessage;
-import jakarta.faces.context.FacesContext;
-import jakarta.faces.view.ViewScoped;
-import jakarta.inject.Named;
-import java.io.Serializable;
-
 import io.quarkus.runtime.annotations.RegisterForReflection;
+
 import org.primefaces.component.organigram.OrganigramHelper;
 import org.primefaces.event.organigram.OrganigramNodeCollapseEvent;
 import org.primefaces.event.organigram.OrganigramNodeDragDropEvent;
@@ -39,16 +33,24 @@ import org.primefaces.event.organigram.OrganigramNodeSelectEvent;
 import org.primefaces.model.DefaultOrganigramNode;
 import org.primefaces.model.OrganigramNode;
 
+import java.io.Serializable;
+
+import jakarta.annotation.PostConstruct;
+import jakarta.faces.application.FacesMessage;
+import jakarta.faces.context.FacesContext;
+import jakarta.faces.view.ViewScoped;
+import jakarta.inject.Named;
+
+@RegisterForReflection(serialization = true)
 @Named
 @ViewScoped
-@RegisterForReflection(serialization = true)
 public class OrganigramView implements Serializable {
 
     private OrganigramNode rootNode;
     private OrganigramNode selection;
 
     private boolean zoom = false;
-    private String style = "width: 800px";
+    private String style = "max-width: 800px";
     private int leafNodeConnectorHeight = 0;
     private boolean autoScrollToSelection = false;
 
@@ -66,7 +68,7 @@ public class OrganigramView implements Serializable {
         OrganigramNode softwareDevelopment = addDivision(rootNode, "Software Development", "Ridvan Agar");
 
         OrganigramNode teamJavaEE = addDivision(softwareDevelopment, "Team JavaEE");
-        addDivision(teamJavaEE, "JSF", "Thomas Andraschko");
+        addDivision(teamJavaEE, "Faces", "Thomas Andraschko");
         addDivision(teamJavaEE, "Backend", "Marie Louise");
 
         OrganigramNode teamMobile = addDivision(softwareDevelopment, "Team Mobile");
@@ -135,7 +137,7 @@ public class OrganigramView implements Serializable {
     public void removeDivision() {
         // re-evaluate selection - might be a differenct object instance if viewstate serialization is enabled
         OrganigramNode currentSelection = OrganigramHelper.findTreeNode(rootNode, selection);
-        setMessage(currentSelection.getData() + " will entfernt werden.", FacesMessage.SEVERITY_INFO);
+        setMessage(currentSelection.getData() + " wants to be removed.", FacesMessage.SEVERITY_INFO);
     }
 
     public void removeEmployee() {

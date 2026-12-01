@@ -1,7 +1,7 @@
 /*
  * The MIT License
  *
- * Copyright (c) 2009-2024 PrimeTek Informatics
+ * Copyright (c) 2009-2026 PrimeFaces
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
@@ -23,18 +23,19 @@
  */
 package org.primefaces.showcase.view.input;
 
+import io.quarkus.runtime.annotations.RegisterForReflection;
+
+import org.primefaces.component.colorpicker.ColorPicker;
+
 import jakarta.enterprise.context.RequestScoped;
 import jakarta.faces.application.FacesMessage;
 import jakarta.faces.context.FacesContext;
 import jakarta.faces.event.AjaxBehaviorEvent;
 import jakarta.inject.Named;
 
-import io.quarkus.runtime.annotations.RegisterForReflection;
-import org.primefaces.component.colorpicker.ColorPicker;
-
+@RegisterForReflection(serialization = true)
 @Named
 @RequestScoped
-@RegisterForReflection(serialization = true)
 public class ColorView {
 
     private String colorInline;
@@ -51,7 +52,6 @@ public class ColorView {
     private String rgb = "rgb(244,162,97)";
     private String square = "rgb(0, 183, 255)";
     private String circle = "#cc458faa";
-    private String rtl = "#A427AE";
 
     public void onColorChange(AjaxBehaviorEvent e) {
         ColorPicker picker = (ColorPicker) e.getComponent();
@@ -186,13 +186,5 @@ public class ColorView {
 
     public void setLight(String light) {
         this.light = light;
-    }
-
-    public String getRtl() {
-        return rtl;
-    }
-
-    public void setRtl(String rtl) {
-        this.rtl = rtl;
     }
 }

@@ -1,7 +1,7 @@
 /*
  * The MIT License
  *
- * Copyright (c) 2009-2021 PrimeTek
+ * Copyright (c) 2009-2026 PrimeFaces
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
@@ -23,9 +23,13 @@
  */
 package org.primefaces.showcase.convert;
 
+import io.quarkus.runtime.annotations.RegisterForReflection;
+
+import org.primefaces.model.timeline.TimelineEvent;
+import org.primefaces.showcase.domain.Order;
+
 import java.io.Serializable;
 import java.util.List;
-
 
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.faces.component.UIComponent;
@@ -34,16 +38,13 @@ import jakarta.faces.convert.Converter;
 import jakarta.faces.convert.FacesConverter;
 import jakarta.inject.Named;
 
-import org.primefaces.model.timeline.TimelineEvent;
-import org.primefaces.showcase.domain.Order;
-
+@RegisterForReflection(serialization = true)
 @Named
 @ApplicationScoped
 @FacesConverter("org.primefaces.showcase.converter.OrderConverter")
 public class OrderConverter implements Converter<TimelineEvent<Order>>, Serializable {
 
-	private static final long serialVersionUID = 1L;
-	private List<TimelineEvent<Order>> events;
+    private List<TimelineEvent<Order>> events;
 
     public OrderConverter() {
     }

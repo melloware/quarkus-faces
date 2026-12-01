@@ -1,88 +1,450 @@
 <ui:composition xmlns="http://www.w3.org/1999/xhtml"
                 xmlns:h="jakarta.faces.html"
+                xmlns:f="jakarta.faces.core"
                 xmlns:ui="jakarta.faces.facelets"
                 xmlns:p="primefaces"
-				xmlns:o="omnifaces"
-                template="template/template.xhtml">
+                xmlns:o="omnifaces"
+                template="/template/template-landing.xhtml">
 
-    <ui:define name="content">
-        <div class="home">
-            <div id="homepage-intro" class="introduction #{app.darkMode ? 'introduction-dark' : ''}">
-                <div class="introduction-promo">Quarkus meets Faces!</div>
-                <div class="introduction-title">The Ultimate Deployment Environment</div>
-                <div class="introduction-subtitle">for Faces/JSF</div>
+    <!--
+        QuarkusFaces landing page: the PrimeFaces 17 landing page layout, telling the story of this project -
+        the complete PrimeFaces showcase running on Quarkus, on the JVM or as a native executable.
+    -->
+    <ui:define name="implementation">
+        <div class="landing-page quarkus-landing">
 
-                <h:link styleClass="action-button" outcome="/ui/ajax/basic.xhtml">GET STARTED</h:link>
-                <p:graphicImage alt="devices" styleClass="introduction-devices" name="images/home/quarkus_banner.png"
-                                library="showcase"/>
-            </div>
+            <!-- ═══ HERO ═══════════════════════════════════════════════════════ -->
+            <section class="landing-hero">
+                <div class="landing-hero-inner">
+                    <div class="quarkus-badges">
+                        <a href="https://github.com/quarkusio/quarkus/releases" target="_blank" rel="noopener noreferrer" class="landing-version-badge">
+                            <i class="pi pi-bolt"></i>
+                            quarkus@#{technicalInfo.quarkusVersion}
+                        </a>
+                        <a href="https://github.com/primefaces/primefaces/releases" target="_blank" rel="noopener noreferrer" class="landing-version-badge">
+                            <i class="pi pi-box"></i>
+                            primefaces@#{app.primeFacesVersion}
+                        </a>
+                        <span class="landing-version-badge quarkus-runtime-badge #{technicalInfo.nativeImage ? 'is-native' : ''}">
+                            <i class="pi #{technicalInfo.nativeImage ? 'pi-microchip' : 'pi-server'}"></i>
+                            #{technicalInfo.runtimeMode} &#183; started in #{technicalInfo.startupTime}
+                        </span>
+                    </div>
 
-            <div class="grid m-2">
-                <div class="col-12 md:col-6 lg:col-4 xl:col-3">
-                    <p:card styleClass="w-24rem mb-2" title="Quarkus">
-                        <span class="font-medium" style="font-family: monospace">#{technicalInfo.quarkus}</span>
-                    </p:card>
+                    <h1 class="landing-hero-title">
+                        Jakarta Faces at&#160;<span class="landing-hero-annotated">
+                            <span class="landing-hero-annotated-box"></span>
+                            <span class="landing-hero-annotated-label">quarkus build -Dnative</span>
+                            <span class="landing-hero-highlight">Supersonic</span>
+                        </span> speed
+                    </h1>
+
+                    <p class="landing-hero-subtitle">
+                        The complete PrimeFaces showcase &#8211; #{tagLibProvider.componentCount} components plus OmniFaces and
+                        PrimeFaces Extensions &#8211; running on Quarkus and Apache MyFaces. Build it as a JVM application
+                        or compile it to a native executable that starts in a fraction of a second.
+                    </p>
+
+                    <div class="landing-hero-actions">
+                        <h:link styleClass="landing-btn landing-btn-primary" outcome="/data/datatable/basic">
+                            Explore Components
+                        </h:link>
+                        <a href="#native" class="landing-btn landing-btn-secondary">Native &amp; Build Modes</a>
+                        <a href="https://github.com/melloware/quarkus-faces" target="_blank" rel="noopener noreferrer" class="landing-btn landing-btn-secondary">
+                            <i class="pi pi-github mr-2"></i>Source
+                        </a>
+                    </div>
                 </div>
-                <div class="col-12 md:col-6 lg:col-4 xl:col-3">
-                    <p:card styleClass="w-24rem mb-2" title="PrimeFaces">
-                        <span class="font-medium" style="font-family: monospace">#{technicalInfo.primeFaces}</span>
-                    </p:card>
+
+                <!-- ═══ LIVE STATS BAND ═══════════════════════════════════════════ -->
+                <div class="quarkus-stats">
+                    <div class="quarkus-stat">
+                        <span class="quarkus-stat-value">#{technicalInfo.startupTime}</span>
+                        <span class="quarkus-stat-label">startup of this instance</span>
+                    </div>
+                    <div class="quarkus-stat">
+                        <span class="quarkus-stat-value">#{technicalInfo.runtimeMode}</span>
+                        <span class="quarkus-stat-label">#{technicalInfo.nativeImage ? 'GraalVM / Mandrel executable' : 'HotSpot JVM'}</span>
+                    </div>
+                    <div class="quarkus-stat">
+                        <span class="quarkus-stat-value">#{technicalInfo.usedMemory}</span>
+                        <span class="quarkus-stat-label">heap in use right now</span>
+                    </div>
+                    <div class="quarkus-stat">
+                        <span class="quarkus-stat-value">#{tagLibProvider.componentCount}</span>
+                        <span class="quarkus-stat-label">PrimeFaces components</span>
+                    </div>
                 </div>
-                <div class="col-12 md:col-6 lg:col-4 xl:col-3">
-                    <p:card styleClass="w-24rem mb-2" title="OmniFaces">
-                        <span class="font-medium" style="font-family: monospace">#{technicalInfo.omniFaces}</span>
-                    </p:card>
+
+                <!-- ═══ COMPONENT SHOWCASE DECK ═══════════════════════════════ -->
+                <div class="landing-hero-deck-outer" aria-hidden="true">
+                    <h:form id="landing-deck-form" styleClass="landing-hero-deck">
+
+                        <!-- ── INVITE CARD: p:inputText, p:selectOneMenu, p:commandButton, p:growl ─── -->
+                        <div class="landing-deck-card ldeck-form">
+                            <p:growl id="invite-growl" showDetail="true" life="4000"/>
+                            <div class="ldeck-title">
+                                <i class="pi pi-user-plus"></i> Invite Member
+                            </div>
+                            <div class="ldeck-field">
+                                <p:inputText styleClass="w-full" placeholder="colleague@company.com"/>
+                            </div>
+                            <div class="ldeck-field">
+                                <p:selectOneMenu styleClass="w-full">
+                                    <f:selectItem itemValue="view"  itemLabel="Can view"/>
+                                    <f:selectItem itemValue="edit"  itemLabel="Can edit" itemSelected="true"/>
+                                    <f:selectItem itemValue="admin" itemLabel="Admin"/>
+                                </p:selectOneMenu>
+                            </div>
+                            <p:commandButton value="Send Invite" styleClass="w-full"
+                                             action="#{landingData.sendInvite}"
+                                             update="invite-growl" process="@this"/>
+                        </div>
+
+                        <!-- ── RATING CARD: p:rating ─── -->
+                        <div class="landing-deck-card ldeck-eq">
+                            <div class="ldeck-title">
+                                <i class="pi pi-star"></i> p:rating
+                            </div>
+                            <div class="ldeck-rating-list">
+                                <div class="ldeck-rating-row">
+                                    <span class="ldeck-rating-label">Native image</span>
+                                    <p:rating value="5" readonly="true"/>
+                                </div>
+                                <div class="ldeck-rating-row">
+                                    <span class="ldeck-rating-label">Live reload</span>
+                                    <p:rating value="5" readonly="true"/>
+                                </div>
+                                <div class="ldeck-rating-row">
+                                    <span class="ldeck-rating-label">Dev UI</span>
+                                    <p:rating value="4" readonly="true"/>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- ── PROGRESS CARD: p:progressBar ─── -->
+                        <div class="landing-deck-card ldeck-stats">
+                            <div class="ldeck-title">
+                                <i class="pi pi-stopwatch"></i> Startup (README)
+                            </div>
+                            <div class="ldeck-progress-item">
+                                <div class="ldeck-progress-row"><span>Fast-Jar</span><span>1.383s</span></div>
+                                <p:progressBar value="100" displayOnly="true" styleClass="ldeck-pbar"/>
+                            </div>
+                            <div class="ldeck-progress-item">
+                                <div class="ldeck-progress-row"><span>AOT cache</span><span>0.622s</span></div>
+                                <p:progressBar value="45" displayOnly="true" styleClass="ldeck-pbar"/>
+                            </div>
+                            <div class="ldeck-progress-item">
+                                <div class="ldeck-progress-row"><span>Native</span><span>0.178s</span></div>
+                                <p:progressBar value="13" displayOnly="true" styleClass="ldeck-pbar"/>
+                            </div>
+                        </div>
+
+                        <!-- ── STACK CARD: p:avatar, p:tag ─── -->
+                        <div class="landing-deck-card ldeck-members">
+                            <div class="ldeck-title">
+                                <i class="pi pi-sitemap"></i> Stack
+                                <span class="ldeck-badge">4 libraries</span>
+                            </div>
+                            <div class="ldeck-members-list">
+                                <div class="ldeck-member">
+                                    <p:avatar label="Q" styleClass="ldeck-av ldeck-av-indigo" shape="circle"/>
+                                    <span class="ldeck-member-name">Quarkus</span>
+                                    <p:tag value="Runtime" severity="info" styleClass="ldeck-role-tag"/>
+                                </div>
+                                <div class="ldeck-member">
+                                    <p:avatar label="MF" styleClass="ldeck-av ldeck-av-green" shape="circle"/>
+                                    <span class="ldeck-member-name">MyFaces</span>
+                                    <p:tag value="Faces 4.1" severity="success" styleClass="ldeck-role-tag"/>
+                                </div>
+                                <div class="ldeck-member">
+                                    <p:avatar label="PF" styleClass="ldeck-av ldeck-av-amber" shape="circle"/>
+                                    <span class="ldeck-member-name">PrimeFaces</span>
+                                    <p:tag value="UI" styleClass="ldeck-role-tag"/>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- ── VIEW CARD: p:selectOneButton, p:slider ─── -->
+                        <div class="landing-deck-card ldeck-view">
+                            <div class="ldeck-title">
+                                <i class="pi pi-sliders-v"></i> p:selectOneButton
+                            </div>
+                            <p:selectOneButton value="native" styleClass="ldeck-segment">
+                                <f:selectItem itemValue="jvm"    itemLabel="JVM"/>
+                                <f:selectItem itemValue="aot"    itemLabel="AOT"/>
+                                <f:selectItem itemValue="native" itemLabel="Native"/>
+                            </p:selectOneButton>
+                            <div class="ldeck-progress-row ldeck-slider-row"><span>Replicas</span><h:outputText id="deck-zoom-out" value="3"/></div>
+                            <h:inputHidden id="deck-zoom" value="3"/>
+                            <p:slider for="deck-zoom" display="deck-zoom-out" minValue="1" maxValue="10"/>
+                        </div>
+
+                        <!-- ── TOGGLE CARD: p:toggleSwitch ─── -->
+                        <div class="landing-deck-card ldeck-filter">
+                            <div class="ldeck-title">
+                                <i class="pi pi-sliders-h"></i> p:toggleSwitch
+                            </div>
+                            <div class="ldeck-switch-list">
+                                <div class="ldeck-switch-row">
+                                    <span class="ldeck-switch-label">Live reload</span>
+                                    <p:toggleSwitch value="#{true}"  disabled="true"/>
+                                </div>
+                                <div class="ldeck-switch-row">
+                                    <span class="ldeck-switch-label">Native image</span>
+                                    <p:toggleSwitch value="#{true}"  disabled="true"/>
+                                </div>
+                                <div class="ldeck-switch-row">
+                                    <span class="ldeck-switch-label">Needs a build step</span>
+                                    <p:toggleSwitch value="#{false}" disabled="true"/>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- ── CHART CARD: p:chart doughnut ─── -->
+                        <div class="landing-deck-card ldeck-calendar">
+                            <div class="ldeck-title">
+                                <i class="pi pi-chart-pie"></i> p:chart
+                            </div>
+                            <p:chart type="doughnut" value="#{landingData.componentChart}"
+                                     style="width:100%;height:170px;" styleClass="ldeck-chart"/>
+                        </div>
+
+                        <!-- ── DATA TABLE CARD: p:dataTable ─── -->
+                        <div class="landing-deck-card ldeck-table">
+                            <div class="ldeck-title">
+                                <i class="pi pi-table"></i> p:dataTable
+                                <span class="ldeck-badge">#{tagLibProvider.componentCount} components</span>
+                            </div>
+                            <p:dataTable value="#{landingData.components}" var="comp"
+                                         styleClass="ldeck-datatable" rowHover="true">
+                                <p:column headerText="Component" styleClass="ldeck-col-name">
+                                    <h:outputText value="#{comp.name}"/>
+                                </p:column>
+                                <p:column headerText="Category">
+                                    <p:tag value="#{comp.category}" styleClass="ldeck-cat-tag"/>
+                                </p:column>
+                                <p:column headerText="Status">
+                                    <p:tag value="#{comp.status}" severity="#{comp.statusSeverity}"/>
+                                </p:column>
+                                <p:column headerText="Since" styleClass="ldeck-col-since">
+                                    <h:outputText value="#{comp.since}"/>
+                                </p:column>
+                            </p:dataTable>
+                        </div>
+
+                    </h:form>
                 </div>
-                <div class="col-12 md:col-6 lg:col-4 xl:col-3">
-                    <p:card styleClass="w-24rem mb-2 text-overflow-ellipsis white-space-nowrap"
-                            title="PrimeFaces Extensions">
-                        <span class="font-medium"
-                              style="font-family: monospace">#{technicalInfo.primeFacesExt}</span>
-                    </p:card>
+            </section>
+
+            <!-- ═══ WHY QUARKUS ═════════════════════════════════════════════════ -->
+            <section id="quarkus" class="landing-section landing-features">
+                <div class="landing-container">
+                    <div class="landing-features-header">
+                        <span class="landing-section-label">Why Quarkus + Faces</span>
+                        <h2 class="landing-section-title">The ultimate deployment environment for Faces</h2>
+                        <p class="landing-section-subtitle">
+                            Quarkus does the work of a Faces application server at build time: annotations are scanned,
+                            beans wired and resources indexed before the application ever starts. What is left at runtime
+                            is small, fast and container ready.
+                        </p>
+                    </div>
+
+                    <div class="landing-features-grid">
+                        <a href="#native" class="landing-feature-card">
+                            <div class="lf-icon lf-icon-rose"><i class="pi pi-microchip"></i></div>
+                            <h3>Native executables</h3>
+                            <p>Compile the whole showcase with GraalVM or Mandrel into one self-contained binary. No JVM to
+                                install, a fraction of the memory, and startup measured in milliseconds.</p>
+                        </a>
+
+                        <div class="landing-feature-card">
+                            <div class="lf-icon lf-icon-amber"><i class="pi pi-bolt"></i></div>
+                            <h3>Supersonic startup</h3>
+                            <p>Build-time processing moves classpath scanning and configuration parsing out of startup.
+                                This instance started in <strong>#{technicalInfo.startupTime}</strong> on the
+                                #{technicalInfo.runtimeMode}.</p>
+                        </div>
+
+                        <div class="landing-feature-card">
+                            <div class="lf-icon lf-icon-green"><i class="pi pi-sync"></i></div>
+                            <h3>Live reload</h3>
+                            <p><code>mvn quarkus:dev</code> picks up changes to beans, XHTML and CSS on the next request.
+                                No redeploy, no restart, no lost session.</p>
+                        </div>
+
+                        <div class="landing-feature-card">
+                            <div class="lf-icon lf-icon-indigo"><i class="pi pi-objects-column"></i></div>
+                            <h3>Dev UI</h3>
+                            <p>Browse your beans, configuration, endpoints and extensions at <code>/q/dev-ui</code> while
+                                you develop.</p>
+                        </div>
+
+                        <div class="landing-feature-card">
+                            <div class="lf-icon lf-icon-sky"><i class="pi pi-cloud"></i></div>
+                            <h3>Container first</h3>
+                            <p>JVM and native Dockerfiles included. The live demo runs natively on free cloud hosting with
+                                0.1 vCPU and 512MB of RAM.</p>
+                        </div>
+
+                        <a href="https://github.com/apache/myfaces/tree/main/extensions/quarkus" target="_blank" rel="noopener noreferrer" class="landing-feature-card">
+                            <div class="lf-icon lf-icon-blue"><i class="pi pi-code"></i></div>
+                            <h3>Apache MyFaces 4.1</h3>
+                            <p>Jakarta Faces 4.1 through the MyFaces Quarkus extension, with CDI provided by Quarkus ArC
+                                and validation by Hibernate Validator.</p>
+                        </a>
+
+                        <h:link outcome="/ajax/websocket" styleClass="landing-feature-card">
+                            <div class="lf-icon lf-icon-fuchsia"><i class="pi pi-wave-pulse"></i></div>
+                            <h3>OmniFaces built in</h3>
+                            <p>Combined resource handling, CDN resources and push over WebSockets with
+                                <code>&lt;o:socket&gt;</code>, all wired by the Quarkus OmniFaces extension.</p>
+                        </h:link>
+
+                        <h:link outcome="/input/monacoEditor" styleClass="landing-feature-card">
+                            <div class="lf-icon lf-icon-purple"><i class="pi pi-th-large"></i></div>
+                            <h3>PrimeFaces Extensions</h3>
+                            <p>Monaco Editor, ClockPicker, Apache ECharts and more, from the extension that ships next
+                                to Quarkus PrimeFaces.</p>
+                        </h:link>
+
+                        <div class="landing-feature-card">
+                            <div class="lf-icon lf-icon-teal"><i class="pi pi-gauge"></i></div>
+                            <h3>Tuned for production</h3>
+                            <p>Brotli and gzip compression, scripts moved to the bottom, combined resources, a Caffeine
+                                cache for PrimeFaces and server side state with client windows.</p>
+                        </div>
+                    </div>
                 </div>
-                <div class="col-12 md:col-6 lg:col-4 xl:col-3">
-                    <p:card styleClass="w-24rem mb-2" title="Faces">
-                        <span class="font-medium" style="font-family: monospace">#{technicalInfo.facesImpl}</span>
-                    </p:card>
+            </section>
+
+            <!-- ═══ BUILD MODES ═════════════════════════════════════════════════ -->
+            <section id="native" class="landing-section quarkus-build">
+                <div class="landing-container">
+                    <div class="landing-features-header">
+                        <span class="landing-section-label">Build Modes</span>
+                        <h2 class="landing-section-title">One codebase, every way to ship</h2>
+                        <p class="landing-section-subtitle">
+                            Each mode is a Maven profile of this project. The startup times are from the project README,
+                            measured on a developer machine &#8211; this instance's own number is at the top of the page.
+                        </p>
+                    </div>
+
+                    <div class="quarkus-build-grid">
+                        <ui:repeat var="mode" value="#{[
+                                ['Dev mode', 'pi-sync', 'mvn quarkus:dev', 'Live reload and the Dev UI while you code.', '4.075s', 100],
+                                ['Fast-Jar', 'pi-box', 'mvn -Pfast', 'The default production layout, run with java -jar target/quarkus-app/quarkus-run.jar.', '1.383s', 34],
+                                ['Uber-Jar', 'pi-file', 'mvn -Puber', 'One single executable JAR with every dependency inside.', '1.381s', 34],
+                                ['AOT Cache', 'pi-forward', 'mvn -Paot', 'JDK 25 ahead-of-time cache, run with -XX:AOTCache=target/quarkus-app/app.aot.', '0.622s', 15],
+                                ['Native', 'pi-microchip', 'mvn -Pnative-docker', 'GraalVM / Mandrel native executable in a container image.', '0.178s', 4]
+                                ]}">
+                            <div class="quarkus-build-card #{mode[0] eq 'Native' ? 'is-highlight' : ''}">
+                                <div class="quarkus-build-head">
+                                    <i class="pi #{mode[1]}"></i>
+                                    <span class="quarkus-build-name">#{mode[0]}</span>
+                                    <span class="quarkus-build-time">#{mode[4]}</span>
+                                </div>
+                                <div class="quarkus-build-bar"><span style="width: #{mode[5]}%"></span></div>
+                                <code class="quarkus-build-cmd">#{mode[2]}</code>
+                                <p>#{mode[3]}</p>
+                            </div>
+                        </ui:repeat>
+                    </div>
                 </div>
-                <div class="col-12 md:col-6 lg:col-4 xl:col-3">
-                    <p:card styleClass="w-24rem mb-2" title="Server">
-                        <span class="font-medium" style="font-family: monospace">#{technicalInfo.server}</span>
-                    </p:card>
+            </section>
+
+            <!-- ═══ RUNTIME ═════════════════════════════════════════════════════ -->
+            <section id="runtime" class="landing-section quarkus-runtime">
+                <div class="landing-container">
+                    <div class="landing-features-header">
+                        <span class="landing-section-label">This Instance</span>
+                        <h2 class="landing-section-title">What is serving this page</h2>
+                    </div>
+
+                    <div class="quarkus-runtime-grid">
+                        <ui:repeat var="info" value="#{[
+                                ['Quarkus', technicalInfo.quarkusVersion, 'pi-bolt'],
+                                ['PrimeFaces', app.primeFacesVersion, 'pi-prime'],
+                                ['PrimeFaces Extensions', technicalInfo.primeFacesExt.replace('PrimeFaces Extensions: ', ''), 'pi-th-large'],
+                                ['OmniFaces', technicalInfo.omniFaces.replace('OmniFaces: ', ''), 'pi-wrench'],
+                                ['Faces', technicalInfo.facesImpl, 'pi-code'],
+                                ['Server', technicalInfo.server, 'pi-server'],
+                                ['Runtime', technicalInfo.runtimeMode, technicalInfo.nativeImage ? 'pi-microchip' : 'pi-desktop'],
+                                ['Started in', technicalInfo.startupTime, 'pi-stopwatch'],
+                                ['Memory', technicalInfo.memory, 'pi-chart-bar'],
+                                ['Java', technicalInfo.jvmRuntime.concat(' ').concat(technicalInfo.jvmVersion), 'pi-cog'],
+                                ['Java Vendor', technicalInfo.jvmVendor, 'pi-building'],
+                                ['Operating System', technicalInfo.os, 'pi-globe']
+                                ]}">
+                            <div class="quarkus-runtime-item">
+                                <i class="pi #{info[2]}"></i>
+                                <div>
+                                    <span class="quarkus-runtime-label">#{info[0]}</span>
+                                    <span class="quarkus-runtime-value">#{info[1]}</span>
+                                </div>
+                            </div>
+                        </ui:repeat>
+                    </div>
+                    <p class="quarkus-runtime-note">
+                        Up since #{o:formatDate(startup.zonedDateTime, 'yyyy-MM-dd HH:mm:ss')}.
+                    </p>
                 </div>
-                <div class="col-12 md:col-6 lg:col-4 xl:col-3">
-                    <p:card styleClass="w-24rem mb-2" title="Memory">
-                        <span class="font-medium" style="font-family: monospace">#{technicalInfo.memory}</span>
-                    </p:card>
+            </section>
+
+            <!-- ═══ GET STARTED ═════════════════════════════════════════════════ -->
+            <section class="landing-section quarkus-getstarted">
+                <div class="landing-container">
+                    <div class="quarkus-getstarted-grid">
+                        <div>
+                            <span class="landing-section-label">Get Started</span>
+                            <h2 class="landing-section-title">Add Faces to any Quarkus app</h2>
+                            <p>Quarkus PrimeFaces brings in PrimeFaces, MyFaces and everything the components need for
+                                native builds &#8211; exporters, charts, barcodes and the rest. Add OmniFaces and PrimeFaces
+                                Extensions the same way.</p>
+                            <p>Or clone this showcase and run it in dev mode:</p>
+                            <pre class="quarkus-code"><code>git clone https://github.com/melloware/quarkus-faces
+cd quarkus-faces
+mvn quarkus:dev</code></pre>
+                        </div>
+                        <pre class="quarkus-code"><code>&lt;dependency&gt;
+    &lt;groupId&gt;io.quarkiverse.primefaces&lt;/groupId&gt;
+    &lt;artifactId&gt;quarkus-primefaces&lt;/artifactId&gt;
+&lt;/dependency&gt;
+&lt;dependency&gt;
+    &lt;groupId&gt;io.quarkiverse.primefaces&lt;/groupId&gt;
+    &lt;artifactId&gt;quarkus-primefaces-extensions&lt;/artifactId&gt;
+&lt;/dependency&gt;
+&lt;dependency&gt;
+    &lt;groupId&gt;io.quarkiverse.omnifaces&lt;/groupId&gt;
+    &lt;artifactId&gt;quarkus-omnifaces&lt;/artifactId&gt;
+&lt;/dependency&gt;</code></pre>
+                    </div>
                 </div>
-                <div class="col-12 md:col-6 lg:col-4 xl:col-3">
-                    <p:card styleClass="w-24rem mb-2" title="Startup">
-                        <span class="font-medium"
-                              style="font-family: monospace">#{o:formatDate(startup.zonedDateTime, 'yyyy-MM-dd HH:mm:ss')}</span>
-                    </p:card>
+            </section>
+
+            <!-- the case for PrimeFaces itself, shared with the PrimeFaces showcase -->
+            <ui:include src="/template/landing/why.xhtml"/>
+
+            <!-- ═══ FINAL CTA ═══════════════════════════════════════════════════ -->
+            <section class="landing-section landing-cta">
+                <div class="landing-container landing-cta-inner">
+                    <h2>Your next business app, all in Java, on Quarkus</h2>
+                    <p>One Maven build from <code>quarkus:dev</code> to a native container image.</p>
+                    <div class="landing-hero-actions">
+                        <h:link styleClass="landing-btn landing-btn-primary" outcome="/data/datatable/basic">
+                            Explore Components
+                        </h:link>
+                        <a href="https://github.com/melloware/quarkus-faces" target="_blank" rel="noopener noreferrer" class="landing-btn landing-btn-ghost">
+                            <i class="pi pi-github mr-2"></i>View on GitHub
+                        </a>
+                        <a href="https://www.youtube.com/watch?v=DIN0I56-GR4" target="_blank" rel="noopener noreferrer" class="landing-btn landing-btn-ghost">
+                            <i class="pi pi-youtube mr-2"></i>Quarkus Insights
+                        </a>
+                    </div>
                 </div>
-                <div class="col-12 md:col-6 lg:col-4 xl:col-3">
-                    <p:card styleClass="w-24rem mb-2" title="Java Runtime">
-                        <span class="font-medium" style="font-family: monospace">#{technicalInfo.jvmRuntime}</span>
-                    </p:card>
-                </div>
-                <div class="col-12 md:col-6 lg:col-4 xl:col-3">
-                    <p:card styleClass="w-24rem mb-2" title="Java Vendor">
-                        <span class="font-medium" style="font-family: monospace">#{technicalInfo.jvmVendor}</span>
-                    </p:card>
-                </div>
-                <div class="col-12 md:col-6 lg:col-4 xl:col-3">
-                    <p:card styleClass="w-24rem mb-2" title="Java Version">
-                        <span class="font-medium" style="font-family: monospace">#{technicalInfo.jvmVersion}</span>
-                    </p:card>
-                </div>
-                <div class="col-12 md:col-6 lg:col-4 xl:col-3">
-                    <p:card styleClass="w-24rem mb-2" title="Operating System">
-                        <span class="font-medium"
-                              style="font-family: monospace">#{technicalInfo.os}</span>
-                    </p:card>
-                </div>
-            </div>
+            </section>
+
         </div>
     </ui:define>
 

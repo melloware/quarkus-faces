@@ -29,6 +29,10 @@
         <param-name>jakarta.faces.INTERPRET_EMPTY_STRING_SUBMITTED_VALUES_AS_NULL</param-name>
         <param-value>true</param-value>
     </context-param>
+    <!--
+        Not jakarta.faces.AUTOMATIC_EXTENSIONLESS_MAPPING like the PrimeFaces showcase: on Quarkus the view walk of
+        MyFaces stops part way, so only some views get their extensionless mapping. The pages use .xhtml URLs.
+    -->
 
     <context-param>
         <param-name>primefaces.PRIVATE_CAPTCHA_KEY</param-name>
@@ -44,11 +48,20 @@
     </context-param>
     <context-param>
         <param-name>primefaces.THEME</param-name>
-        <param-value>#{app.theme}</param-value>
+        <param-value>glass</param-value>
     </context-param>
     <context-param>
         <param-name>primefaces.DIR</param-name>
-        <param-value>#{app.locale.rtl ? 'rtl' : 'ltr'}</param-value>
+        <param-value>#{app.localeDir}</param-value>
+    </context-param>
+    <!-- preset and direction of the theme configurator (cookies), its other settings before the first paint -->
+    <context-param>
+        <param-name>primefaces.THEME_CONFIGURATOR</param-name>
+        <param-value>true</param-value>
+    </context-param>
+    <context-param>
+        <param-name>primefaces.FLEX</param-name>
+        <param-value>false</param-value>
     </context-param>
     <context-param>
         <param-name>primefaces.MOVE_SCRIPTS_TO_BOTTOM</param-name>

@@ -1,7 +1,7 @@
 /*
  * The MIT License
  *
- * Copyright (c) 2009-2024 PrimeTek Informatics
+ * Copyright (c) 2009-2026 PrimeFaces
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
@@ -23,17 +23,17 @@
  */
 package org.primefaces.showcase.domain;
 
+import io.quarkus.runtime.annotations.RegisterForReflection;
+
+import java.io.Serial;
 import java.io.Serializable;
 import java.time.LocalDate;
 import java.util.Objects;
 
-
-import io.quarkus.runtime.annotations.RegisterForReflection;
-
-@RegisterForReflection
+@RegisterForReflection(serialization = true)
 public class Customer implements Serializable {
 
-    private static final long serialVersionUID = 1L;
+    @Serial private static final long serialVersionUID = 1L;
 
     private int id;
     private String name;
@@ -48,7 +48,7 @@ public class Customer implements Serializable {
     }
 
     public Customer(int id, String name, String company, Country country, LocalDate date, CustomerStatus status, int activity,
-                    Representative representative) {
+                Representative representative) {
         this.id = id;
         this.name = name;
         this.company = company;
@@ -133,13 +133,13 @@ public class Customer implements Serializable {
         }
         Customer customer = (Customer) o;
         return id == customer.id
-                && activity == customer.activity
-                && Objects.equals(name, customer.name)
-                && Objects.equals(company, customer.company)
-                && Objects.equals(country, customer.country)
-                && Objects.equals(date, customer.date)
-                && status == customer.status
-                && Objects.equals(representative, customer.representative);
+                    && activity == customer.activity
+                    && Objects.equals(name, customer.name)
+                    && Objects.equals(company, customer.company)
+                    && Objects.equals(country, customer.country)
+                    && Objects.equals(date, customer.date)
+                    && status == customer.status
+                    && Objects.equals(representative, customer.representative);
     }
 
     @Override

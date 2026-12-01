@@ -1,7 +1,7 @@
 /*
  * The MIT License
  *
- * Copyright (c) 2009-2021 PrimeTek
+ * Copyright (c) 2009-2026 PrimeFaces
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
@@ -23,9 +23,12 @@
  */
 package org.primefaces.showcase.rest;
 
+import org.primefaces.model.rest.AutoCompleteSuggestion;
+import org.primefaces.model.rest.AutoCompleteSuggestionResponse;
+import org.primefaces.showcase.domain.Country;
+
 import java.util.List;
 import java.util.stream.Collectors;
-
 
 import jakarta.inject.Inject;
 import jakarta.ws.rs.GET;
@@ -34,15 +37,11 @@ import jakarta.ws.rs.Produces;
 import jakarta.ws.rs.QueryParam;
 import jakarta.ws.rs.core.MediaType;
 
-import org.primefaces.model.rest.AutoCompleteSuggestion;
-import org.primefaces.model.rest.AutoCompleteSuggestionResponse;
-import org.primefaces.showcase.domain.Country;
-
 @Path("/country")
 public class CountryRestService {
 
     @Inject
-    org.primefaces.showcase.service.CountryService service;
+    private org.primefaces.showcase.service.CountryService service;
 
     @GET
     @Path("/autocomplete")

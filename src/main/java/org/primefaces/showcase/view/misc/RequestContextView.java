@@ -1,7 +1,7 @@
 /*
  * The MIT License
  *
- * Copyright (c) 2009-2024 PrimeTek Informatics
+ * Copyright (c) 2009-2026 PrimeFaces
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
@@ -23,19 +23,20 @@
  */
 package org.primefaces.showcase.view.misc;
 
+import io.quarkus.runtime.annotations.RegisterForReflection;
+
+import org.primefaces.PrimeFaces;
+import org.primefaces.showcase.domain.User;
+
 import jakarta.annotation.PostConstruct;
 import jakarta.enterprise.context.RequestScoped;
 import jakarta.faces.application.FacesMessage;
 import jakarta.faces.context.FacesContext;
 import jakarta.inject.Named;
 
-import io.quarkus.runtime.annotations.RegisterForReflection;
-import org.primefaces.PrimeFaces;
-import org.primefaces.showcase.domain.User;
-
+@RegisterForReflection(serialization = true)
 @Named
 @RequestScoped
-@RegisterForReflection(serialization = true)
 public class RequestContextView {
 
     private User user;

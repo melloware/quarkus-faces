@@ -1,7 +1,7 @@
 /*
  * The MIT License
  *
- * Copyright (c) 2009-2024 PrimeTek Informatics
+ * Copyright (c) 2009-2026 PrimeFaces
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
@@ -23,15 +23,8 @@
  */
 package org.primefaces.showcase.view.data.datatable;
 
-import jakarta.faces.context.FacesContext;
-import java.beans.IntrospectionException;
-import java.util.Collection;
-import java.util.Comparator;
-import java.util.List;
-import java.util.Map;
-import java.util.stream.Collectors;
+import io.quarkus.runtime.annotations.RegisterForReflection;
 
-import org.apache.commons.collections4.ComparatorUtils;
 import org.primefaces.model.FilterMeta;
 import org.primefaces.model.LazyDataModel;
 import org.primefaces.model.SortMeta;
@@ -40,14 +33,27 @@ import org.primefaces.showcase.domain.Customer;
 import org.primefaces.showcase.util.ShowcaseUtil;
 import org.primefaces.util.LocaleUtils;
 
+import java.beans.IntrospectionException;
+import java.io.Serial;
+import java.util.Collection;
+import java.util.Comparator;
+import java.util.List;
+import java.util.Map;
+import java.util.stream.Collectors;
+
+import jakarta.faces.context.FacesContext;
+
+import org.apache.commons.collections4.ComparatorUtils;
+
 /**
  * Dummy implementation of LazyDataModel that uses a list to mimic a real datasource like a database.
  */
+@RegisterForReflection(serialization = true)
 public class LazyCustomerDataModel extends LazyDataModel<Customer> {
 
-    private static final long serialVersionUID = 1L;
+    @Serial private static final long serialVersionUID = 1L;
 
-    private final List<Customer> datasource;
+    private List<Customer> datasource;
 
     public LazyCustomerDataModel(List<Customer> datasource) {
         this.datasource = datasource;
@@ -105,7 +111,8 @@ public class LazyCustomerDataModel extends LazyDataModel<Customer> {
             try {
                 Object columnValue = String.valueOf(ShowcaseUtil.getPropertyValueViaReflection(o, filter.getField()));
                 matching = constraint.isMatching(context, columnValue, filterValue, LocaleUtils.getCurrentLocale());
-            } catch (ReflectiveOperationException | IntrospectionException e) {
+            }
+            catch (ReflectiveOperationException | IntrospectionException e) {
                 matching = false;
             }
 

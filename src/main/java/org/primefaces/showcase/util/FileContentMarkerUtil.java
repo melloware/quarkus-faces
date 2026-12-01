@@ -107,7 +107,7 @@ public class FileContentMarkerUtil {
                 }
 
                 // if is before first end marker
-                if (getMatchingMarker(line, settings.getEndMarkers()) != null) {
+                if (started && getMatchingMarker(line, settings.getEndMarkers()) != null) {
                     started = false;
                     content.append("\n");
                     continue;

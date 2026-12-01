@@ -1,7 +1,7 @@
 /*
  * The MIT License
  *
- * Copyright (c) 2009-2024 PrimeTek Informatics
+ * Copyright (c) 2009-2026 PrimeFaces
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
@@ -23,29 +23,32 @@
  */
 package org.primefaces.showcase.view.data;
 
+import io.quarkus.runtime.annotations.RegisterForReflection;
+
+import org.primefaces.PrimeFaces;
+import org.primefaces.showcase.domain.Product;
+import org.primefaces.showcase.service.ProductService;
+
+import java.io.Serializable;
+import java.util.List;
+
 import jakarta.annotation.PostConstruct;
 import jakarta.faces.application.FacesMessage;
 import jakarta.faces.context.FacesContext;
 import jakarta.faces.view.ViewScoped;
 import jakarta.inject.Inject;
 import jakarta.inject.Named;
-import java.io.Serializable;
-import java.util.List;
 
-import io.quarkus.runtime.annotations.RegisterForReflection;
-import org.primefaces.PrimeFaces;
-import org.primefaces.showcase.domain.Product;
-import org.primefaces.showcase.service.ProductService;
-
+@RegisterForReflection(serialization = true)
 @Named
 @ViewScoped
-@RegisterForReflection(serialization = true)
 public class DataGridView implements Serializable {
 
-    @Inject
-    ProductService service;
     private List<Product> products;
     private Product selectedProduct;
+
+    @Inject
+    private ProductService service;
 
     @PostConstruct
     public void init() {

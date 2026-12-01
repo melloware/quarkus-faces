@@ -1,7 +1,7 @@
 /*
  * The MIT License
  *
- * Copyright (c) 2009-2024 PrimeTek Informatics
+ * Copyright (c) 2009-2026 PrimeFaces
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
@@ -23,16 +23,8 @@
  */
 package org.primefaces.showcase.view.data.timeline;
 
-import jakarta.annotation.PostConstruct;
-import jakarta.faces.application.FacesMessage;
-import jakarta.faces.context.FacesContext;
-import jakarta.faces.view.ViewScoped;
-import jakarta.inject.Named;
-import java.io.Serializable;
-import java.time.LocalDateTime;
-import java.time.format.DateTimeFormatter;
-
 import io.quarkus.runtime.annotations.RegisterForReflection;
+
 import org.primefaces.event.timeline.TimelineAddEvent;
 import org.primefaces.event.timeline.TimelineDragDropEvent;
 import org.primefaces.event.timeline.TimelineLazyLoadEvent;
@@ -43,9 +35,20 @@ import org.primefaces.model.timeline.TimelineEvent;
 import org.primefaces.model.timeline.TimelineModel;
 import org.primefaces.showcase.domain.Event;
 
+import java.io.Serializable;
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
+import java.util.concurrent.ThreadLocalRandom;
+
+import jakarta.annotation.PostConstruct;
+import jakarta.faces.application.FacesMessage;
+import jakarta.faces.context.FacesContext;
+import jakarta.faces.view.ViewScoped;
+import jakarta.inject.Named;
+
+@RegisterForReflection(serialization = true)
 @Named("allEventsTimelineView")
 @ViewScoped
-@RegisterForReflection(serialization = true)
 public class AllEventsTimelineView implements Serializable {
 
     private static final DateTimeFormatter FORMATTER = DateTimeFormatter.ISO_LOCAL_DATE_TIME;
@@ -70,10 +73,10 @@ public class AllEventsTimelineView implements Serializable {
             LocalDateTime end = LocalDateTime.now().minusHours(12).withMinute(0).withSecond(0).withNano(0);
 
             for (int i = 0; i < 5; i++) {
-                LocalDateTime start = end.plusHours(Math.round(Math.random() * 5));
-                end = start.plusHours(4 + Math.round(Math.random() * 5));
+                LocalDateTime start = end.plusHours(Math.round(ThreadLocalRandom.current().nextDouble() * 5));
+                end = start.plusHours(4 + Math.round(ThreadLocalRandom.current().nextDouble() * 5));
 
-                long r = Math.round(Math.random() * 2);
+                long r = Math.round(ThreadLocalRandom.current().nextDouble() * 2);
                 String availability = (r == 0 ? "Unavailable" : (r == 1 ? "Available" : "Maybe"));
 
                 // create an event with content, start / end dates, editable flag, group name and custom style class
@@ -93,7 +96,7 @@ public class AllEventsTimelineView implements Serializable {
 
     public void onAdd(TimelineAddEvent e) {
         FacesContext facesContext = FacesContext.getCurrentInstance();
-        String dates = e.getStartDate().format(FORMATTER);
+        String dates =  e.getStartDate().format(FORMATTER);
         if (e.getEndDate() != null) {
             dates += " - " + e.getEndDate().format(FORMATTER);
         }
@@ -105,7 +108,7 @@ public class AllEventsTimelineView implements Serializable {
         FacesContext facesContext = FacesContext.getCurrentInstance();
         facesContext.addMessage(null, new FacesMessage(FacesMessage.SEVERITY_INFO, "change",
                 timelineEvent.getData() + ": " + timelineEvent.getStartDate().format(FORMATTER)
-                        + " - " + timelineEvent.getEndDate().format(FORMATTER)));
+                + " - " + timelineEvent.getEndDate().format(FORMATTER)));
     }
 
     public void onChanged(TimelineModificationEvent<String> e) {
@@ -113,7 +116,7 @@ public class AllEventsTimelineView implements Serializable {
         FacesContext facesContext = FacesContext.getCurrentInstance();
         facesContext.addMessage(null, new FacesMessage(FacesMessage.SEVERITY_INFO, "changed",
                 timelineEvent.getData() + ": " + timelineEvent.getStartDate().format(FORMATTER)
-                        + " - " + timelineEvent.getEndDate().format(FORMATTER)));
+                + " - " + timelineEvent.getEndDate().format(FORMATTER)));
     }
 
     public void onEdit(TimelineModificationEvent<String> e) {
@@ -121,7 +124,7 @@ public class AllEventsTimelineView implements Serializable {
         FacesContext facesContext = FacesContext.getCurrentInstance();
         facesContext.addMessage(null, new FacesMessage(FacesMessage.SEVERITY_INFO, "edit",
                 timelineEvent.getData() + ": " + timelineEvent.getStartDate().format(FORMATTER)
-                        + " - " + timelineEvent.getEndDate().format(FORMATTER)));
+                + " - " + timelineEvent.getEndDate().format(FORMATTER)));
     }
 
     public void onDelete(TimelineModificationEvent<String> e) {
@@ -129,7 +132,7 @@ public class AllEventsTimelineView implements Serializable {
         FacesContext facesContext = FacesContext.getCurrentInstance();
         facesContext.addMessage(null, new FacesMessage(FacesMessage.SEVERITY_INFO, "delete",
                 timelineEvent.getData() + ": " + timelineEvent.getStartDate().format(FORMATTER)
-                        + " - " + timelineEvent.getEndDate().format(FORMATTER)));
+                + " - " + timelineEvent.getEndDate().format(FORMATTER)));
     }
 
     public void onSelect(TimelineSelectEvent<String> e) {
@@ -137,7 +140,7 @@ public class AllEventsTimelineView implements Serializable {
         FacesContext facesContext = FacesContext.getCurrentInstance();
         facesContext.addMessage(null, new FacesMessage(FacesMessage.SEVERITY_INFO, "select",
                 timelineEvent.getData() + ": " + timelineEvent.getStartDate().format(FORMATTER)
-                        + " - " + timelineEvent.getEndDate().format(FORMATTER)));
+                + " - " + timelineEvent.getEndDate().format(FORMATTER)));
     }
 
     public void onRangeChange(TimelineRangeEvent e) {

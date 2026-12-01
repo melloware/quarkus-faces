@@ -4,85 +4,103 @@
       xmlns:f="jakarta.faces.core"
       xmlns:ui="jakarta.faces.facelets"
       xmlns:p="primefaces"
+      xmlns:pc="jakarta.faces.composite/primefaces"
       xmlns:sc="primefaces.showcase"
-      lang="#{p:language()}" xml:lang="#{p:language()}">
+      lang="#{p:language()}" xml:lang="#{p:language()}" data-preset="#{p:theme()}" dir="#{p:dir()}">
 
-<h:head>
-    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-    <meta name="mobile-web-app-capable" content="yes"/>
-    <link href="#{resource['showcase:images/favicon-32x32.png']}" rel="icon" type="image/png" sizes="32x32"/>
-    <link href="#{resource['showcase:images/favicon-16x16.png']}" rel="icon" type="image/png" sizes="16x16"/>
-    <title>QuarkusFaces Showcase</title>
+    <h:head>
+        <f:facet name="first">
+            <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+            <meta name="mobile-web-app-capable" content="yes"/>
+            <link href="#{resource['showcase:images/favicon-32x32.png']}" rel="icon" type="image/png" sizes="32x32"/>
+            <link href="#{resource['showcase:images/favicon-16x16.png']}" rel="icon" type="image/png" sizes="16x16"/>
+        </f:facet>
+        <title>QuarkusFaces Showcase</title>
+        <!-- data-dark for the code highlighting, before the first paint: not moved to the bottom -->
+        <script src="#{resource['theming:scheme.js']}" data-p-no-move="true"></script>
 
-    <ui:insert name="head"/>
+        <h:outputStylesheet name="primeflex/4.0.0/primeflex.min.css" library="_static" />
+        <h:outputStylesheet name="css/flags/flags.css" library="showcase"/>
+        <!-- maps the variables of the showcase layout to the tokens of the theme -->
+        <h:outputStylesheet name="theming/showcase.css"/>
 
-</h:head>
+        <h:outputScript name="jquery/jquery.js" library="primefaces"/>
+        <h:outputScript name="locales/locale-#{app.locale.language}.js" library="primefaces"/>
 
-<h:body>
-    <f:view locale="#{app.locale.locale}">
-        <div class="layout-wrapper #{app.inputStyleClass}">
+        <ui:insert name="head"/>
+        
+    </h:head>
+
+    <h:body>
+        <f:view locale="#{app.locale.locale}">
+        <div class="layout-wrapper">
+            <ui:fragment rendered="false">
+                <div class="layout-news">
+                    <div class="layout-news-container">
+                        <h:graphicImage name="showcase/images/news/topbar-newyear-logo.svg" alt="News" styleClass="layout-news-logo ml-2" />
+                        <h3 class="layout-news-header px-2"><span>UP TO 50% DISCOUNT AT PRIMESTORE</span></h3>
+                        <a href="https://www.primefaces.org/store" target="_blank" rel="noopener noreferrer" class="layout-news-button">
+                            VISIT STORE
+                        </a>
+                        <a tabindex="0" class="layout-news-close">
+                            <i class="pi pi-times"></i>
+                        </a>
+                    </div>
+                </div>
+            </ui:fragment>
+            
             <ui:include src="./topbar.xhtml"></ui:include>
-            <ui:include src="./menu.xhtml"></ui:include>
-            <ui:include src="./config.xhtml"></ui:include>
+            <!-- theme configurator of PrimeFaces: palette button at the right edge + overlay -->
+            <pc:themeConfigurator id="themeConfigurator"/>
             <div class="layout-mask"></div>
 
-            <div class="layout-content">
-                <ui:insert name="content">
-                    <div class="content-section introduction">
-                        <div class="feature-intro">
-                            <h1><ui:insert name="title"></ui:insert></h1>
-                            <p><ui:insert name="description"></ui:insert></p>
-                        </div>
-                        <div class="feature-documentation">
-                            <ui:fragment rendered="#{not empty documentationLink}">
-                                <a class="documentation-link"
-                                   href="https://primefaces.github.io/primefaces/15_0_0/##{documentationLink}"
-                                   target="_blank" rel="noopener noreferrer">
-                                    <i class="pi pi-external-link"></i>
-                                    <span>SERVER API</span>
-                                </a>
-                            </ui:fragment>
-                            <ui:fragment rendered="#{not empty widgetLink}">
-                                <a class="documentation-link"
-                                   href="https://primefaces.github.io/primefaces/jsdocs/classes/src_Primefaces.Primefaces.widget.#{widgetLink}.html#{not empty widgetLinkHash ? '#'.concat(widgetLinkHash) : ''}"
-                                   target="_blank" rel="noopener noreferrer">
-                                    <i class="pi pi-external-link"></i>
-                                    <span>CLIENT API</span>
-                                </a>
-                            </ui:fragment>
-                            <ui:fragment rendered="#{not empty primefacesClientApiLink}">
-                                <a class="documentation-link"
-                                   href="https://primefaces.github.io/primefaces/jsdocs/#{primefacesClientApiLink}"
-                                   target="_blank" rel="noopener noreferrer">
-                                    <i class="pi pi-external-link"></i>
-                                    <span>CLIENT API</span>
-                                </a>
-                            </ui:fragment>
-                            <ui:fragment rendered="#{tagLibrary.isTagVdlAvailable(documentationLink)}">
-                                <a class="documentation-link"
-                                   href="https://primefaces.github.io/primefaces/vdldoc/p/#{tagLibrary.getTagVdlComponent(documentationLink)}.html"
-                                   target="_blank" rel="noopener noreferrer">
-                                    <i class="pi pi-external-link"></i>
-                                    <span>TAG VDL</span>
-                                </a>
-                            </ui:fragment>
-                        </div>
-                    </div>
-                    <div class="content-section implementation">
-                        <ui:insert name="implementation"></ui:insert>
-                    </div>
-                    <div class="content-section documentation">
-                        <ui:insert name="static-documentation"/>
-                        <ui:insert name="source">
-                            <sc:tabscode
-                                    value="#{sc:getFilesContent(facesContext.externalContext.requestServletPath, true)}">
-                                <ui:insert name="more-source-tabs"/>
-                            </sc:tabscode>
+            <div class="layout-shell">
+                <ui:include src="./menu.xhtml"></ui:include>
+
+                <div class="layout-content">
+                    <ui:insert name="content">
+                        <ui:insert name="introduction">
+                            <div class="content-section introduction">
+                                <div class="feature-intro">
+                                    <h1><ui:insert name="title"></ui:insert></h1>
+                                    <p><ui:insert name="description"></ui:insert></p>
+                                </div>
+                            </div>
                         </ui:insert>
-                    </div>
-                </ui:insert>
-                <ui:include src="./footer.xhtml"></ui:include>
+
+                        <ui:include src="./submenu.xhtml">
+                            <ui:param name="documentationLink" value="#{documentationLink}" />
+                            <ui:param name="componentLink" value="#{componentLink}" />
+                            <ui:param name="tagName" value="#{tagName}" />
+                            <ui:param name="primefacesClientApiLink" value="#{primefacesClientApiLink}" />
+                        </ui:include>
+
+                        <div class="content-section implementation">
+                            <ui:insert name="implementation"></ui:insert>
+                        </div>
+                        <div class="content-section documentation">
+                            <ui:insert name="static-documentation"/>
+                            <ui:insert name="source">
+                                <h2>Usage</h2>
+                                <div class="card">
+                                    <sc:tabscode
+                                            value="#{sc:getFilesContent(facesContext.externalContext.requestServletPath, true)}">
+                                        <ui:insert name="more-source-tabs"/>
+                                    </sc:tabscode>
+                                </div>
+                            </ui:insert>
+                        </div>
+                    </ui:insert>
+                    <p:ajaxExceptionHandler type="jakarta.faces.application.ViewExpiredException" update="viewExpiredDialog" onexception="PF('viewExpiredDialog').show();" />
+                    <p:dialog id="viewExpiredDialog" header="Session expired" ref="viewExpiredDialog" height="500px" onShow="document.location.href = document.location.href;">
+                        <h3>Reloading page</h3>
+                        Message: #{pfExceptionHandler.message} <br/>
+                        StackTrace: <h:outputText value="#{pfExceptionHandler.formattedStackTrace}" escape="false" />
+                    </p:dialog>
+                </div>
             </div>
+
+            <ui:include src="./footer.xhtml"></ui:include>
         </div>
 
         <ui:insert name="status">
@@ -100,16 +118,11 @@
         <ui:insert name="body"></ui:insert>
 
         <h:outputStylesheet name="css/layout/layout.css" library="showcase"/>
-        <h:outputStylesheet name="css/flags/flags.css" library="showcase"/>
-        <h:outputStylesheet library="_static" name="primeflex/4.0.0/primeflex.min.css"/>
-
-        <h:outputScript name="script/layout.js" library="showcase" target="head"/>
-        <h:outputScript name="prismjs/1.30.0/prism.js" library="_static" target="head"/>
-        <h:outputScript name="prismjs/1.30.0/components/prism-java.min.js" library="_static" target="head"/>
-        <h:outputScript name="jquery/jquery.js" library="primefaces" target="head"/>
-        <h:outputScript name="jquery/jquery-plugins.js" library="primefaces" target="head"/>
-        <h:outputScript name="locales/locale-#{app.locale.language}.js" library="primefaces" target="head"/>
-    </f:view>
-</h:body>
+        <h:outputScript name="script/layout.js" library="showcase" />
+        <h:outputScript name="script/marked.min.js" library="showcase" />
+        <h:outputScript name="script/purify.min.js" library="showcase" />
+        <h:outputScript name="script/shiki-highlight.js" library="showcase" />
+        </f:view>
+    </h:body>
 
 </html>

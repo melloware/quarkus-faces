@@ -1,7 +1,7 @@
 /*
  * The MIT License
  *
- * Copyright (c) 2009-2024 PrimeTek Informatics
+ * Copyright (c) 2009-2026 PrimeFaces
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
@@ -23,20 +23,22 @@
  */
 package org.primefaces.showcase.view.misc.terminal;
 
-import jakarta.faces.view.ViewScoped;
-import jakarta.inject.Named;
-import java.io.Serializable;
-
 import io.quarkus.runtime.annotations.RegisterForReflection;
+
 import org.primefaces.model.terminal.TerminalAutoCompleteModel;
 import org.primefaces.model.terminal.TerminalCommand;
 
+import java.io.Serializable;
+
+import jakarta.faces.view.ViewScoped;
+import jakarta.inject.Named;
+
+@RegisterForReflection(serialization = true)
 @Named
 @ViewScoped
-@RegisterForReflection(serialization = true)
 public class TerminalAutoCompleteView implements Serializable {
 
-    private final TerminalAutoCompleteModel autoCompleteModel;
+    private TerminalAutoCompleteModel autoCompleteModel;
 
     public TerminalAutoCompleteView() {
         this.autoCompleteModel = buildAutoCompleteModel();

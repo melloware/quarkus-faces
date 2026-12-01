@@ -1,7 +1,7 @@
 /*
  * The MIT License
  *
- * Copyright (c) 2009-2024 PrimeTek Informatics
+ * Copyright (c) 2009-2026 PrimeFaces
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
@@ -23,17 +23,8 @@
  */
 package org.primefaces.showcase.view.data.timeline;
 
-import jakarta.annotation.PostConstruct;
-import jakarta.faces.application.FacesMessage;
-import jakarta.faces.context.FacesContext;
-import jakarta.faces.view.ViewScoped;
-import jakarta.inject.Named;
-import java.io.Serializable;
-import java.time.LocalDate;
-import java.time.LocalDateTime;
-import java.time.Month;
-
 import io.quarkus.runtime.annotations.RegisterForReflection;
+
 import org.primefaces.component.timeline.TimelineUpdater;
 import org.primefaces.event.timeline.TimelineAddEvent;
 import org.primefaces.event.timeline.TimelineModificationEvent;
@@ -42,9 +33,20 @@ import org.primefaces.model.timeline.TimelineModel;
 import org.primefaces.showcase.domain.Booking;
 import org.primefaces.showcase.domain.RoomCategory;
 
+import java.io.Serializable;
+import java.time.LocalDate;
+import java.time.LocalDateTime;
+import java.time.Month;
+
+import jakarta.annotation.PostConstruct;
+import jakarta.faces.application.FacesMessage;
+import jakarta.faces.context.FacesContext;
+import jakarta.faces.view.ViewScoped;
+import jakarta.inject.Named;
+
+@RegisterForReflection(serialization = true)
 @Named("editServerTimelineView")
 @ViewScoped
-@RegisterForReflection(serialization = true)
 public class EditServerTimelineView implements Serializable {
 
     private TimelineModel<Booking, ?> model;
@@ -161,7 +163,7 @@ public class EditServerTimelineView implements Serializable {
         // delete booking in DB...
 
         // if everything was ok, delete the TimelineEvent in the model and update UI with the same response.
-        // otherwise no server-side delete is necessary (see timelineWdgt.cancelDelete() in the p:ajax onstart).
+        // otherwise no server-side delete is necessary (see timeline.cancelDelete() in the p:ajax onstart).
         // we assume, delete in DB was successful
         TimelineUpdater timelineUpdater = TimelineUpdater.getCurrentInstance(":form:timeline");
         model.delete(event, timelineUpdater);
@@ -229,7 +231,8 @@ public class EditServerTimelineView implements Serializable {
         Integer room = event.getData().getRoomNumber();
         if (room == null) {
             return "(new booking)";
-        } else {
+        }
+        else {
             return "(room " + room + ")";
         }
     }

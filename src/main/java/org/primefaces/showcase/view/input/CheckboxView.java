@@ -1,7 +1,7 @@
 /*
  * The MIT License
  *
- * Copyright (c) 2009-2024 PrimeTek Informatics
+ * Copyright (c) 2009-2026 PrimeFaces
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
@@ -23,6 +23,17 @@
  */
 package org.primefaces.showcase.view.input;
 
+import io.quarkus.runtime.annotations.RegisterForReflection;
+
+import org.primefaces.event.SelectEvent;
+import org.primefaces.event.ToggleSelectEvent;
+import org.primefaces.event.UnselectEvent;
+import org.primefaces.showcase.domain.Country;
+import org.primefaces.showcase.service.CountryService;
+
+import java.util.ArrayList;
+import java.util.List;
+
 import jakarta.annotation.PostConstruct;
 import jakarta.enterprise.context.RequestScoped;
 import jakarta.faces.application.FacesMessage;
@@ -31,22 +42,12 @@ import jakarta.faces.model.SelectItem;
 import jakarta.faces.model.SelectItemGroup;
 import jakarta.inject.Inject;
 import jakarta.inject.Named;
-import java.util.ArrayList;
-import java.util.List;
 
-import io.quarkus.runtime.annotations.RegisterForReflection;
-import org.primefaces.event.SelectEvent;
-import org.primefaces.event.UnselectEvent;
-import org.primefaces.showcase.domain.Country;
-import org.primefaces.showcase.service.CountryService;
-
+@RegisterForReflection(serialization = true)
 @Named
 @RequestScoped
-@RegisterForReflection(serialization = true)
 public class CheckboxView {
 
-    @Inject
-    CountryService service;
     private String[] selectedOptions;
     private String[] selectedOptions2;
     private String[] selectedCities;
@@ -58,6 +59,9 @@ public class CheckboxView {
     private List<Country> selectedCountries2;
     private List<SelectItem> countries3;
     private List<Country> selectedCountries3;
+
+    @Inject
+    private CountryService service;
 
     @PostConstruct
     public void init() {
@@ -74,14 +78,18 @@ public class CheckboxView {
 
         countries = new ArrayList<>();
         SelectItemGroup europeCountries = new SelectItemGroup("European Countries");
-        europeCountries.setSelectItems(new SelectItem("Germany", "Germany"),
-                new SelectItem("Turkey", "Turkey"),
-                new SelectItem("Spain", "Spain"));
+        europeCountries.setSelectItems(new SelectItem[]{
+            new SelectItem("Germany", "Germany"),
+            new SelectItem("Turkey", "Turkey"),
+            new SelectItem("Spain", "Spain")
+        });
 
         SelectItemGroup americaCountries = new SelectItemGroup("American Countries");
-        americaCountries.setSelectItems(new SelectItem("United States", "United States"),
-                new SelectItem("Brazil", "Brazil"),
-                new SelectItem("Mexico", "Mexico"));
+        americaCountries.setSelectItems(new SelectItem[]{
+            new SelectItem("United States", "United States"),
+            new SelectItem("Brazil", "Brazil"),
+            new SelectItem("Mexico", "Mexico")
+        });
 
         countries.add(europeCountries);
         countries.add(americaCountries);
@@ -188,6 +196,14 @@ public class CheckboxView {
         this.selectedCountries3 = selectedCountries3;
     }
 
+    public void onToggleSelect(ToggleSelectEvent event) {
+        FacesMessage msg = new FacesMessage();
+        msg.setSummary("Toggled: " + event.isSelected());
+        msg.setSeverity(FacesMessage.SEVERITY_INFO);
+
+        FacesContext.getCurrentInstance().addMessage(null, msg);
+    }
+
     public void onItemSelect(SelectEvent event) {
         FacesMessage msg = new FacesMessage();
         msg.setSummary("Item selected: " + event.getObject().toString());
@@ -205,38 +221,30 @@ public class CheckboxView {
     }
 
     public void selectedOptionsChanged() {
-        StringBuilder message = new StringBuilder("selectedOptions changed to: ");
+        String message = "selectedOptions changed to: ";
         if (selectedOptions != null) {
             for (int i = 0; i < selectedOptions.length; i++) {
                 if (i > 0) {
-                    message.append(", ");
+                    message += ", ";
                 }
-                message.append(selectedOptions[i]);
+                message += selectedOptions[i];
             }
         }
 
         FacesContext.getCurrentInstance().addMessage(null,
-                new FacesMessage(FacesMessage.SEVERITY_INFO, message.toString(), null));
+                new FacesMessage(FacesMessage.SEVERITY_INFO, message, null));
     }
 
     public void selectedOptions2Changed() {
-        StringBuilder message = new StringBuilder("selectedOptions2 changed to: ");
+        String message = "selectedOptions2 changed to: ";
         if (selectedOptions2 != null) {
             for (int i = 0; i < selectedOptions2.length; i++) {
                 if (i > 0) {
-                    message.append(", ");
+                    message += ", ";
                 }
-                message.append(selectedOptions2[i]);
+                message += selectedOptions2[i];
             }
         }
-
-        FacesContext.getCurrentInstance().addMessage(null,
-                new FacesMessage(FacesMessage.SEVERITY_INFO, message.toString(), null));
-    }
-
-    public void countryOptionsChanged() {
-        String message = "countryOptionsChanged changed to: ";
-        message += selectedCountries2;
 
         FacesContext.getCurrentInstance().addMessage(null,
                 new FacesMessage(FacesMessage.SEVERITY_INFO, message, null));

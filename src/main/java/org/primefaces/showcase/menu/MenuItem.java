@@ -1,7 +1,7 @@
 /*
  * The MIT License
  *
- * Copyright (c) 2009-2024 PrimeTek Informatics
+ * Copyright (c) 2009-2026 PrimeFaces
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
@@ -23,17 +23,17 @@
  */
 package org.primefaces.showcase.menu;
 
+import io.quarkus.runtime.annotations.RegisterForReflection;
+
+import java.io.Serial;
 import java.io.Serializable;
 import java.util.List;
 import java.util.Objects;
 
-
-import io.quarkus.runtime.annotations.RegisterForReflection;
-
-@RegisterForReflection
+@RegisterForReflection(serialization = true)
 public class MenuItem implements Serializable {
 
-    private static final long serialVersionUID = 1L;
+    @Serial private static final long serialVersionUID = 1L;
     private final String label;
     private String url;
     private List<MenuItem> menuItems;
@@ -63,12 +63,18 @@ public class MenuItem implements Serializable {
     public MenuItem(String label, List<MenuItem> menuItems) {
         this.label = label;
         this.menuItems = menuItems;
+        for (MenuItem menuItem : menuItems) {
+            menuItem.setParent(this);
+        }
     }
 
     public MenuItem(String label, List<MenuItem> menuItems, String badge) {
         this.label = label;
         this.menuItems = menuItems;
         this.badge = badge;
+        for (MenuItem menuItem : menuItems) {
+            menuItem.setParent(this);
+        }
     }
 
     public String getLabel() {
@@ -120,12 +126,8 @@ public class MenuItem implements Serializable {
 
     @Override
     public boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (!(obj instanceof MenuItem)) {
-            return false;
-        }
+        if (this == obj) return true;
+        if (obj == null || getClass() != obj.getClass()) return false;
         MenuItem other = (MenuItem) obj;
         return Objects.equals(label, other.label) && Objects.equals(url, other.url);
     }

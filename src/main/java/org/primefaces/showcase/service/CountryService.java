@@ -1,7 +1,7 @@
 /*
  * The MIT License
  *
- * Copyright (c) 2009-2024 PrimeTek Informatics
+ * Copyright (c) 2009-2026 PrimeFaces
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
@@ -23,9 +23,10 @@
  */
 package org.primefaces.showcase.service;
 
-import jakarta.annotation.PostConstruct;
-import jakarta.enterprise.context.ApplicationScoped;
-import jakarta.inject.Named;
+import io.quarkus.runtime.annotations.RegisterForReflection;
+
+import org.primefaces.showcase.domain.Country;
+
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
@@ -34,8 +35,11 @@ import java.util.Map;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
-import org.primefaces.showcase.domain.Country;
+import jakarta.annotation.PostConstruct;
+import jakarta.enterprise.context.ApplicationScoped;
+import jakarta.inject.Named;
 
+@RegisterForReflection(serialization = true)
 @Named
 @ApplicationScoped
 public class CountryService {
@@ -47,8 +51,12 @@ public class CountryService {
 
     public static Stream<Country> toCountryStream(String... isoCodes) {
         return Stream.of(isoCodes)
-                .map(isoCode -> Locale.of("", isoCode))
+                .map(isoCode -> new Locale.Builder().setRegion(isoCode).build())
                 .map(CountryService::toCountry);
+    }
+
+    private static Locale toLocale(String language, String country) {
+        return new Locale.Builder().setLanguage(language).setRegion(country).build();
     }
 
     public static Country toCountry(Locale locale) {
@@ -70,58 +78,58 @@ public class CountryService {
 
         locales.add(CountryService.toCountry(Locale.US));
         locales.add(CountryService.toCountry(Locale.UK));
-        locales.add(CountryService.toCountry(Locale.of("en", "AU")));
+        locales.add(CountryService.toCountry(toLocale("en", "AU")));
         locales.add(CountryService.toCountry(Locale.FRANCE));
         locales.add(CountryService.toCountry(Locale.GERMANY));
-        locales.add(CountryService.toCountry(Locale.of("de", "AT")));
-        locales.add(CountryService.toCountry(Locale.of("de", "CH")));
+        locales.add(CountryService.toCountry(toLocale("de", "AT")));
+        locales.add(CountryService.toCountry(toLocale("de", "CH")));
         locales.add(CountryService.toCountry(Locale.ITALY));
         locales.add(CountryService.toCountry(Locale.KOREA));
-        locales.add(CountryService.toCountry(Locale.of("es", "ES")));
-        locales.add(CountryService.toCountry(Locale.of("ca", "ES")));
-        locales.add(CountryService.toCountry(Locale.of("nl", "NL")));
-        locales.add(CountryService.toCountry(Locale.of("pt", "BR")));
-        locales.add(CountryService.toCountry(Locale.of("pt", "PT")));
-        locales.add(CountryService.toCountry(Locale.of("ar", "SA"), true));
-        locales.add(CountryService.toCountry(Locale.of("ar", "TN"), true));
-        locales.add(CountryService.toCountry(Locale.of("bg", "BG")));
-        locales.add(CountryService.toCountry(Locale.of("bn", "BD")));
-        locales.add(CountryService.toCountry(Locale.of("bs", "BA")));
-        locales.add(CountryService.toCountry(Locale.of("cs", "CZ")));
-        locales.add(CountryService.toCountry(Locale.of("el", "GR")));
-        locales.add(CountryService.toCountry(Locale.of("et", "EE")));
-        locales.add(CountryService.toCountry(Locale.of("fa", "IR"), true));
-        locales.add(CountryService.toCountry(Locale.of("fi", "FI")));
-        locales.add(CountryService.toCountry(Locale.of("da", "DK")));
-        locales.add(CountryService.toCountry(Locale.of("hi", "IN")));
-        locales.add(CountryService.toCountry(Locale.of("in", "ID")));
-        locales.add(CountryService.toCountry(Locale.of("is", "IS")));
-        locales.add(CountryService.toCountry(Locale.of("hr", "HR")));
-        locales.add(CountryService.toCountry(Locale.of("ja", "JP")));
-        locales.add(CountryService.toCountry(Locale.of("hu", "HU")));
-        locales.add(CountryService.toCountry(Locale.of("he", "IL"), true));
-        locales.add(CountryService.toCountry(Locale.of("ka", "GE")));
-        locales.add(CountryService.toCountry(Locale.of("ckb", "IQ"), true));
-        locales.add(CountryService.toCountry(Locale.of("km", "KH")));
-        locales.add(CountryService.toCountry(Locale.of("ky", "KG")));
-        locales.add(CountryService.toCountry(Locale.of("kk", "KZ")));
-        locales.add(CountryService.toCountry(Locale.of("lt", "LT")));
-        locales.add(CountryService.toCountry(Locale.of("lv", "LV")));
-        locales.add(CountryService.toCountry(Locale.of("ms", "MY")));
-        locales.add(CountryService.toCountry(Locale.of("no", "NO")));
-        locales.add(CountryService.toCountry(Locale.of("pl", "PL")));
-        locales.add(CountryService.toCountry(Locale.of("ro", "RO")));
-        locales.add(CountryService.toCountry(Locale.of("ru", "RU")));
-        locales.add(CountryService.toCountry(Locale.of("sk", "SK")));
-        locales.add(CountryService.toCountry(Locale.of("sl", "SI")));
-        locales.add(CountryService.toCountry(Locale.of("sr", "BA")));
-        locales.add(CountryService.toCountry(Locale.of("sr", "RS")));
-        locales.add(CountryService.toCountry(Locale.of("sv", "SE")));
-        locales.add(CountryService.toCountry(Locale.of("th", "TH")));
-        locales.add(CountryService.toCountry(Locale.of("tr", "TR")));
-        locales.add(CountryService.toCountry(Locale.of("uk", "UA")));
-        locales.add(CountryService.toCountry(Locale.of("uz", "UZ")));
-        locales.add(CountryService.toCountry(Locale.of("vi", "VN")));
+        locales.add(CountryService.toCountry(toLocale("es", "ES")));
+        locales.add(CountryService.toCountry(toLocale("ca", "ES")));
+        locales.add(CountryService.toCountry(toLocale("nl", "NL")));
+        locales.add(CountryService.toCountry(toLocale("pt", "BR")));
+        locales.add(CountryService.toCountry(toLocale("pt", "PT")));
+        locales.add(CountryService.toCountry(toLocale("ar", "SA"), true));
+        locales.add(CountryService.toCountry(toLocale("ar", "TN"), true));
+        locales.add(CountryService.toCountry(toLocale("bg", "BG")));
+        locales.add(CountryService.toCountry(toLocale("bn", "BD")));
+        locales.add(CountryService.toCountry(toLocale("bs", "BA")));
+        locales.add(CountryService.toCountry(toLocale("cs", "CZ")));
+        locales.add(CountryService.toCountry(toLocale("el", "GR")));
+        locales.add(CountryService.toCountry(toLocale("et", "EE")));
+        locales.add(CountryService.toCountry(toLocale("fa", "IR"), true));
+        locales.add(CountryService.toCountry(toLocale("fi", "FI")));
+        locales.add(CountryService.toCountry(toLocale("da", "DK")));
+        locales.add(CountryService.toCountry(toLocale("hi", "IN")));
+        locales.add(CountryService.toCountry(toLocale("in", "ID")));
+        locales.add(CountryService.toCountry(toLocale("is", "IS")));
+        locales.add(CountryService.toCountry(toLocale("hr", "HR")));
+        locales.add(CountryService.toCountry(toLocale("ja", "JP")));
+        locales.add(CountryService.toCountry(toLocale("hu", "HU")));
+        locales.add(CountryService.toCountry(toLocale("he", "IL"), true));
+        locales.add(CountryService.toCountry(toLocale("ka", "GE")));
+        locales.add(CountryService.toCountry(toLocale("ckb", "IQ"), true));
+        locales.add(CountryService.toCountry(toLocale("km", "KH")));
+        locales.add(CountryService.toCountry(toLocale("ky", "KG")));
+        locales.add(CountryService.toCountry(toLocale("kk", "KZ")));
+        locales.add(CountryService.toCountry(toLocale("lt", "LT")));
+        locales.add(CountryService.toCountry(toLocale("lv", "LV")));
+        locales.add(CountryService.toCountry(toLocale("ms", "MY")));
+        locales.add(CountryService.toCountry(toLocale("no", "NO")));
+        locales.add(CountryService.toCountry(toLocale("pl", "PL")));
+        locales.add(CountryService.toCountry(toLocale("ro", "RO")));
+        locales.add(CountryService.toCountry(toLocale("ru", "RU")));
+        locales.add(CountryService.toCountry(toLocale("sk", "SK")));
+        locales.add(CountryService.toCountry(toLocale("sl", "SI")));
+        locales.add(CountryService.toCountry(toLocale("sr", "BA")));
+        locales.add(CountryService.toCountry(toLocale("sr", "RS")));
+        locales.add(CountryService.toCountry(toLocale("sv", "SE")));
+        locales.add(CountryService.toCountry(toLocale("th", "TH")));
+        locales.add(CountryService.toCountry(toLocale("tr", "TR")));
+        locales.add(CountryService.toCountry(toLocale("uk", "UA")));
+        locales.add(CountryService.toCountry(toLocale("uz", "UZ")));
+        locales.add(CountryService.toCountry(toLocale("vi", "VN")));
         locales.add(CountryService.toCountry(Locale.SIMPLIFIED_CHINESE));
         locales.add(CountryService.toCountry(Locale.TRADITIONAL_CHINESE));
     }

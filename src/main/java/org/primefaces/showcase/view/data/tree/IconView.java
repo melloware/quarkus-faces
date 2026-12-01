@@ -1,7 +1,7 @@
 /*
  * The MIT License
  *
- * Copyright (c) 2009-2024 PrimeTek Informatics
+ * Copyright (c) 2009-2026 PrimeFaces
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
@@ -23,23 +23,25 @@
  */
 package org.primefaces.showcase.view.data.tree;
 
+import io.quarkus.runtime.annotations.RegisterForReflection;
+
+import org.primefaces.model.TreeNode;
+import org.primefaces.showcase.service.DocumentService;
+
 import jakarta.annotation.PostConstruct;
 import jakarta.enterprise.context.RequestScoped;
 import jakarta.inject.Inject;
 import jakarta.inject.Named;
 
-import io.quarkus.runtime.annotations.RegisterForReflection;
-import org.primefaces.model.TreeNode;
-import org.primefaces.showcase.service.DocumentService;
-
+@RegisterForReflection(serialization = true)
 @Named("treeIconView")
 @RequestScoped
-@RegisterForReflection(serialization = true)
 public class IconView {
 
-    @Inject
-    DocumentService service;
     private TreeNode root;
+
+    @Inject
+    private DocumentService service;
 
     @PostConstruct
     public void init() {

@@ -1,7 +1,7 @@
 /*
  * The MIT License
  *
- * Copyright (c) 2009-2024 PrimeTek Informatics
+ * Copyright (c) 2009-2026 PrimeFaces
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
@@ -23,8 +23,9 @@
  */
 package org.primefaces.showcase.view.csv;
 
-import java.util.regex.Pattern;
+import io.quarkus.runtime.annotations.RegisterForReflection;
 
+import java.util.regex.Pattern;
 
 import jakarta.validation.ConstraintValidator;
 import jakarta.validation.ConstraintValidatorContext;
@@ -32,12 +33,11 @@ import jakarta.validation.ConstraintValidatorContext;
 /**
  * ConstraintValidator for @Email
  */
+@RegisterForReflection(serialization = true)
 public class EmailConstraintValidator implements ConstraintValidator<Email, String> {
 
-    private static final String EMAIL_PATTERN = """
-            ^[_A-Za-z0-9-\\+]+(\\.[_A-Za-z0-9-]+)*@\
-            [A-Za-z0-9-]+(\\.[A-Za-z0-9]+)*(\\.[A-Za-z]{2,})$\
-            """;
+    private static final String EMAIL_PATTERN = "^[_A-Za-z0-9-\\+]+(\\.[_A-Za-z0-9-]+)*@"
+            + "[A-Za-z0-9-]+(\\.[A-Za-z0-9]+)*(\\.[A-Za-z]{2,})$";
 
     private Pattern pattern;
 

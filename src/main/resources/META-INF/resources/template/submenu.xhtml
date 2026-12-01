@@ -1,0 +1,107 @@
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:h="jakarta.faces.html"
+                xmlns:f="jakarta.faces.core"
+                xmlns:ui="jakarta.faces.facelets"
+                xmlns:mycomposites="jakarta.faces.composite/composite"
+                xmlns:p="primefaces"
+                xmlns:pt="jakarta.faces.passthrough">
+
+    <ui:fragment rendered="#{not empty documentationLink or not empty componentLink or not empty primefacesClientApiLink or tagLibrary.isTagVdlAvailable(documentationLink) or not empty appSubMenu.subMenuItems}">
+    <div class="layout-submenu">
+
+        <ui:fragment rendered="#{not empty tagName}">
+            <p:sidebar ref="currentTagLib" styleClass="taglib-sidebar" appendTo="@(body)" modal="true" position="right" blockScroll="true">
+                <h:form>
+                    <h3>#{tagLibController.getTagName(tagName)} Tag Documentation</h3>
+                    <mycomposites:tagDocumentation value="#{tagLibProvider.tags[tagName]}" />
+                </h:form>
+            </p:sidebar>
+        </ui:fragment>
+
+        <ui:fragment rendered="#{not empty documentationLink}">
+            <p:sidebar ref="currentDocumentation" style="width: min(1200px, 100vw); overflow: auto;" appendTo="@(body)" modal="true" position="right" blockScroll="true">
+                <div id="md-output">Loading...</div>
+                <script>
+                    async function renderRemoteMarkdown(url, targetId) {
+                        const el = document.getElementById(targetId);
+                        const res = await fetch(url);
+                        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+                        const md = await res.text();
+                        el.innerHTML = DOMPurify.sanitize(marked.parse(md));
+                    }
+                    renderRemoteMarkdown(
+                        'https://primefaces.github.io/primefaces/17_0_0#{documentationLink}.md',
+                        'md-output'
+                    );
+                </script>
+            </p:sidebar>
+        </ui:fragment>
+
+        <!-- RESOURCES -->
+        <ui:fragment rendered="#{not empty documentationLink or not empty componentLink or not empty primefacesClientApiLink or tagLibrary.isTagVdlAvailable(documentationLink)}">
+            <div class="submenu-group submenu-resources">
+            <div class="submenu-section-title">RESOURCES</div>
+
+            <ui:fragment rendered="#{not empty tagName}">
+                <a class="submenu-resource-link" href="#" onclick="PF('currentTagLib').show(); return false;" target="_blank" rel="noopener noreferrer">
+                    <i class="pi pi-sliders-h"></i>
+                    <span>Tag Documentation</span>
+                </a>
+            </ui:fragment>
+
+            <ui:fragment rendered="#{not empty documentationLink}">
+                <a class="submenu-resource-link" href="#" onclick="PF('currentDocumentation').show(); return false;" target="_blank" rel="noopener noreferrer">
+                    <i class="pi pi-receipt"></i>
+                    <span>Documentation</span>
+                </a>
+            </ui:fragment>
+
+            <ui:fragment rendered="#{not empty documentationLink}">
+                <a class="submenu-resource-link" href="https://primefaces.github.io/primefaces/17_0_0/##{documentationLink}" target="_blank" rel="noopener noreferrer">
+                    <i class="pi pi-external-link"></i>
+                    <span>Docs Website</span>
+                </a>
+            </ui:fragment>
+
+            <ui:fragment rendered="#{not empty componentLink}">
+                <a class="submenu-resource-link" href="https://primefaces.github.io/primefaces/jsdocs/classes/src_PrimeFaces.PrimeFaces.component.#{componentLink}.html#{not empty componentLinkHash ? '#'.concat(componentLinkHash) : ''}" target="_blank" rel="noopener noreferrer">
+                    <i class="pi pi-external-link"></i>
+                    <span>JSDoc</span>
+                </a>
+            </ui:fragment>
+
+            <ui:fragment rendered="#{not empty primefacesClientApiLink}">
+                <a class="submenu-resource-link" href="https://primefaces.github.io/primefaces/jsdocs/#{primefacesClientApiLink}" target="_blank" rel="noopener noreferrer">
+                    <i class="pi pi-external-link"></i>
+                    <span>JSDoc</span>
+                </a>
+            </ui:fragment>
+
+            <!--
+            <ui:fragment rendered="#{tagLibrary.isTagVdlAvailable(documentationLink)}">
+                <a class="submenu-resource-link" href="https://primefaces.github.io/primefaces/vdldoc/primefaces/#{tagLibrary.getTagVdlComponent(documentationLink)}.html" target="_blank" rel="noopener noreferrer">
+                    <i class="pi pi-external-link"></i>
+                    <span>Tag VDL</span>
+                </a>
+            </ui:fragment>
+            -->
+            </div>
+        </ui:fragment>
+
+        <!-- ON THIS PAGE: a list in the right rail, wrapping chips on small screens -->
+        <ui:fragment rendered="#{not empty appSubMenu.subMenuItems}">
+            <nav class="submenu-group submenu-usecases" aria-label="Examples">
+            <div class="submenu-section-title">ON THIS PAGE</div>
+            <ui:repeat value="#{appSubMenu.subMenuItems}" var="sub">
+                <h:link outcome="#{sub.url}" styleClass="#{sub eq appSubMenu.currentMenuItem ? 'active' : ''}"
+                        pt:aria-current="#{sub eq appSubMenu.currentMenuItem ? 'page' : null}">
+                    #{sub.label}
+                </h:link>
+            </ui:repeat>
+            </nav>
+        </ui:fragment>
+
+    </div>
+    </ui:fragment>
+
+</ui:composition>

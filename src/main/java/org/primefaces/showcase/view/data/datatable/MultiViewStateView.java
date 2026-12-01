@@ -1,7 +1,7 @@
 /*
  * The MIT License
  *
- * Copyright (c) 2009-2024 PrimeTek Informatics
+ * Copyright (c) 2009-2026 PrimeFaces
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
@@ -23,31 +23,36 @@
  */
 package org.primefaces.showcase.view.data.datatable;
 
+import io.quarkus.runtime.annotations.RegisterForReflection;
+
+import org.primefaces.PrimeFaces;
+import org.primefaces.showcase.domain.Customer;
+import org.primefaces.showcase.domain.CustomerStatus;
+import org.primefaces.showcase.service.CustomerService;
+
+import java.io.Serializable;
+import java.util.List;
+
 import jakarta.annotation.PostConstruct;
 import jakarta.faces.application.FacesMessage;
 import jakarta.faces.context.FacesContext;
 import jakarta.faces.view.ViewScoped;
 import jakarta.inject.Inject;
 import jakarta.inject.Named;
-import java.io.Serializable;
-import java.util.List;
 
-import io.quarkus.runtime.annotations.RegisterForReflection;
-import org.primefaces.PrimeFaces;
-import org.primefaces.showcase.domain.Customer;
-import org.primefaces.showcase.domain.CustomerStatus;
-import org.primefaces.showcase.service.CustomerService;
-
+@RegisterForReflection(serialization = true)
 @Named("dtMultiViewStateView")
 @ViewScoped
-@RegisterForReflection(serialization = true)
 public class MultiViewStateView implements Serializable {
 
-    @Inject
-    CustomerService service;
     private List<Customer> customers;
+
     private List<Customer> filteredCustomers;
+
     private Customer selectedCustomer;
+
+    @Inject
+    private CustomerService service;
 
     @PostConstruct
     public void init() {
@@ -62,20 +67,20 @@ public class MultiViewStateView implements Serializable {
         return filteredCustomers;
     }
 
-    public void setFilteredCustomers(List<Customer> filteredCustomers) {
-        this.filteredCustomers = filteredCustomers;
-    }
-
     public Customer getSelectedCustomer() {
         return selectedCustomer;
+    }
+
+    public CustomerStatus[] getCustomerStatus() {
+        return CustomerStatus.values();
     }
 
     public void setSelectedCustomer(Customer selectedCustomer) {
         this.selectedCustomer = selectedCustomer;
     }
 
-    public CustomerStatus[] getCustomerStatus() {
-        return CustomerStatus.values();
+    public void setFilteredCustomers(List<Customer> filteredCustomers) {
+        this.filteredCustomers = filteredCustomers;
     }
 
     public void setService(CustomerService service) {

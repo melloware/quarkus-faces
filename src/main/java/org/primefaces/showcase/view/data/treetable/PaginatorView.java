@@ -1,7 +1,7 @@
 /*
  * The MIT License
  *
- * Copyright (c) 2009-2024 PrimeTek Informatics
+ * Copyright (c) 2009-2026 PrimeFaces
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
@@ -23,19 +23,22 @@
  */
 package org.primefaces.showcase.view.data.treetable;
 
-import jakarta.annotation.PostConstruct;
-import jakarta.faces.view.ViewScoped;
-import jakarta.inject.Named;
-import java.io.Serializable;
-
 import io.quarkus.runtime.annotations.RegisterForReflection;
+
 import org.primefaces.model.DefaultTreeNode;
 import org.primefaces.model.TreeNode;
 import org.primefaces.showcase.domain.Document;
 
+import java.io.Serializable;
+import java.util.concurrent.ThreadLocalRandom;
+
+import jakarta.annotation.PostConstruct;
+import jakarta.faces.view.ViewScoped;
+import jakarta.inject.Named;
+
+@RegisterForReflection(serialization = true)
 @Named("ttPaginatorView")
 @ViewScoped
-@RegisterForReflection(serialization = true)
 public class PaginatorView implements Serializable {
 
     private TreeNode<Document> root;
@@ -45,10 +48,12 @@ public class PaginatorView implements Serializable {
         root = new DefaultTreeNode();
 
         for (int i = 0; i < 50; i++) {
-            TreeNode node = new DefaultTreeNode(new Document("Node " + i, String.valueOf((int) (Math.random() * 1000)), "Document"), root);
+            TreeNode node = new DefaultTreeNode(
+                    new Document("Node " + i, String.valueOf((int) (ThreadLocalRandom.current().nextDouble() * 1000)), "Document"), root);
 
             for (int j = 0; j < 5; j++) {
-                new DefaultTreeNode(new Document("Node " + i + "." + j, String.valueOf((int) (Math.random() * 1000)), "Document"), node);
+                new DefaultTreeNode(
+                        new Document("Node " + i + "." + j, String.valueOf((int) (ThreadLocalRandom.current().nextDouble() * 1000)), "Document"), node);
             }
         }
     }

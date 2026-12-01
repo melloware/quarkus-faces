@@ -1,7 +1,7 @@
 /*
  * The MIT License
  *
- * Copyright (c) 2009-2024 PrimeTek Informatics
+ * Copyright (c) 2009-2026 PrimeFaces
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
@@ -23,21 +23,24 @@
  */
 package org.primefaces.showcase.view.df;
 
+import io.quarkus.runtime.annotations.RegisterForReflection;
+
+import org.primefaces.PrimeFaces;
+import org.primefaces.event.SelectEvent;
+
+import java.time.LocalDateTime;
+import java.util.HashMap;
+import java.util.Map;
+import java.util.Objects;
+
 import jakarta.enterprise.context.RequestScoped;
 import jakarta.faces.application.FacesMessage;
 import jakarta.faces.context.FacesContext;
 import jakarta.inject.Named;
-import java.time.LocalDateTime;
-import java.util.HashMap;
-import java.util.Map;
 
-import io.quarkus.runtime.annotations.RegisterForReflection;
-import org.primefaces.PrimeFaces;
-import org.primefaces.event.SelectEvent;
-
+@RegisterForReflection(serialization = true)
 @Named("dfRootView")
 @RequestScoped
-@RegisterForReflection(serialization = true)
 public class DFRootView {
 
     public void openLevel1() {
@@ -52,6 +55,6 @@ public class DFRootView {
     }
 
     public void onReturnFromLevel1(SelectEvent event) {
-        FacesContext.getCurrentInstance().addMessage(null, new FacesMessage("Data Returned", event.getObject().toString()));
+        FacesContext.getCurrentInstance().addMessage(null, new FacesMessage("Data Returned", Objects.toString(event.getObject(), "")));
     }
 }

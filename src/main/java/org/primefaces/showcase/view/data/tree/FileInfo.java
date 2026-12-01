@@ -1,7 +1,7 @@
 /*
  * The MIT License
  *
- * Copyright (c) 2009-2024 PrimeTek Informatics
+ * Copyright (c) 2009-2026 PrimeFaces
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
@@ -23,13 +23,13 @@
  */
 package org.primefaces.showcase.view.data.tree;
 
+import io.quarkus.runtime.annotations.RegisterForReflection;
+
 import java.io.File;
 import java.io.Serializable;
 import java.util.Objects;
 
-import io.quarkus.runtime.annotations.RegisterForReflection;
-
-@RegisterForReflection
+@RegisterForReflection(serialization = true)
 public class FileInfo implements Serializable {
 
     private final String path;
@@ -41,10 +41,12 @@ public class FileInfo implements Serializable {
         if (path == null) {
             this.path = File.separator;
             this.name = File.separator;
-        } else if (path.equals(File.separator)) {
+        }
+        else if (path.equals(File.separator)) {
             this.name = path;
             this.path = path;
-        } else {
+        }
+        else {
             String[] parts = path.split(File.separator.equals("\\") ? "\\\\" : File.separator);
             this.name = parts[parts.length - 1];
             this.path = path;

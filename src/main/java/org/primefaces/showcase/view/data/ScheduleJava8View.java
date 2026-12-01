@@ -1,7 +1,7 @@
 /*
  * The MIT License
  *
- * Copyright (c) 2009-2024 PrimeTek Informatics
+ * Copyright (c) 2009-2026 PrimeFaces
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
@@ -23,24 +23,8 @@
  */
 package org.primefaces.showcase.view.data;
 
-import jakarta.annotation.PostConstruct;
-import jakarta.faces.application.FacesMessage;
-import jakarta.faces.context.FacesContext;
-import jakarta.faces.event.AjaxBehaviorEvent;
-import jakarta.faces.model.SelectItem;
-import jakarta.faces.view.ViewScoped;
-import jakarta.inject.Inject;
-import jakarta.inject.Named;
-import java.io.Serializable;
-import java.time.LocalDate;
-import java.time.LocalDateTime;
-import java.time.ZoneId;
-import java.util.Comparator;
-import java.util.List;
-import java.util.Map;
-import java.util.stream.Collectors;
-
 import io.quarkus.runtime.annotations.RegisterForReflection;
+
 import org.primefaces.event.SelectEvent;
 import org.primefaces.event.schedule.ScheduleEntryMoveEvent;
 import org.primefaces.event.schedule.ScheduleEntryResizeEvent;
@@ -54,13 +38,32 @@ import org.primefaces.model.ScheduleModel;
 import org.primefaces.showcase.service.ExtenderService;
 import org.primefaces.showcase.service.ExtenderService.ExtenderExample;
 
+import java.io.Serializable;
+import java.time.LocalDate;
+import java.time.LocalDateTime;
+import java.time.ZoneId;
+import java.util.Comparator;
+import java.util.List;
+import java.util.Map;
+import java.util.concurrent.ThreadLocalRandom;
+import java.util.stream.Collectors;
+
+import jakarta.annotation.PostConstruct;
+import jakarta.faces.application.FacesMessage;
+import jakarta.faces.context.FacesContext;
+import jakarta.faces.event.AjaxBehaviorEvent;
+import jakarta.faces.model.SelectItem;
+import jakarta.faces.view.ViewScoped;
+import jakarta.inject.Inject;
+import jakarta.inject.Named;
+
+@RegisterForReflection(serialization = true)
 @Named
 @ViewScoped
-@RegisterForReflection(serialization = true)
 public class ScheduleJava8View implements Serializable {
 
     @Inject
-    ExtenderService extenderService;
+    private ExtenderService extenderService;
 
     private ScheduleModel eventModel;
 
@@ -77,7 +80,6 @@ public class ScheduleJava8View implements Serializable {
     private boolean showWeekends = true;
     private boolean tooltip = true;
     private boolean allDaySlot = true;
-    private boolean rtl = false;
 
     private double aspectRatio = Double.MIN_VALUE;
 
@@ -207,7 +209,7 @@ public class ScheduleJava8View implements Serializable {
 
     public LocalDateTime getRandomDateTime(LocalDateTime base) {
         LocalDateTime dateTime = base.withMinute(0).withSecond(0).withNano(0);
-        return dateTime.plusDays(((int) (Math.random() * 30)));
+        return dateTime.plusDays(((int) (ThreadLocalRandom.current().nextDouble() * 30)));
     }
 
     public ScheduleModel getEventModel() {
@@ -280,7 +282,8 @@ public class ScheduleJava8View implements Serializable {
 
         if (event.getId() == null) {
             eventModel.addEvent(event);
-        } else {
+        }
+        else {
             eventModel.updateEvent(event);
         }
 
@@ -410,14 +413,6 @@ public class ScheduleJava8View implements Serializable {
 
     public void setTooltip(boolean tooltip) {
         this.tooltip = tooltip;
-    }
-
-    public boolean isRtl() {
-        return rtl;
-    }
-
-    public void setRtl(boolean rtl) {
-        this.rtl = rtl;
     }
 
     public boolean isAllDaySlot() {

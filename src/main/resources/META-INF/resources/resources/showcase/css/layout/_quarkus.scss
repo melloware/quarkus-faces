@@ -1,0 +1,277 @@
+/* ═══════════════════════════════════════════════════════════════════════════
+   QuarkusFaces additions on top of the PrimeFaces showcase layout.
+   Kept in its own partial so the PrimeFaces files can be synced as they are.
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+/* ── Topbar: "on Quarkus" mark next to the PrimeFaces logo ─────────────── */
+.layout-topbar .logo {
+    display: inline-flex;
+    align-items: center;
+    gap: .75rem;
+}
+
+/* the Quarkus SVG is white artwork: drawn as a mask in the text color, so it reads on light and dark presets */
+.logo-quarkus {
+    display: inline-block;
+    height: 18px;
+    aspect-ratio: 1280 / 195;
+    background: var(--text-color);
+    opacity: .7;
+    mask: var(--logo) center / contain no-repeat;
+    -webkit-mask: var(--logo) center / contain no-repeat;
+
+    @media screen and (max-width: 640px) {
+        display: none;
+    }
+}
+
+/* ── Hero ──────────────────────────────────────────────────────────────── */
+.quarkus-landing {
+    .quarkus-badges {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: .5rem;
+        margin-bottom: 1.5rem;
+
+        .landing-version-badge {
+            margin-bottom: 0;
+        }
+    }
+
+    .quarkus-runtime-badge.is-native {
+        background: color-mix(in srgb, var(--primary-color) 14%, transparent);
+        color: var(--primary-color);
+    }
+
+    code {
+        font-family: ui-monospace, 'Cascadia Code', 'Source Code Pro', Menlo, Consolas, monospace;
+        font-size: .9em;
+        padding: .1em .35em;
+        border: 0 none;
+        border-radius: 4px;
+        color: var(--text-color);
+        background: var(--surface-c);
+    }
+}
+
+/* ── Live stats band ───────────────────────────────────────────────────── */
+.quarkus-stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1px;
+    max-width: 960px;
+    margin: 3rem auto 3.5rem;
+    border: 1px solid var(--surface-d);
+    border-radius: var(--landing-radius, 12px);
+    background: var(--surface-d);
+    overflow: hidden;
+}
+
+.quarkus-stat {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: .25rem;
+    padding: 1.25rem 1rem;
+    background: var(--surface-a);
+    text-align: center;
+}
+
+.quarkus-stat-value {
+    font-size: calc(var(--layout-text-rem) * 1.75);
+    font-weight: 600;
+    color: var(--primary-color);
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -.02em;
+}
+
+.quarkus-stat-label {
+    font-size: calc(var(--layout-text-rem) * .8);
+    color: var(--text-color-secondary);
+}
+
+/* ── Build modes ───────────────────────────────────────────────────────── */
+.quarkus-build-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 1rem;
+}
+
+.quarkus-build-card {
+    display: flex;
+    flex-direction: column;
+    gap: .75rem;
+    padding: 1.25rem;
+    border: 1px solid var(--surface-d);
+    border-radius: var(--landing-radius, 12px);
+    background: var(--surface-a);
+
+    p {
+        margin: 0;
+        font-size: calc(var(--layout-text-rem) * .85);
+        color: var(--text-color-secondary);
+        line-height: 1.5;
+    }
+
+    &.is-highlight {
+        border-color: var(--primary-color);
+        box-shadow: 0 6px 24px color-mix(in srgb, var(--primary-color) 18%, transparent);
+    }
+}
+
+.quarkus-build-head {
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+    color: var(--text-color);
+
+    i {
+        color: var(--primary-color);
+    }
+}
+
+.quarkus-build-name {
+    font-weight: 600;
+}
+
+.quarkus-build-time {
+    margin-left: auto;
+    font-variant-numeric: tabular-nums;
+    font-weight: 600;
+    color: var(--primary-color);
+}
+
+.quarkus-build-bar {
+    height: 6px;
+    border-radius: 3px;
+    background: var(--surface-c);
+    overflow: hidden;
+
+    span {
+        display: block;
+        height: 100%;
+        min-width: 4px;
+        border-radius: 3px;
+        background: var(--primary-color);
+    }
+}
+
+.quarkus-landing .quarkus-build-cmd {
+    display: block;
+    padding: .5rem .75rem;
+    white-space: nowrap;
+    overflow-x: auto;
+}
+
+/* ── Runtime info ──────────────────────────────────────────────────────── */
+.quarkus-runtime-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+}
+
+.quarkus-runtime-item {
+    display: flex;
+    align-items: flex-start;
+    gap: .875rem;
+    padding: 1rem 1.25rem;
+    border: 1px solid var(--surface-d);
+    border-radius: var(--landing-radius, 12px);
+    background: var(--surface-a);
+    min-width: 0;
+
+    > i {
+        margin-top: .2rem;
+        color: var(--primary-color);
+        font-size: 1.1rem;
+    }
+
+    > div {
+        display: flex;
+        flex-direction: column;
+        gap: .2rem;
+        min-width: 0;
+    }
+}
+
+.quarkus-runtime-label {
+    font-size: calc(var(--layout-text-rem) * .75);
+    font-weight: 700;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    color: var(--text-color-secondary);
+}
+
+.quarkus-runtime-value {
+    font-family: ui-monospace, 'Cascadia Code', 'Source Code Pro', Menlo, Consolas, monospace;
+    font-size: calc(var(--layout-text-rem) * .875);
+    color: var(--text-color);
+    overflow-wrap: anywhere;
+}
+
+.quarkus-runtime-note {
+    margin: 1.5rem 0 0;
+    text-align: center;
+    color: var(--text-color-secondary);
+    font-size: calc(var(--layout-text-rem) * .85);
+}
+
+/* ── Get started ───────────────────────────────────────────────────────── */
+.quarkus-getstarted-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+    align-items: center;
+
+    p {
+        color: var(--text-color-secondary);
+        line-height: 1.6;
+    }
+}
+
+.quarkus-landing pre.quarkus-code {
+    margin: 0;
+    padding: 1.25rem 1.5rem;
+    border: 1px solid var(--surface-d);
+    border-radius: var(--landing-radius, 12px);
+    background: var(--surface-c);
+    overflow-x: auto;
+
+    code {
+        padding: 0;
+        background: none;
+        font-size: calc(var(--layout-text-rem) * .85);
+        line-height: 1.6;
+        white-space: pre;
+    }
+}
+
+/* ── Responsive ────────────────────────────────────────────────────────── */
+@media screen and (max-width: 1100px) {
+    .quarkus-build-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+@media screen and (max-width: 860px) {
+    .quarkus-stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .quarkus-runtime-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .quarkus-getstarted-grid {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+    }
+}
+
+@media screen and (max-width: 560px) {
+    .quarkus-build-grid,
+    .quarkus-runtime-grid {
+        grid-template-columns: 1fr;
+    }
+}

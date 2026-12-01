@@ -1,7 +1,7 @@
 /*
  * The MIT License
  *
- * Copyright (c) 2009-2024 PrimeTek Informatics
+ * Copyright (c) 2009-2026 PrimeFaces
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
@@ -23,15 +23,8 @@
  */
 package org.primefaces.showcase.view.data.dataexporter;
 
-import jakarta.faces.FacesException;
-import jakarta.faces.context.FacesContext;
-import java.io.IOException;
-import java.io.OutputStreamWriter;
-import java.io.PrintWriter;
-import java.io.UnsupportedEncodingException;
-import java.util.Collections;
-
 import io.quarkus.runtime.annotations.RegisterForReflection;
+
 import org.primefaces.component.api.UIColumn;
 import org.primefaces.component.datatable.DataTable;
 import org.primefaces.component.datatable.export.DataTableExporter;
@@ -39,7 +32,16 @@ import org.primefaces.component.export.ColumnValue;
 import org.primefaces.component.export.ExporterOptions;
 import org.primefaces.util.EscapeUtils;
 
-@RegisterForReflection
+import java.io.IOException;
+import java.io.OutputStreamWriter;
+import java.io.PrintWriter;
+import java.io.UnsupportedEncodingException;
+import java.util.Collections;
+
+import jakarta.faces.FacesException;
+import jakarta.faces.context.FacesContext;
+
+@RegisterForReflection(serialization = true)
 public class TextExporter extends DataTableExporter<PrintWriter, ExporterOptions> {
 
     public TextExporter() {
@@ -51,7 +53,8 @@ public class TextExporter extends DataTableExporter<PrintWriter, ExporterOptions
         try {
             OutputStreamWriter osw = new OutputStreamWriter(os(), exportConfiguration.getEncodingType());
             return new PrintWriter(osw);
-        } catch (UnsupportedEncodingException e) {
+        }
+        catch (UnsupportedEncodingException e) {
             throw new FacesException(e);
         }
     }

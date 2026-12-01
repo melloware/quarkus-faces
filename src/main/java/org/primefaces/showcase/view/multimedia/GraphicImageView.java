@@ -1,7 +1,7 @@
 /*
  * The MIT License
  *
- * Copyright (c) 2009-2024 PrimeTek Informatics
+ * Copyright (c) 2009-2026 PrimeFaces
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
@@ -23,44 +23,87 @@
  */
 package org.primefaces.showcase.view.multimedia;
 
-import jakarta.enterprise.context.RequestScoped;
-import jakarta.inject.Named;
-import javax.imageio.ImageIO;
+import io.quarkus.runtime.annotations.RegisterForReflection;
+
+import org.primefaces.model.DefaultStreamedContent;
+import org.primefaces.model.StreamedContent;
+
 import java.awt.Graphics2D;
 import java.awt.image.BufferedImage;
 import java.io.ByteArrayInputStream;
 import java.io.ByteArrayOutputStream;
+import java.io.IOException;
+import java.io.InputStream;
+import java.io.UncheckedIOException;
 
-import io.quarkus.runtime.annotations.RegisterForReflection;
-import org.primefaces.model.DefaultStreamedContent;
-import org.primefaces.model.StreamedContent;
+import javax.imageio.ImageIO;
 
+import jakarta.enterprise.context.RequestScoped;
+import jakarta.faces.context.FacesContext;
+import jakarta.inject.Named;
+
+@RegisterForReflection(serialization = true)
 @Named
 @RequestScoped
-@RegisterForReflection(serialization = true)
 public class GraphicImageView {
 
     public StreamedContent getGraphicText() {
-        try {
-            return DefaultStreamedContent.builder()
-                    .contentType("image/png")
-                    .stream(() -> {
-                        try {
-                            BufferedImage bufferedImg = new BufferedImage(100, 25, BufferedImage.TYPE_INT_RGB);
-                            Graphics2D g2 = bufferedImg.createGraphics();
-                            g2.drawString("This is a text", 0, 10);
-                            ByteArrayOutputStream os = new ByteArrayOutputStream();
-                            ImageIO.write(bufferedImg, "png", os);
-                            return new ByteArrayInputStream(os.toByteArray());
-                        } catch (Exception e) {
-                            e.printStackTrace();
-                            return null;
-                        }
-                    })
-                    .build();
-        } catch (Exception e) {
-            e.printStackTrace();
-            return null;
+        return DefaultStreamedContent.builder()
+                .contentType("image/png")
+                .stream(() -> {
+                    try {
+                        BufferedImage bufferedImg = new BufferedImage(100, 25, BufferedImage.TYPE_INT_RGB);
+                        Graphics2D g2 = bufferedImg.createGraphics();
+                        g2.drawString("This is a text", 0, 10);
+                        ByteArrayOutputStream os = new ByteArrayOutputStream();
+                        ImageIO.write(bufferedImg, "png", os);
+                        return new ByteArrayInputStream(os.toByteArray());
+                    }
+                    catch (Exception e) {
+                        e.printStackTrace();
+                        return null;
+                    }
+                })
+                .build();
+    }
+
+    /**
+     * Streamed: the image is loaded in a separate request (stream="true", the default).
+     */
+    public StreamedContent getImage() {
+        return DefaultStreamedContent.builder()
+                .contentType("image/jpeg")
+                .stream(() -> readImage("nature5.jpg"))
+                .build();
+    }
+
+    /**
+     * Rendered as DataURI (stream="false"): the content type is determined from the bytes.
+     */
+    public byte[] getImageAsByteArray() throws IOException {
+        try (InputStream is = readImage("nature6.jpg")) {
+            return is.readAllBytes();
         }
+    }
+
+    /**
+     * Written directly to the response, without buffering it in memory first.
+     */
+    public StreamedContent getImageWithoutBuffering() {
+        return DefaultStreamedContent.builder()
+                .contentType("image/jpeg")
+                .writer(os -> {
+                    try (InputStream is = readImage("nature7.jpg")) {
+                        is.transferTo(os);
+                    }
+                    catch (IOException e) {
+                        throw new UncheckedIOException(e);
+                    }
+                })
+                .build();
+    }
+
+    private static InputStream readImage(String name) {
+        return FacesContext.getCurrentInstance().getExternalContext().getResourceAsStream("/resources/demo/images/nature/" + name);
     }
 }
