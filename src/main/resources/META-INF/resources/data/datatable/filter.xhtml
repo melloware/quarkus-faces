@@ -83,7 +83,7 @@
                             </p:selectOneMenu>
                         </f:facet>
 
-                        <span class="customer-badge status-#{customer.status.name().toLowerCase()}">#{customer.status.toString()}</span>
+                        <span class="customer-badge status-#{customer.status.statusName}">#{customer.status}</span>
                     </p:column>
 
                     <p:column field="activity" headerText="Activity" sortBy="#{customer.activity}" filterMatchMode="gt"
@@ -132,7 +132,7 @@
                             </p:selectOneMenu>
                         </f:facet>
 
-                        <span class="customer-badge status-#{customer.status.name().toLowerCase()}">#{customer.status.toString()}</span>
+                        <span class="customer-badge status-#{customer.status.statusName}">#{customer.status}</span>
                     </p:column>
 
                     <p:column field="activity" headerText="Activity" filterMatchModeOptions="numeric" filterMatchMode="gte"
@@ -191,7 +191,7 @@
                             </p:selectOneMenu>
                         </f:facet>
 
-                        <span class="customer-badge status-#{customer.status.name().toLowerCase()}">#{customer.status.toString()}</span>
+                        <span class="customer-badge status-#{customer.status.statusName}">#{customer.status}</span>
                     </p:column>
 
                     <p:column field="activity" headerText="Activity" sortBy="#{customer.activity}"
@@ -232,7 +232,7 @@
                     <p:column field="date" filterable="false"/>
 
                     <p:column field="status" filterable="false">
-                        <span class="customer-badge status-#{customer.status.name().toLowerCase()}">#{customer.status.toString()}</span>
+                        <span class="customer-badge status-#{customer.status.statusName}">#{customer.status}</span>
                     </p:column>
 
                     <p:column headerText="Activity" sortBy="#{customer.activity}">
@@ -299,7 +299,7 @@
                             </p:selectOneMenu>
                         </f:facet>
 
-                        <span class="customer-badge status-#{customer.status.name().toLowerCase()}">#{customer.status.toString()}</span>
+                        <span class="customer-badge status-#{customer.status.statusName}">#{customer.status}</span>
                     </p:column>
 
                     <p:column field="activity" headerText="Activity" sortBy="#{customer.activity}" filterMatchMode="gt"

@@ -28,7 +28,7 @@ import io.quarkus.runtime.annotations.RegisterForReflection;
 import java.util.Objects;
 
 @RegisterForReflection(serialization = true)
-public class Place {
+public class Place implements java.io.Serializable {
 
     private String name;
     private String code;

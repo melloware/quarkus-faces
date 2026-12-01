@@ -26,7 +26,7 @@ package org.primefaces.showcase.domain;
 import io.quarkus.runtime.annotations.RegisterForReflection;
 
 @RegisterForReflection(serialization = true)
-public class Movie {
+public class Movie implements java.io.Serializable {
 
     private String movie;
     private String directedBy;

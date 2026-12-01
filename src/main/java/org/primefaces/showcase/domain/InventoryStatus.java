@@ -25,6 +25,8 @@ package org.primefaces.showcase.domain;
 
 import io.quarkus.runtime.annotations.RegisterForReflection;
 
+import java.util.Locale;
+
 @RegisterForReflection(serialization = true)
 public enum InventoryStatus {
     INSTOCK("In Stock"),
@@ -39,5 +41,10 @@ public enum InventoryStatus {
 
     public String getText() {
         return text;
+    }
+
+    // Quarkus: EL can't call the inherited Enum.name() in a native image, so pages use #{status.statusName}
+    public String getStatusName() {
+        return name().toLowerCase(Locale.ROOT);
     }
 }

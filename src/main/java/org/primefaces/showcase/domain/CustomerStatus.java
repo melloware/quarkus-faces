@@ -25,6 +25,7 @@ package org.primefaces.showcase.domain;
 
 import io.quarkus.runtime.annotations.RegisterForReflection;
 
+import java.util.Locale;
 import java.util.Random;
 
 @RegisterForReflection(serialization = true)
@@ -39,5 +40,10 @@ public enum CustomerStatus {
     public static CustomerStatus random() {
         Random random = new Random();
         return values()[random.nextInt(values().length)];
+    }
+
+    // Quarkus: EL can't call the inherited Enum.name() in a native image, so pages use #{status.statusName}
+    public String getStatusName() {
+        return name().toLowerCase(Locale.ROOT);
     }
 }

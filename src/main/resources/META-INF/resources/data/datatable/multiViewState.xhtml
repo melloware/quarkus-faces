@@ -86,7 +86,7 @@
                                 <f:selectItems value="#{dtMultiViewStateView.customerStatus}"/>
                             </p:selectOneMenu>
                         </f:facet>
-                        <span class="customer-badge status-#{customer.status.name().toLowerCase()}">#{customer.status}</span>
+                        <span class="customer-badge status-#{customer.status.statusName}">#{customer.status}</span>
                     </p:column>
 
                     <f:facet name="paginatorBottomLeft">
@@ -120,7 +120,7 @@
                     </p:column>
 
                     <p:column headerText="Status" sortBy="#{customer.status}" filterBy="#{customer.status}">
-                        <span class="customer-badge status-#{customer.status.name().toLowerCase()}">#{customer.status}</span>
+                        <span class="customer-badge status-#{customer.status.statusName}">#{customer.status}</span>
                     </p:column>
 
                     <f:facet name="paginatorBottomLeft">
@@ -164,7 +164,7 @@
                             <h:outputText value="Status"/>
                         </div>
                         <div class="col-12 sm:col-8">
-                            <span class="customer-badge status-#{dtMultiViewStateView.selectedCustomer.status.name().toLowerCase()}">#{dtMultiViewStateView.selectedCustomer.status}</span>
+                            <span class="customer-badge status-#{dtMultiViewStateView.selectedCustomer.status.statusName}">#{dtMultiViewStateView.selectedCustomer.status}</span>
                         </div>
                     </h:panelGroup>
                 </p:outputPanel>

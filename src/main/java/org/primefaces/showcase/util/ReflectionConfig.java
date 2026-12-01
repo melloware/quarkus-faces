@@ -10,6 +10,9 @@ import io.quarkus.runtime.annotations.RegisterForReflection;
         org.primefaces.cdk.spi.taglib.Tag.class,
         org.primefaces.cdk.spi.taglib.Function.class,
         io.quarkus.bootstrap.runner.Timing.class
+}, classNames = {
+        // c:forEach varStatus
+        "org.apache.myfaces.view.facelets.tag.jstl.core.IterationStatus"
 })
 public class ReflectionConfig {
 }

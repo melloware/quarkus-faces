@@ -29,7 +29,7 @@ import java.util.LinkedHashMap;
 import java.util.Map;
 
 @RegisterForReflection(serialization = true)
-public class Player {
+public class Player implements java.io.Serializable {
 
     private String name;
 
