@@ -10,19 +10,12 @@
     gap: .75rem;
 }
 
-/* the Quarkus SVG is white artwork: drawn as a mask in the text color, so it reads on light and dark presets */
-.logo-quarkus {
-    display: inline-block;
-    height: 18px;
-    aspect-ratio: 1280 / 195;
-    background: var(--text-color);
-    opacity: .7;
-    mask: var(--logo) center / contain no-repeat;
-    -webkit-mask: var(--logo) center / contain no-repeat;
-
-    @media screen and (max-width: 640px) {
-        display: none;
-    }
+/* the inline Quarkus SVG: blue and red stay, its white parts take the text color (dark on light themes) */
+.layout-topbar .logo .logo-quarkus {
+    display: block;
+    height: 26px;
+    width: auto;
+    color: var(--text-color);
 }
 
 /* ── Hero ──────────────────────────────────────────────────────────────── */

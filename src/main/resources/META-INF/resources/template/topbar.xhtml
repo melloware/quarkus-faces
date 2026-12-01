@@ -20,10 +20,8 @@
             <a class="menu-button" tabindex="0">
                 <i class="pi pi-bars"></i>
             </a>
-            <h:link styleClass="logo" outcome="/index.xhtml" title="Showcase Home">
-                <p:graphicImage name="images/primefaces-logo.svg" library="showcase" alt="PrimeFaces"/>
-                <span class="logo-quarkus" role="img" aria-label="on Quarkus"
-                      style="--logo: url('#{resource['showcase:images/home/quarkus_logo.svg']}')"></span>
+            <h:link styleClass="logo" outcome="/index.xhtml" title="QuarkusFaces Home">
+                <ui:include src="/template/quarkus-logo.xhtml"/>
             </h:link>
 
             <h:form styleClass="topbar-form">
