@@ -19,7 +19,10 @@
         <!-- data-dark for the code highlighting, before the first paint: not moved to the bottom -->
         <script src="#{resource['theming:scheme.js']}" data-p-no-move="true"></script>
 
+        <!-- mvnpm (pom.xml): keep the versions in sync with the pom -->
         <h:outputStylesheet name="primeflex/4.0.0/primeflex.min.css" library="_static" />
+        <h:outputScript name="marked/18.4.0/lib/marked.umd.js" library="_static" target="head" />
+        <h:outputScript name="dompurify/3.5.0/dist/purify.min.js" library="_static" target="head" />
         <h:outputStylesheet name="css/flags/flags.css" library="showcase"/>
         <!-- maps the variables of the showcase layout to the tokens of the theme -->
         <h:outputStylesheet name="theming/showcase.css"/>
@@ -119,9 +122,6 @@
 
         <h:outputStylesheet name="css/layout/layout.css" library="showcase"/>
         <h:outputScript name="script/layout.js" library="showcase" />
-        <!-- mvnpm (pom.xml), version-less paths by quarkus-web-dependency-locator -->
-        <script src="#{request.contextPath}/_static/marked/lib/marked.umd.js"></script>
-        <script src="#{request.contextPath}/_static/dompurify/dist/purify.min.js"></script>
         <h:outputScript name="script/shiki-highlight.js" library="showcase" />
         </f:view>
     </h:body>

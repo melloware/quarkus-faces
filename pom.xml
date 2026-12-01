@@ -90,10 +90,6 @@
         </dependency>
         <!-- JS and CSS from mvnpm, served below /_static/ -->
         <dependency>
-            <groupId>io.quarkus</groupId>
-            <artifactId>quarkus-web-dependency-locator</artifactId>
-        </dependency>
-        <dependency>
             <groupId>org.mvnpm</groupId>
             <artifactId>primeflex</artifactId>
             <version>4.0.0</version>
