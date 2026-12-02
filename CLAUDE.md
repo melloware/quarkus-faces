@@ -62,6 +62,6 @@ which is where native errors surface.
 - No extensionless URLs: `AUTOMATIC_EXTENSIONLESS_MAPPING` only half works on Quarkus, so pages use `.xhtml` URLs.
   Old `/ui/*` links are redirected by `LegacyUiRedirectFilter`.
 - `quarkus.http.same-site-cookie.*` does not reach `JSESSIONID` (Undertow writes it as a raw header, and Quarkus's
-  Undertow fork ignores the SameSite session cookie attribute); `util/SessionCookieHardening` rewrites the header
-  at the Vert.x layer instead (adds `SameSite=Strict`, `Secure`, `HttpOnly`). It's `@UnlessBuildProfile("dev")`,
-  so in dev mode the cookie only has `HttpOnly` from `web.xml`.
+  Undertow fork ignores the SameSite session cookie attribute); `util/SessionCookieHardeningListener` adds Undertow's
+  `SameSiteCookieHandler` to the handler chain instead and sets `Secure`/`HttpOnly` on the session cookie config.
+  It skips dev mode (`LaunchMode`), so there the cookie only has `HttpOnly` from `web.xml`.
