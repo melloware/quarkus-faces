@@ -62,6 +62,7 @@ which is where native errors surface.
 - No extensionless URLs: `AUTOMATIC_EXTENSIONLESS_MAPPING` only half works on Quarkus, so pages use `.xhtml` URLs.
   Old `/ui/*` links are redirected by `LegacyUiRedirectFilter`.
 - `quarkus.http.same-site-cookie.*` does not reach `JSESSIONID` (Undertow writes it as a raw header, and Quarkus's
-  Undertow fork ignores the SameSite session cookie attribute); `util/SessionCookieHardeningListener` adds Undertow's
-  `SameSiteCookieHandler` to the handler chain instead and sets `Secure`/`HttpOnly` on the session cookie config.
-  It skips dev mode (`LaunchMode`), so there the cookie only has `HttpOnly` from `web.xml`.
+  Undertow fork ignores the SameSite session cookie attribute); `util/SessionCookieHardeningListener` adds a
+  handler to the Undertow handler chain instead that sets `Secure` and `SameSite=Strict` per request, only when the
+  request is HTTPS (scheme or `X-Forwarded-Proto`, which Koyeb sends). Over plain HTTP the cookie only has `HttpOnly`
+  from `web.xml`; a `Secure` cookie there gets dropped by the browser and every postback hits `ViewExpiredException`.
