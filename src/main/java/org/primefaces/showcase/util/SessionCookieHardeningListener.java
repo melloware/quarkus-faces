@@ -54,6 +54,7 @@ public class SessionCookieHardeningListener implements ServletContextListener {
         Cookie cookie = exchange.getResponseCookies().get(SESSION_COOKIE_NAME);
         if (cookie != null) {
             cookie.setSecure(true);
+            cookie.setHttpOnly(true);
             cookie.setSameSiteMode(STRICT);
         }
     }
