@@ -99,7 +99,7 @@
         <dependency>
             <groupId>org.mvnpm</groupId>
             <artifactId>marked</artifactId>
-            <version>18.4.0</version>
+            <version>18.4.1</version>
             <scope>runtime</scope>
         </dependency>
         <dependency>
