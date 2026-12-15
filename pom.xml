@@ -14,9 +14,9 @@
         <maven.compiler.release>21</maven.compiler.release>
         <lombok.version>1.18.48</lombok.version>
         <myfaces.version>4.1.4</myfaces.version>
-        <omnifaces-quarkus.version>5.5.8</omnifaces-quarkus.version>
-        <primefaces-quarkus.version>4.17.0-M2</primefaces-quarkus.version>
-        <quarkus.version>3.40.2</quarkus.version>
+        <omnifaces-quarkus.version>6.5.5.8</omnifaces-quarkus.version>
+        <primefaces-quarkus.version>5.17.0-M2</primefaces-quarkus.version>
+        <quarkus.version>4.0.2</quarkus.version>
     </properties>
     <dependencyManagement>
         <dependencies>
@@ -48,6 +48,12 @@
         <dependency>
             <groupId>io.quarkus</groupId>
             <artifactId>quarkus-cache</artifactId>
+        </dependency>
+        <!-- Quarkus 4 no longer bundles Brotli4j; needed for quarkus.http.compressors=br.
+             brotli4j's pom adds the native-<os>-<arch> artifact for the build machine. -->
+        <dependency>
+            <groupId>com.aayushatharva.brotli4j</groupId>
+            <artifactId>brotli4j</artifactId>
         </dependency>
         <dependency>
             <groupId>io.quarkus</groupId>

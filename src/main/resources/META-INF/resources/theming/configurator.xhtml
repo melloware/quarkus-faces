@@ -57,7 +57,7 @@
 
         <h2>Attributes</h2>
         <div class="card">
-            <p:dataTable var="a" value="#{[
+            <p:dataTable var="a" lazy="false" value="#{[
                     ['mode', 'overlay', 'overlay: a button at the edge of the window opens the panel; inline: the panel in the page.'],
                     ['presets', 'aura,lara,nora,material,metal,glass', 'The presets to choose from, comma separated (custom themes too); empty: no preset choice.'],
                     ['direction', 'true', 'Whether the user can choose the direction.'],
