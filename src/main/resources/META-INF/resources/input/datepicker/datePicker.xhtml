@@ -41,7 +41,7 @@
     </ui:define>
 
 	<ui:param name="documentationLink" value="/components/datepicker" />
-	<ui:param name="componentLink" value="DatePicker-1" />
+	<ui:param name="componentLink" value="DatePicker" />
     <ui:param name="tagName" value="datePicker"/>
 
 	<ui:define name="implementation">
@@ -141,6 +141,11 @@
 						<p:outputLabel for="timeMinMax" value="Time (Min-Max)" />
 						<p:datePicker id="timeMinMax" value="#{datePickerView.date16}" showTime="true" mindate="#{datePickerView.minDateTime}"
 							maxdate="#{datePickerView.maxDateTime}" />
+					</div>
+
+					<div class="field col-12 md:col-4">
+						<p:outputLabel for="timeWindow" value="Time (Every Day 09:00-17:00)" />
+						<p:datePicker id="timeWindow" value="#{datePickerView.date18}" showTime="true" minTime="09:00" maxTime="17:00" />
 					</div>
 
 					<div class="field col-12 md:col-4">

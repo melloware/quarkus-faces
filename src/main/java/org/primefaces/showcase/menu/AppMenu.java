@@ -289,6 +289,7 @@ public class AppMenu {
         scheduleMenuItems.add(new MenuItem("Lazy", "/data/schedule/lazy"));
         scheduleMenuItems.add(new MenuItem("Locale I18N", "/data/schedule/localization"));
         scheduleMenuItems.add(new MenuItem("Extender", "/data/schedule/extender"));
+        scheduleMenuItems.add(new MenuItem("External Drop", "/data/schedule/externalDrop"));
         dataMenuItems.add(new MenuItem("Schedule", scheduleMenuItems));
 
         dataMenuItems.add(new MenuItem("TagCloud", "/data/tagCloud"));
@@ -527,6 +528,7 @@ public class AppMenu {
         miscMenuItems.add(new MenuItem("ImportConstants", "/misc/importConstants"));
         miscMenuItems.add(new MenuItem("ImportEnum", "/misc/importEnum"));
         miscMenuItems.add(new MenuItem("Lifecycle", "/misc/lifecycle"));
+        miscMenuItems.add(new MenuItem("Loading States", "/misc/loading", "New"));
         miscMenuItems.add(new MenuItem("Log", "/misc/log"));
         miscMenuItems.add(new MenuItem("Focus", "/misc/focus"));
         miscMenuItems.add(new MenuItem("Hotkey", "/misc/hotkey"));

@@ -61,6 +61,8 @@ Keep ours when PF's copy replaces them; port over any genuinely new PF logic by 
   not PF's bundled `marked.min.js`/`purify.min.js`. Load them with
   `h:outputScript library="_static" target="head"` and the version in the name. Without `target`
   they render in place and OmniFaces won't combine them. Keep the versions in the name matching the pom.
+  The shared head resources of `template.xhtml` and `template-landing.xhtml` live in `template/head.xhtml`
+  (included by both), so a version bump is one edit there; when PF's template head changes, port it there.
 - **resources-optimizer** excludes `shiki-highlight.js` (Closure can't parse it).
 - **`getRealPath()` returns nothing from a jar**: load bundled files through the classloader
   (see `CustomizedDocumentsView`). Some upload demos still use it; don't add new uses.
@@ -85,6 +87,8 @@ time. PF's pages and beans don't follow these rules, so every sync brings violat
      `InventoryStatus` have a lowercase `getStatusName()` for the `status-*` CSS classes)
    - `#{x.status.toString()}` → `#{x.status}` (EL converts enums to text without reflection)
    - `#{list.size()}` → `#{fn:length(list)}` with `xmlns:fn="jakarta.tags.functions"`
+   - `#{map.entrySet()}` with `#{entry.key}`/`#{entry.value}` → a getter returning a `List` of a
+     registered nested class (see `ScheduleExternalDropView.getExternalEventList()`)
 5. **PF/MyFaces classes that EL reads go in `util/ReflectionConfig`** (`targets` for public
    classes, `classNames` for the rest), e.g. `PrimeRequestContext`, the CDK `Tag`/`Function`,
    MyFaces `IterationStatus` (`c:forEach varStatus`).

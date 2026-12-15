@@ -12,13 +12,14 @@ fail=0
 section() { printf '\n== %s\n' "$1"; }
 
 section "Inherited JDK methods called from EL (not reflectable in native)"
-# Enum.name()/toString()/ordinal() and Collection.size() live on JDK classes the
+# Enum.name()/toString()/ordinal(), Collection.size() and the Map views
+# (entrySet/keySet/values, then Map.Entry key/value) live on JDK classes the
 # native image doesn't register. Use a getter on our class (statusName), plain
-# #{x} for toString, or fn:length(x) for size.
-hits=$(grep -rnE '#\{[^}]*\.(name|toString|ordinal|size)\(\)' "$WEB" --include='*.xhtml' || true)
+# #{x} for toString, fn:length(x) for size, or a List of a registered class for maps.
+hits=$(grep -rnE '#\{[^}]*\.(name|toString|ordinal|size|entrySet|keySet|values)\(\)' "$WEB" --include='*.xhtml' || true)
 if [ -n "$hits" ]; then
     echo "$hits"
-    echo "-> .name().toLowerCase() => .statusName | .toString() => drop it | .size() => fn:length(x) (xmlns:fn=\"jakarta.tags.functions\")"
+    echo "-> .name().toLowerCase() => .statusName | .toString() => drop it | .size() => fn:length(x) (xmlns:fn=\"jakarta.tags.functions\") | .entrySet() => getter returning a List of a registered class"
     fail=1
 else
     echo "ok"
@@ -88,7 +89,7 @@ section "Paths and resources that only exist in the PF webapp"
 hits=$(grep -rnE '"/WEB-INF/|library="showcase"[^>]*(marked|purify)|(marked|purify)[^"]*"[^>]*library="showcase"' "$WEB" --include='*.xhtml' || true)
 if [ -n "$hits" ]; then
     echo "$hits"
-    echo "-> rewrite /WEB-INF/ to /template/; load marked/DOMPurify from mvnpm like template.xhtml does"
+    echo "-> rewrite /WEB-INF/ to /template/; load marked/DOMPurify from mvnpm like template/head.xhtml does"
     fail=1
 else
     echo "ok"
