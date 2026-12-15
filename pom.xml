@@ -15,8 +15,8 @@
         <lombok.version>1.18.48</lombok.version>
         <myfaces.version>4.1.4</myfaces.version>
         <omnifaces-quarkus.version>5.5.8</omnifaces-quarkus.version>
-        <primefaces-quarkus.version>4.17.0-M1</primefaces-quarkus.version>
-        <quarkus.version>3.40.1.2</quarkus.version>
+        <primefaces-quarkus.version>4.17.0-M2</primefaces-quarkus.version>
+        <quarkus.version>3.40.2</quarkus.version>
     </properties>
     <dependencyManagement>
         <dependencies>
