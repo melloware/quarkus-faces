@@ -85,6 +85,8 @@ time. PF's pages and beans don't follow these rules, so every sync brings violat
      `InventoryStatus` have a lowercase `getStatusName()` for the `status-*` CSS classes)
    - `#{x.status.toString()}` → `#{x.status}` (EL converts enums to text without reflection)
    - `#{list.size()}` → `#{fn:length(list)}` with `xmlns:fn="jakarta.tags.functions"`
+   - `#{map.entrySet()}` with `#{entry.key}`/`#{entry.value}` → a getter returning a `List` of a
+     registered nested class (see `ScheduleExternalDropView.getExternalEventList()`)
 5. **PF/MyFaces classes that EL reads go in `util/ReflectionConfig`** (`targets` for public
    classes, `classNames` for the rest), e.g. `PrimeRequestContext`, the CDK `Tag`/`Function`,
    MyFaces `IterationStatus` (`c:forEach varStatus`).
