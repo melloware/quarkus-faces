@@ -39,7 +39,7 @@
                             <p:datePicker selectionMode="range" converter="jakarta.faces.DateTime" onchange="PF('customersTable').filter()" rendered="#{column.type eq 'date'}"/>
                             <p:selectOneMenu onchange="PF('customersTable').filter()" rendered="#{column.type eq 'enum'}">
                                 <f:selectItem itemValue="#{null}" itemLabel=""/>
-                                <f:selectItems value="#{column.klazz.enumConstants}" />
+                                <f:selectItems value="#{column.enumConstants}" />
                             </p:selectOneMenu>
                         </f:facet>
                     </p:columns>

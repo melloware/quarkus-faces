@@ -11,10 +11,10 @@
                 </div>
                 <h3>SelectManyCheckbox / SelectOneRadio</h3>
                 <p:selectManyCheckbox value="#{themingFormsSelectView.selectedCities}" layout="responsive" columns="3">
-                    <f:selectItems value="#{themingFormsSelectView.cities.subList(4, 7)}"/>
+                    <f:selectItems value="#{themingFormsSelectView.someCities}"/>
                 </p:selectManyCheckbox>
                 <p:selectOneRadio value="#{themingFormsSelectView.city}" layout="responsive" columns="3" style="margin-top: .75rem">
-                    <f:selectItems value="#{themingFormsSelectView.cities.subList(4, 7)}"/>
+                    <f:selectItems value="#{themingFormsSelectView.someCities}"/>
                 </p:selectOneRadio>
             </div>
 
@@ -28,10 +28,10 @@
                 <h3>SelectOneButton / SelectManyButton</h3>
                 <div class="demo-row">
                     <p:selectOneButton value="#{themingFormsSelectView.city}">
-                        <f:selectItems value="#{themingFormsSelectView.cities.subList(4, 7)}"/>
+                        <f:selectItems value="#{themingFormsSelectView.someCities}"/>
                     </p:selectOneButton>
                     <p:selectManyButton value="#{themingFormsSelectView.selectedCities}">
-                        <f:selectItems value="#{themingFormsSelectView.cities.subList(4, 7)}"/>
+                        <f:selectItems value="#{themingFormsSelectView.someCities}"/>
                     </p:selectManyButton>
                 </div>
             </div>
