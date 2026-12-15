@@ -50,10 +50,16 @@
             <artifactId>quarkus-cache</artifactId>
         </dependency>
         <!-- Quarkus 4 no longer bundles Brotli4j; needed for quarkus.http.compressors=br.
-             brotli4j's pom adds the native-<os>-<arch> artifact for the build machine. -->
+             brotli4j's pom adds the native-<os>-<arch> artifact for the build machine (JVM/dev mode);
+             linux-x86_64 is listed explicitly so native container builds from Windows/macOS
+             (and the Koyeb image) get the library of the platform they run on. -->
         <dependency>
             <groupId>com.aayushatharva.brotli4j</groupId>
             <artifactId>brotli4j</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>com.aayushatharva.brotli4j</groupId>
+            <artifactId>native-linux-x86_64</artifactId>
         </dependency>
         <dependency>
             <groupId>io.quarkus</groupId>

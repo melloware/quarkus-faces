@@ -78,6 +78,15 @@ public class ThemingFormsSelectView implements Serializable {
     }
 
     /**
+     * A few of the cities for the short lists. Native image: EL cannot call {@code List.subList} (JDK method).
+     *
+     * @return the 5th to 7th city
+     */
+    public List<String> getSomeCities() {
+        return cities.subList(4, 7);
+    }
+
+    /**
      * Marks the input as invalid, so it renders the p-state-error look without a submit.
      *
      * @param event the preRenderComponent event of an input component

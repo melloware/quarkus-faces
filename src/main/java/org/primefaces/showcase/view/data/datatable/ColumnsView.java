@@ -159,6 +159,11 @@ public class ColumnsView implements Serializable {
             return klazz;
         }
 
+        // native image: EL cannot call Class.getEnumConstants() (JDK method), so expose it as a getter
+        public Object[] getEnumConstants() {
+            return klazz.getEnumConstants();
+        }
+
         private void initType() {
             if (Temporal.class.isAssignableFrom(klazz)) {
                 type = "date";
