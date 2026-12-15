@@ -89,7 +89,7 @@ section "Paths and resources that only exist in the PF webapp"
 hits=$(grep -rnE '"/WEB-INF/|library="showcase"[^>]*(marked|purify)|(marked|purify)[^"]*"[^>]*library="showcase"' "$WEB" --include='*.xhtml' || true)
 if [ -n "$hits" ]; then
     echo "$hits"
-    echo "-> rewrite /WEB-INF/ to /template/; load marked/DOMPurify from mvnpm like template.xhtml does"
+    echo "-> rewrite /WEB-INF/ to /template/; load marked/DOMPurify from mvnpm like template/head.xhtml does"
     fail=1
 else
     echo "ok"
