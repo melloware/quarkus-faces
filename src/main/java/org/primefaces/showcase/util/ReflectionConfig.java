@@ -4,8 +4,6 @@ import io.quarkus.runtime.annotations.RegisterForReflection;
 
 // Timing: TechnicalInfo reads the boot start time of Quarkus for the landing page
 @RegisterForReflection(targets = {
-        org.primefaces.util.FacetUtils.class,
-        org.primefaces.context.PrimeRequestContext.class,
         // read by EL on the tag documentation pages
         org.primefaces.cdk.spi.taglib.Tag.class,
         org.primefaces.cdk.spi.taglib.Function.class,
