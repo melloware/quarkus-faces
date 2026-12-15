@@ -23,10 +23,14 @@ jobs:
     runs-on: ${{ matrix.os }}
     steps:
     - uses: actions/checkout@v7
+    # Mandrel, as in the Quarkus builder image Dockerfile.koyeb uses. Quarkus 4 needs a recent
+    # GraalVM 25 patch (Oracle GraalVM 25.0.4 fails with NoSuchMethodError
+    # DuringSetupAccessImpl.registerBuildTimeIndyIncludeList; Mandrel 25.0.5.1 works).
     - name: Set up JDK 25
       uses: graalvm/setup-graalvm@v1
       with:
-        distribution: 'graalvm'
+        distribution: 'mandrel'
+        version: 'mandrel-latest'
         java-version: '25'
         github-token: ${{ secrets.GITHUB_TOKEN }}
         cache: 'maven'
