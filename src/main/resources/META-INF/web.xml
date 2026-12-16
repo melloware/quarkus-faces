@@ -127,7 +127,22 @@
         <param-value>false</param-value>
     </context-param>
 
+    <!--
+        Resources are cached by the browser for 1 year instead of the default 7 days: every resource URL carries a
+        version (v= of PrimeFaces, the timestamp of the OmniFaces combined resources, the version folder of the mvnpm
+        libraries, and for the others the start time that the VersionedResourceHandler appends, see ResourceVersion),
+        so a deploy changes the URLs and nothing stale is served.
+    -->
+    <context-param>
+        <param-name>org.apache.myfaces.RESOURCE_MAX_TIME_EXPIRES</param-name>
+        <param-value>31536000000</param-value>
+    </context-param>
+
     <!-- Context parameters - OmniFaces -->
+    <context-param>
+        <param-name>org.omnifaces.VERSIONED_RESOURCE_HANDLER_VERSION</param-name>
+        <param-value>#{resourceVersion.version}</param-value>
+    </context-param>
     <context-param>
         <param-name>org.omnifaces.COMBINED_RESOURCE_HANDLER_DISABLED</param-name>
         <param-value>#{facesContext.application.projectStage eq 'Development'}</param-value>

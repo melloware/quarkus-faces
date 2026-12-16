@@ -12,6 +12,7 @@
         <f:facet name="first">
             <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
             <meta name="mobile-web-app-capable" content="yes"/>
+            <meta name="description" content="QuarkusFaces: the PrimeFaces showcase running on Quarkus with MyFaces, PrimeFaces Extensions and OmniFaces, compiled to a GraalVM native image."/>
             <link href="#{resource['showcase:images/favicon-32x32.png']}" rel="icon" type="image/png" sizes="32x32"/>
             <link href="#{resource['showcase:images/favicon-16x16.png']}" rel="icon" type="image/png" sizes="16x16"/>
         </f:facet>
@@ -29,11 +30,11 @@
             <pc:themeConfigurator id="themeConfigurator"/>
             <div class="layout-mask"></div>
 
-            <div class="layout-landing-content">
+            <main class="layout-landing-content">
                 <ui:insert name="content">
                     <ui:insert name="implementation"/>
                 </ui:insert>
-            </div>
+            </main>
 
             <ui:include src="./footer.xhtml"/>
         </div>
