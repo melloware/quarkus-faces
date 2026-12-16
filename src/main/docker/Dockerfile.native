@@ -14,7 +14,7 @@
 # docker run -i --rm -p 8000:8000  melloware/quarkus-faces
 #
 ###
-FROM registry.access.redhat.com/ubi9/ubi-minimal:9.5
+FROM registry.access.redhat.com/ubi10/ubi-minimal:10.3
 
 ######################### Set up environment for POI ##########################
 RUN microdnf update -y && microdnf install -y freetype fontconfig && microdnf clean all
