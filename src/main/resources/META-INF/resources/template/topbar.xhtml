@@ -17,9 +17,9 @@
 
     <div class="layout-topbar p-backdrop-navigation">
         <div class="layout-topbar-inner">
-            <a class="menu-button" tabindex="0">
-                <i class="pi pi-bars"></i>
-            </a>
+            <button type="button" class="menu-button" aria-label="Menu">
+                <i class="pi pi-bars" aria-hidden="true"></i>
+            </button>
             <h:link styleClass="logo" outcome="/index.xhtml" title="QuarkusFaces Home">
                 <ui:include src="/template/quarkus-logo.xhtml"/>
             </h:link>
@@ -27,10 +27,10 @@
             <h:form styleClass="topbar-form">
                 <ul class="topbar-menu">
                 <li class="topbar-submenu">
-                        <a tabindex="0">
+                        <button type="button" aria-haspopup="true" aria-expanded="false">
                             <i class="pi pi-cog"></i>
                             Settings
-                        </a>
+                        </button>
                         <ul class="connected-overlay-in p-backdrop-overlay">
                             <li class="topbar-submenu-header">Locale</li>
                             <p>Change the locale of the datepicker, schedule and client side validation messages.</p>
@@ -53,7 +53,7 @@
                         </ul>
                     </li>
                 <li class="topbar-submenu">
-                    <a tabindex="0"><i class="pi pi-bolt"></i>Quarkus</a>
+                    <button type="button" aria-haspopup="true" aria-expanded="false"><i class="pi pi-bolt"></i>Quarkus</button>
                     <ul class="connected-overlay-in p-backdrop-overlay">
                         <li><a href="https://github.com/melloware/quarkus-faces" target="_blank" rel="noopener noreferrer"><i class="pi pi-github"></i><span>QuarkusFaces Source</span></a></li>
                         <li><a href="https://github.com/quarkiverse/quarkus-primefaces" target="_blank" rel="noopener noreferrer"><i class="pi pi-box"></i><span>Quarkus PrimeFaces</span></a></li>
@@ -64,7 +64,7 @@
                     </ul>
                 </li>
                 <li class="topbar-submenu">
-                    <a tabindex="0"><i class="pi pi-graduation-cap"></i>Resources</a>
+                    <button type="button" aria-haspopup="true" aria-expanded="false"><i class="pi pi-graduation-cap"></i>Resources</button>
                     <ul class="connected-overlay-in p-backdrop-overlay">
                         <li><h:link outcome="/support"><i class="pi pi-briefcase"></i><span>Support</span></h:link></li>
                         <li><a href="https://github.com/orgs/primefaces/discussions"><i class="pi pi-comments"></i><span>Forum</span></a></li>

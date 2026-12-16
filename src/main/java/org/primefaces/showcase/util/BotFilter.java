@@ -29,7 +29,7 @@ public class BotFilter implements Filter {
         String ua = req.getHeader("User-Agent");
 
         if (ua == null || ua.contains("Bytespider") ||ua.contains("curl") ||ua.contains("python") ||ua.contains("wget")) {
-            log.infof("Blocked request from: %s" + ua);
+            log.infof("Blocked request from: %s", ua);
             ((HttpServletResponse) response).sendError(403);
             return;
         }

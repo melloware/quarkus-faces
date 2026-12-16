@@ -29,6 +29,8 @@
         </locale-config>
         <resource-handler>org.omnifaces.resourcehandler.CombinedResourceHandler</resource-handler>
         <resource-handler>org.omnifaces.resourcehandler.CDNResourceHandler</resource-handler>
+        <!-- appends v=#{resourceVersion.version} to resource URLs without a version, for the 1 year browser cache (web.xml) -->
+        <resource-handler>org.omnifaces.resourcehandler.VersionedResourceHandler</resource-handler>
         <el-resolver>org.primefaces.application.exceptionhandler.PrimeExceptionHandlerELResolver</el-resolver>
         <resource-bundle>
             <base-name>build</base-name>

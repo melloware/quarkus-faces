@@ -1,2 +1,7 @@
-User-agent: *
+# Bytespider is also refused with a 403 by util/BotFilter
+User-agent: Bytespider
 Disallow: /
+
+# Everything else may crawl, including /jakarta.faces.resource/: search engines need the CSS and JS to render the pages
+User-agent: *
+Allow: /
