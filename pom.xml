@@ -69,6 +69,10 @@
             <groupId>io.quarkus</groupId>
             <artifactId>quarkus-info</artifactId>
         </dependency>
+        <dependency>
+            <groupId>io.quarkus</groupId>
+            <artifactId>quarkus-cyclonedx</artifactId>
+        </dependency>
         <!-- Logging -->
         <dependency>
             <groupId>org.jboss.slf4j</groupId>
