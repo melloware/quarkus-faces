@@ -53,6 +53,8 @@ Keep ours when PF's copy replaces them; port over any genuinely new PF logic by 
 ### Configuration that differs from PF on purpose
 - **No `AUTOMATIC_EXTENSIONLESS_MAPPING`**: on Quarkus MyFaces stops part way through the view walk,
   so only some views get mapped. Pages use `.xhtml` URLs. The reason is written in `web.xml`.
+- **No OmniFaces `CharacterEncodingFilter`**: `web.xml` uses `<request-character-encoding>UTF-8</request-character-encoding>`
+  instead (the filter is being deprecated, omnifaces/omnifaces#1044). Don't bring the filter back from PF's `web.xml`.
 - **Theme**: `primefaces.THEME=lara`, with `html:root { --p-primary-base: var(--p-blue-500) }` in
   `_quarkus.scss` for the Quarkus blue.
 - **Don't override the Head renderer** or add PFE's `PrimeFacesScriptProcessor`/`ResourceProcessor`:
