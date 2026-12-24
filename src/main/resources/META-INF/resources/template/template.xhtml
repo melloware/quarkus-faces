@@ -9,13 +9,11 @@
       lang="#{p:language()}" xml:lang="#{p:language()}" data-preset="#{p:theme()}" dir="#{p:dir()}">
 
     <h:head>
-        <f:facet name="first">
-            <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-            <meta name="mobile-web-app-capable" content="yes"/>
-            <meta name="description" content="Live PrimeFaces component demos with source code, running on Quarkus with MyFaces, PrimeFaces Extensions and OmniFaces."/>
-            <link href="#{resource['showcase:images/favicon-32x32.png']}" rel="icon" type="image/png" sizes="32x32"/>
-            <link href="#{resource['showcase:images/favicon-16x16.png']}" rel="icon" type="image/png" sizes="16x16"/>
-        </f:facet>
+        <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+        <meta name="mobile-web-app-capable" content="yes"/>
+        <meta name="description" content="Live PrimeFaces component demos with source code, running on Quarkus with MyFaces, PrimeFaces Extensions and OmniFaces."/>
+        <link href="#{resource['showcase:images/favicon-32x32.png']}" rel="icon" type="image/png" sizes="32x32"/>
+        <link href="#{resource['showcase:images/favicon-16x16.png']}" rel="icon" type="image/png" sizes="16x16"/>
         <title>QuarkusFaces Showcase</title>
         <ui:include src="/template/head.xhtml"/>
 

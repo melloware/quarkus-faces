@@ -24,6 +24,12 @@
             <system-event-class>jakarta.faces.event.PostConstructApplicationEvent</system-event-class>
             <source-class>jakarta.faces.application.Application</source-class>
         </system-event-listener>
+        <!-- PrimeFaces.settings, init scripts and locale, instead of the HeadRenderer of PrimeFaces (see render-kit) -->
+        <system-event-listener>
+            <system-event-listener-class>org.primefaces.extensions.application.PrimeFacesScriptProcessor</system-event-listener-class>
+            <system-event-class>jakarta.faces.event.PostAddToViewEvent</system-event-class>
+            <source-class>jakarta.faces.component.UIViewRoot</source-class>
+        </system-event-listener>
         <locale-config>
             <default-locale>en</default-locale>
         </locale-config>
@@ -41,7 +47,22 @@
     <lifecycle>
         <phase-listener>org.primefaces.component.lifecycle.LifecyclePhaseListener</phase-listener>
         <phase-listener>org.primefaces.showcase.util.MultiPageMessagesSupport</phase-listener>
+        <!-- theme.css, instead of the HeadRenderer of PrimeFaces (see render-kit) -->
+        <phase-listener>org.primefaces.extensions.application.PrimeFacesResourceProcessor</phase-listener>
     </lifecycle>
+
+    <!--
+        Replaces the HeadRenderer of PrimeFaces, so the CombinedResourceHandler can combine the theme and the locale too.
+        Its resources and settings are added by the two PrimeFaces Extensions processors above, theme.js of the theme
+        configurator by template/head.xhtml. The facets first/middle/last of h:head are not rendered anymore.
+    -->
+    <render-kit>
+        <renderer>
+            <component-family>jakarta.faces.Output</component-family>
+            <renderer-type>jakarta.faces.Head</renderer-type>
+            <renderer-class>org.apache.myfaces.renderkit.html.HtmlHeadRenderer</renderer-class>
+        </renderer>
+    </render-kit>
 
     <factory>
         <exception-handler-factory>org.primefaces.application.exceptionhandler.PrimeExceptionHandlerFactory

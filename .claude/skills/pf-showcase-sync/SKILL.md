@@ -57,8 +57,19 @@ Keep ours when PF's copy replaces them; port over any genuinely new PF logic by 
   instead (the filter is being deprecated, omnifaces/omnifaces#1044). Don't bring the filter back from PF's `web.xml`.
 - **Theme**: `primefaces.THEME=lara`, with `html:root { --p-primary-base: var(--p-blue-500) }` in
   `_quarkus.scss` for the Quarkus blue.
-- **Don't override the Head renderer** or add PFE's `PrimeFacesScriptProcessor`/`ResourceProcessor`:
-  PF's `HeadRenderer` must render `theme.js`, or the theme configurator breaks.
+- **PF's `HeadRenderer` is replaced** (since 17.0.0-M3), like in the PrimeFaces Extensions showcase, so OmniFaces
+  combines the theme and the locale too. `faces-config.xml` sets MyFaces' `HtmlHeadRenderer` and registers PFE's
+  `PrimeFacesResourceProcessor` (theme.css) and `PrimeFacesScriptProcessor` (settings, init scripts, locale); all
+  three belong together. Consequences:
+  - The `first`/`middle`/`last` facets of `h:head` are not rendered: put their content directly into `h:head`.
+  - `template/head.xhtml` loads `primefaces:theme.js` itself, or the theme configurator breaks.
+  - `core.js` is loaded before the locale, it would overwrite it.
+  - Compare PF's `HeadRenderer` with PFE's `PrimeFacesScriptProcessor` on every upgrade: a new setting in PF only
+    reaches the page once PFE has it.
+- **PrimeIcons come from mvnpm** (`org.mvnpm:primeicons`), PF doesn't ship them since 17.0.0-M3. PF's
+  `@import url(".../webjars/primeicons/...")` becomes `/_static/primeicons/...`, and starts with
+  `@layer primefaces.tokens, primefaces.vendor;` because it now comes before the CSS of PF. It is in
+  `template/head.xhtml` and in the standalone dialogs that show icons (`df/level1`, `df/level2`, `df/selectProduct`).
 - **marked and DOMPurify come from mvnpm** (`org.mvnpm:marked`, `org.mvnpm:dompurify` in the pom),
   not PF's bundled `marked.min.js`/`purify.min.js`. Load them with
   `h:outputScript library="_static" target="head"` and the version in the name. Without `target`
