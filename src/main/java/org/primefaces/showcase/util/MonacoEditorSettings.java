@@ -25,12 +25,12 @@ import jakarta.faces.model.SelectItem;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Locale;
+import java.util.concurrent.ThreadLocalRandom;
 import java.util.function.Supplier;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 import io.quarkus.runtime.annotations.RegisterForReflection;
-import org.apache.commons.lang3.RandomUtils;
 import org.apache.commons.lang3.StringUtils;
 import org.primefaces.extensions.model.monacoeditor.DiffEditorOptions;
 import org.primefaces.extensions.model.monacoeditor.ECursorStyle;
@@ -154,11 +154,11 @@ public class MonacoEditorSettings {
             return original;
         }
         original = replaceRandomOccurence(original, 20, Pattern.compile("\\d"), //
-                () -> String.valueOf((char) RandomUtils.nextInt(48, 58)) //
+                () -> String.valueOf((char) ThreadLocalRandom.current().nextInt(48, 58)) //
         );
 
         original = replaceRandomOccurence(original, 20, Pattern.compile(" "), //
-                () -> StringUtils.repeat(" ", RandomUtils.nextInt(2, 5)) //
+                () -> StringUtils.repeat(" ", ThreadLocalRandom.current().nextInt(2, 5)) //
         );
         return original;
     }
