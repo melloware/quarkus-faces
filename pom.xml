@@ -4,7 +4,7 @@
     <modelVersion>4.0.0</modelVersion>
     <groupId>com.melloware</groupId>
     <artifactId>quarkus-faces</artifactId>
-    <version>17.0.0-M2</version>
+    <version>17.0.0-M3</version>
     <packaging>quarkus</packaging>
     <name>quarkus-faces</name>
     <description>Quarkus version of the PrimeFaces Showcase with many optimizations</description>
@@ -15,7 +15,7 @@
         <lombok.version>1.18.48</lombok.version>
         <myfaces.version>4.1.4</myfaces.version>
         <omnifaces-quarkus.version>6.5.5.9</omnifaces-quarkus.version>
-        <primefaces-quarkus.version>5.17.0-M2</primefaces-quarkus.version>
+        <primefaces-quarkus.version>5.17.0-M3</primefaces-quarkus.version>
         <quarkus.version>4.0.2.1</quarkus.version>
     </properties>
     <dependencyManagement>
@@ -109,6 +109,13 @@
             <groupId>org.mvnpm</groupId>
             <artifactId>primeflex</artifactId>
             <version>4.0.0</version>
+            <scope>runtime</scope>
+        </dependency>
+        <!-- not part of PrimeFaces since 17.0.0-M3 (template/head.xhtml and the dialogs in df/) -->
+        <dependency>
+            <groupId>org.mvnpm</groupId>
+            <artifactId>primeicons</artifactId>
+            <version>7.0.0</version>
             <scope>runtime</scope>
         </dependency>
         <!-- markdown of the documentation sidebar (template/submenu.xhtml) -->

@@ -62,6 +62,8 @@ public class FilterView implements Serializable {
 
     private List<Customer> customers4;
 
+    private List<Customer> customers5;
+
     private List<Customer> filteredCustomers1;
 
     private List<Customer> filteredCustomers2;
@@ -81,6 +83,7 @@ public class FilterView implements Serializable {
         customers2 = service.getCustomers(50);
         customers3 = service.getCustomers(10);
         customers4 = service.getCustomers(20);
+        customers5 = service.getCustomers(20);
 
         filterBy = new ArrayList<>();
 
@@ -149,6 +152,10 @@ public class FilterView implements Serializable {
 
     public List<Customer> getCustomers4() {
         return customers4;
+    }
+
+    public List<Customer> getCustomers5() {
+        return customers5;
     }
 
     public List<Customer> getFilteredCustomers1() {

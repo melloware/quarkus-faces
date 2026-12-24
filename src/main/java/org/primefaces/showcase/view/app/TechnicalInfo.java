@@ -38,6 +38,7 @@ import io.quarkus.runtime.StartupEvent;
 import lombok.Data;
 import lombok.extern.jbosslog.JBossLog;
 import org.apache.commons.lang3.StringUtils;
+import org.apache.commons.lang3.Strings;
 import org.apache.commons.lang3.SystemProperties;
 import org.omnifaces.util.Faces;
 import org.primefaces.showcase.util.VirtualMachine;
@@ -87,7 +88,7 @@ public class TechnicalInfo {
         primeFacesExt = "PrimeFaces Extensions: " + StringUtils
                 .defaultIfEmpty(org.primefaces.extensions.util.Constants.class.getPackage()
                         .getImplementationVersion(), "???");
-        facesImpl = StringUtils.removeIgnoreCase(StringUtils.removeIgnoreCase(Faces.getImplInfo(), "Core"), "Impl");
+        facesImpl = Strings.CI.remove(Strings.CI.remove(Faces.getImplInfo(), "Core"), "Impl");
         server = Faces.getServerInfo();
         jvmRuntime = SystemProperties.getJavaRuntimeName();
         jvmVersion = SystemProperties.getJavaRuntimeVersion();
