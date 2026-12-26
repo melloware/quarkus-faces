@@ -128,7 +128,7 @@
         <dependency>
             <groupId>org.mvnpm</groupId>
             <artifactId>dompurify</artifactId>
-            <version>3.5.1</version>
+            <version>3.5.2</version>
             <scope>runtime</scope>
         </dependency>
         <!-- File Upload -->
