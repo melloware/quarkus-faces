@@ -122,7 +122,7 @@
         <dependency>
             <groupId>org.mvnpm</groupId>
             <artifactId>marked</artifactId>
-            <version>18.4.2</version>
+            <version>18.4.4</version>
             <scope>runtime</scope>
         </dependency>
         <dependency>
