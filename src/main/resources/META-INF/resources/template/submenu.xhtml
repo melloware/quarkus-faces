@@ -20,8 +20,8 @@
 
         <ui:fragment rendered="#{not empty documentationLink}">
             <!-- mvnpm (pom.xml): keep the versions in sync with the pom; only the documentation sidebar needs them -->
-            <h:outputScript name="marked/18.4.2/lib/marked.umd.js" library="_static" target="head" />
-            <h:outputScript name="dompurify/3.5.1/dist/purify.min.js" library="_static" target="head" />
+            <h:outputScript name="marked/18.4.4/lib/marked.umd.js" library="_static" target="head" />
+            <h:outputScript name="dompurify/3.5.2/dist/purify.min.js" library="_static" target="head" />
             <p:sidebar ref="currentDocumentation" style="width: min(1200px, 100vw); overflow: auto;" appendTo="@(body)" modal="true" position="right" blockScroll="true">
                 <div id="md-output">Loading...</div>
                 <script>
