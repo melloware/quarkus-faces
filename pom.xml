@@ -13,9 +13,9 @@
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <maven.compiler.release>21</maven.compiler.release>
         <lombok.version>1.18.48</lombok.version>
-        <myfaces.version>4.1.4</myfaces.version>
-        <omnifaces-quarkus.version>6.5.5.9</omnifaces-quarkus.version>
-        <primefaces-quarkus.version>5.17.0-M3</primefaces-quarkus.version>
+        <myfaces.version>5.0.0-M1</myfaces.version>
+        <omnifaces-quarkus.version>6.5.6.1</omnifaces-quarkus.version>
+        <primefaces-quarkus.version>5.17.0-M4</primefaces-quarkus.version>
         <quarkus.version>4.0.2.1</quarkus.version>
     </properties>
     <dependencyManagement>
@@ -88,6 +88,13 @@
             <groupId>org.apache.myfaces.core.extensions.quarkus</groupId>
             <artifactId>myfaces-quarkus</artifactId>
             <version>${myfaces.version}</version>
+            <exclusions>
+                <!-- same jakarta.el classes as jakarta.el-api, which Quarkus already brings in -->
+                <exclusion>
+                    <groupId>org.apache.tomcat</groupId>
+                    <artifactId>tomcat-el-api</artifactId>
+                </exclusion>
+            </exclusions>
         </dependency>
         <dependency>
             <groupId>io.quarkiverse.primefaces</groupId>
@@ -122,13 +129,13 @@
         <dependency>
             <groupId>org.mvnpm</groupId>
             <artifactId>marked</artifactId>
-            <version>18.4.4</version>
+            <version>18.4.5</version>
             <scope>runtime</scope>
         </dependency>
         <dependency>
             <groupId>org.mvnpm</groupId>
             <artifactId>dompurify</artifactId>
-            <version>3.5.2</version>
+            <version>3.5.3</version>
             <scope>runtime</scope>
         </dependency>
         <!-- File Upload -->
